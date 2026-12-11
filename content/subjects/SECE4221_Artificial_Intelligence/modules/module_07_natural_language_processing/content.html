@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/pdf/styles.css">
+  <title>MOD-07: Natural Language Processing</title>
+</head>
+<body>
+  <h1>MOD-07: Natural Language Processing</h1>
+
+  <div class="card">
+    <strong>Course:</strong> SECE4221 - Artificial Intelligence &nbsp;|&nbsp; 
+    <strong>Theory Hours:</strong> 05 &nbsp;|&nbsp; 
+    <strong>Weightage:</strong> 10% &nbsp;|&nbsp; 
+    <strong>RBT Level:</strong> 2, 3 (Understand, Apply)
+  </div>
+
+  <h2>1. Introduction to Natural Language Processing (NLP)</h2>
+  <p>
+    Natural Language Processing is the interdisciplinary domain within AI and linguistics dedicated to enabling computational systems to comprehend, analyze, generate, and manipulate human language. Natural language understanding poses distinct challenges due to:
+  </p>
+  <ul>
+    <li><strong>Lexical Ambiguity:</strong> Words possessing multiple distinct senses (e.g., <em>"bank"</em> as financial institution vs river bank).</li>
+    <li><strong>Syntactic Ambiguity:</strong> Sentences admitting multiple valid grammatical parse trees (e.g., <em>"I saw the man with the telescope"</em>).</li>
+    <li><strong>Pragmatic Ambiguity:</strong> Meaning contingent on context, sarcasm, metaphor, and speaker intention.</li>
+  </ul>
+
+  <h2>2. Stages of Natural Language Processing</h2>
+  <ol>
+    <li><strong>Morphological & Lexical Analysis:</strong> Analyzing constituent morphemes (stems, prefixes, suffixes) and assigning Part-of-Speech (POS) tags.</li>
+    <li><strong>Syntactic Analysis (Parsing):</strong> Checking grammatical structure and assembling hierarchical parse trees according to formal grammar rules.</li>
+    <li><strong>Semantic Analysis:</strong> Assigning context-independent meaning representations (e.g., Predicate Calculus, Conceptual Dependency).</li>
+    <li><strong>Discourse Processing:</strong> Resolving references across multiple sentences (co-reference, anaphora).</li>
+    <li><strong>Pragmatic Processing:</strong> Reinterpreting literal meanings based on real-world common sense and situational context.</li>
+  </ol>
+
+  <div class="page-break"></div>
+
+  <h2>3. Syntactic Processing & Context-Free Grammars</h2>
+  <p>
+    Context-Free Grammars (CFG) formally define syntactic structure: $G = (V, \Sigma, R, S)$:
+  </p>
+  <pre><code>S  -&gt; NP VP
+NP -&gt; Det N | Det N PP | Pronoun
+VP -&gt; V NP | V NP PP | V
+PP -&gt; P NP
+Det -&gt; "the" | "a"
+N   -&gt; "dog" | "cat" | "park"
+V   -&gt; "chased" | "saw"
+P   -&gt; "in" | "with"</code></pre>
+
+  <p>
+    Parsing algorithms convert token sequences into parse trees:
+  </p>
+  <ul>
+    <li><strong>Top-Down Parsing:</strong> Starts from the start symbol $S$ and expands production rules downward to match input tokens.</li>
+    <li><strong>Bottom-Up Parsing (Shift-Reduce):</strong> Starts from input tokens and repeatedly reduces sequences matching right-hand sides of rules toward $S$.</li>
+    <li><strong>Chart Parsing / CYK Algorithm:</strong> Dynamic programming algorithms avoiding re-computation of sub-phrases.</li>
+  </ul>
+
+  <h2>4. Semantic Analysis & Word Sense Disambiguation (WSD)</h2>
+  <p>
+    Semantic analysis extracts propositional meaning. Resolving lexical ambiguity requires <strong>Word Sense Disambiguation</strong>:
+  </p>
+  <ul>
+    <li><strong>Lesk Algorithm:</strong> Measures word overlap between dictionary glosses (e.g. WordNet) of target words and neighboring context words.</li>
+    <li><strong>Supervised Classifiers:</strong> Machine learning models trained on sense-annotated corpora.</li>
+  </ul>
+
+  <h2>5. Discourse & Pragmatic Processing</h2>
+  <div class="card">
+    <strong>Anaphora Resolution:</strong> Identifying the antecedent entity referenced by a pronoun or pro-form:<br>
+    <em>"John dropped the glass on the table. It broke."</em> &rarr; <em>"It"</em> resolves to <em>glass</em> (not table) using pragmatic physics knowledge.
+  </div>
+
+  <h2>6. Spell Checking & Edit Distance</h2>
+  <p>
+    Spell checking involves error detection followed by candidate correction generation based on string distance metrics:
+  </p>
+  <ul>
+    <li><strong>Levenshtein Edit Distance:</strong> The minimum number of single-character edits (insertions, deletions, substitutions) required to transform string $s_1$ into $s_2$.</li>
+    <li><strong>N-Gram Language Models:</strong> Assigning probabilities $P(w_i \mid w_{i-1}, \dots, w_{i-n+1})$ to candidate correction sequences to select contextually probable words.</li>
+  </ul>
+
+  <h2>Review & Practical Questions</h2>
+  <ol>
+    <li>Draw the two distinct parse trees illustrating the syntactic ambiguity in: <em>"The boy saw the girl with the telescope."</em></li>
+    <li>Explain how dynamic programming in the CYK algorithm mitigates the exponential complexity of naive recursive parsing.</li>
+    <li>Compute the Levenshtein distance between the strings <code>"kitten"</code> and <code>"sitting"</code>.</li>
+    <li>Outline the procedure of building a text sentiment classification pipeline in Python using NLTK (Practical #11).</li>
+  </ol>
+</body>
+</html>
+

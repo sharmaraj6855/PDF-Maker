@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/pdf/styles.css">
+  <title>MOD-05: Uncertain Reasoning and Alternatives</title>
+</head>
+<body>
+  <h1>MOD-05: Uncertain Reasoning and Alternatives</h1>
+
+  <div class="card">
+    <strong>Course:</strong> SECE4221 - Artificial Intelligence &nbsp;|&nbsp; 
+    <strong>Theory Hours:</strong> 08 &nbsp;|&nbsp; 
+    <strong>Weightage:</strong> 20% &nbsp;|&nbsp; 
+    <strong>RBT Level:</strong> 2, 3, 4 (Understand, Apply, Analyze)
+  </div>
+
+  <h2>1. Sources of Uncertainty in AI</h2>
+  <p>
+    Real-world environments rarely provide complete, noise-free, and deterministic facts. Uncertainty arises due to:
+  </p>
+  <ul>
+    <li><strong>Partial Observability:</strong> Sensor limitations leaving parts of the environment unobserved.</li>
+    <li><strong>Noisy Data:</strong> Measurement errors and transmission inaccuracies.</li>
+    <li><strong>Non-deterministic Actions:</strong> Stochastic outcomes from executed actions.</li>
+    <li><strong>Vagueness & Subjectivity:</strong> Natural language linguistic ambiguity (e.g., "tall person", "high temperature").</li>
+  </ul>
+
+  <h2>2. Probability Theory & Bayes' Theorem</h2>
+  <p>
+    Bayes' Rule relates conditional probabilities, updating prior beliefs in hypothesis $H$ upon observing new evidence $E$:
+  </p>
+  <div class="card" style="text-align: center; font-size: 13pt;">
+    <strong>$P(H \mid E) = \frac{P(E \mid H) \cdot P(H)}{P(E)}$</strong>
+  </div>
+  <ul>
+    <li><strong>$P(H)$:</strong> Prior probability of hypothesis $H$ before evidence is observed.</li>
+    <li><strong>$P(E \mid H)$:</strong> Likelihood of observing evidence $E$ given hypothesis $H$ holds true.</li>
+    <li><strong>$P(E)$:</strong> Marginal probability of evidence $E$ (normalizing constant).</li>
+    <li><strong>$P(H \mid E)$:</strong> Posterior probability of hypothesis $H$ given observed evidence $E$.</li>
+  </ul>
+
+  <h2>3. Certainty Factors in Rule-Based Systems (MYCIN)</h2>
+  <p>
+    Developed for medical diagnostics (MYCIN), Certainty Factors ($CF$) provide an intuitive, heuristic measure of belief:
+  </p>
+  <div class="card">
+    $CF(H, E) = MB(H, E) - MD(H, E)$
+    <ul>
+      <li>$MB(H, E) \in [0, 1]$: Measure of Increased Belief.</li>
+      <li>$MD(H, E) \in [0, 1]$: Measure of Increased Disbelief.</li>
+      <li>$CF(H, E) \in [-1, +1]$: $-1$ indicates absolute disbelief; $+1$ indicates absolute certainty; $0$ denotes total lack of evidence.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>4. Bayesian Networks (Belief Networks)</h2>
+  <p>
+    A Bayesian Network is a Directed Acyclic Graph (DAG) that represents the joint probability distribution over a set of random variables:
+  </p>
+  <ul>
+    <li><strong>Nodes:</strong> Represent discrete or continuous random variables.</li>
+    <li><strong>Directed Arcs:</strong> Represent direct probabilistic dependencies or causal influences.</li>
+    <li><strong>Conditional Probability Tables (CPT):</strong> Each node $X_i$ maintains a local CPT quantifying $P(X_i \mid \text{Parents}(X_i))$.</li>
+    <li><strong>Joint Distribution Factorization:</strong>
+      $$P(X_1, X_2, \dots, X_n) = \prod_{i=1}^{n} P(X_i \mid \text{Parents}(X_i))$$
+    </li>
+  </ul>
+
+  <h2>5. Dempster-Shafer Theory of Evidence</h2>
+  <p>
+    Generalizes probability theory by assigning probability mass $m(A)$ to subsets of the frame of discernment $\Theta$, rather than individual mutually exclusive events. It distinguishes between ignorance and uncertainty through two bounding functions:
+  </p>
+  <ul>
+    <li><strong>Belief $Bel(A)$:</strong> Lower bound, sum of masses of all subsets strictly contained within $A$: $Bel(A) = \sum_{B \subseteq A} m(B)$.</li>
+    <li><strong>Plausibility $Pl(A)$:</strong> Upper bound, degree to which $A$ is not refuted by evidence: $Pl(A) = 1 - Bel(\neg A)$.</li>
+  </ul>
+
+  <h2>6. Fuzzy Sets and Fuzzy Logic</h2>
+  <p>
+    Classical boolean sets have sharp boundaries: an element belongs ($1$) or does not belong ($0$). In a <strong>Fuzzy Set</strong> $A$, elements possess a degree of membership characterized by a continuous membership function $\mu_A(x) \in [0, 1]$.
+  </p>
+  <div class="card">
+    <strong>Standard Fuzzy Operations (Zadeh Operators):</strong>
+    <ul>
+      <li><strong>Fuzzy Union (OR):</strong> $\mu_{A \cup B}(x) = \max(\mu_A(x), \mu_B(x))$</li>
+      <li><strong>Fuzzy Intersection (AND):</strong> $\mu_{A \cap B}(x) = \min(\mu_A(x), \mu_B(x))$</li>
+      <li><strong>Fuzzy Complement (NOT):</strong> $\mu_{\neg A}(x) = 1 - \mu_A(x)$</li>
+    </ul>
+  </div>
+
+  <h2>7. Hidden Markov Models (HMM)</h2>
+  <p>
+    A Hidden Markov Model is a statistical Markov model wherein the system is assumed to be a Markov process with unobservable (hidden) states:
+  </p>
+  <ul>
+    <li>$S = \{s_1, \dots, s_N\}$: Hidden states.</li>
+    <li>$O = \{o_1, \dots, o_M\}$: Observation vocabulary.</li>
+    <li>$A = [a_{ij}]$: State transition probability matrix $a_{ij} = P(q_{t+1}=s_j \mid q_t=s_i)$.</li>
+    <li>$B = [b_j(k)]$: Emission probability matrix $b_j(k) = P(v_k \text{ at } t \mid q_t=s_j)$.</li>
+    <li>$\pi = [\pi_i]$: Initial state distribution vector.</li>
+  </ul>
+
+  <h2>Review Questions</h2>
+  <ol>
+    <li>State Bayes' theorem and calculate the posterior probability of a disease given a positive test with known sensitivity and specificity.</li>
+    <li>Explain the concept of conditional independence in Bayesian Networks and how it reduces parameter complexity.</li>
+    <li>Compare and contrast probabilistic reasoning with fuzzy logic. When is fuzzy logic preferred?</li>
+    <li>What are the three canonical problems solved by Hidden Markov Models (Evaluation, Decoding, Learning), and which algorithms solve each?</li>
+  </ol>
+</body>
+</html>
+

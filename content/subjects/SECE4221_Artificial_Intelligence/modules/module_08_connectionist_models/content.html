@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/pdf/styles.css">
+  <title>MOD-08: Connectionist Models & Neural Networks</title>
+</head>
+<body>
+  <h1>MOD-08: Connectionist Models</h1>
+
+  <div class="card">
+    <strong>Course:</strong> SECE4221 - Artificial Intelligence &nbsp;|&nbsp; 
+    <strong>Theory Hours:</strong> 05 &nbsp;|&nbsp; 
+    <strong>Weightage:</strong> 15% &nbsp;|&nbsp; 
+    <strong>RBT Level:</strong> 2, 3, 4 (Understand, Apply, Analyze)
+  </div>
+
+  <h2>1. Biological Inspiration & The Artificial Neuron</h2>
+  <p>
+    Connectionism is an approach in cognitive science and AI that models mental and behavioral phenomena as the emergent processes of interconnected networks of simple units (artificial neurons).
+  </p>
+  <div class="card">
+    <strong>The McCulloch-Pitts & Rosenblatt Perceptron Model:</strong>
+    $$y = f\left( \sum_{i=1}^{n} w_i x_i + b \right)$$
+    <ul>
+      <li>$x_i$: Input signals from predecessor units.</li>
+      <li>$w_i$: Synaptic connection weights quantifying signal efficacy.</li>
+      <li>$b$: Bias parameter shifting the activation threshold.</li>
+      <li>$f(\cdot)$: Non-linear activation function (Step, Sigmoid, Tanh, ReLU).</li>
+    </ul>
+  </div>
+
+  <h2>2. Learning Paradigms & Learning Rules</h2>
+  <ul>
+    <li><strong>Hebbian Learning (1949):</strong> <em>"Neurons that fire together, wire together."</em> Weight adjustment $\Delta w_{ij} = \eta y_i y_j$ is proportional to simultaneous activations.</li>
+    <li><strong>Perceptron Learning Rule (Rosenblatt, 1958):</strong> Updates weights for linearly separable binary classification:
+      $$\Delta w_i = \eta (t - y) x_i$$
+      where $t$ is the ground-truth target label, $y$ is the predicted output, and $\eta \in (0, 1]$ is the learning rate.</li>
+    <li><strong>Delta Rule (Widrow-Hoff / LMS):</strong> Minimizes Mean Squared Error via gradient descent along the continuous linear activation surface.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <h2>3. Multilayer Perceptrons (MLP) & Backpropagation</h2>
+  <p>
+    Single-layer perceptrons cannot solve linearly non-separable problems (e.g., the XOR problem proven by Minsky and Papert, 1969). Multilayer feedforward networks solve non-linear mappings by introducing one or more hidden layers equipped with non-linear activation functions.
+  </p>
+  <div class="card">
+    <strong>The Backpropagation Algorithm:</strong>
+    <ol>
+      <li><strong>Forward Pass:</strong> Propagate input vector $x$ through all hidden layers to calculate layer outputs and the final loss $E = \frac{1}{2}\sum (t_k - y_k)^2$.</li>
+      <li><strong>Backward Pass:</strong> Calculate error gradients ($\delta$) using the chain rule of calculus starting from the output layer and propagating backward through hidden layers:
+        $$\delta_j = f'(net_j) \sum_k w_{jk} \delta_k$$
+      </li>
+      <li><strong>Weight Update:</strong> Adjust all network weights: $w_{ij}^{(t+1)} = w_{ij}^{(t)} + \eta \delta_j y_i$.</li>
+    </ol>
+  </div>
+
+  <h2>4. Hopfield Networks (Associative Memory)</h2>
+  <p>
+    Introduced by John Hopfield (1982), a Hopfield Network is a recurrent, fully interconnected neural network with symmetric connection weights ($w_{ij} = w_{ji}$) and zero self-connections ($w_{ii} = 0$).
+  </p>
+  <ul>
+    <li><strong>Content-Addressable Memory:</strong> Reconstructs a complete stored memory pattern when queried with an incomplete or noisy input pattern.</li>
+    <li><strong>Energy Function (Lyapunov Function):</strong>
+      $$E = -\frac{1}{2} \sum_{i} \sum_{j} w_{ij} s_i s_j - \sum_i \theta_i s_i$$
+      Every asynchronous state update strictly decreases or keeps constant the global energy $E$, ensuring convergence to a stable local minimum (attractor).
+    </li>
+  </ul>
+
+  <h2>5. Recurrent Neural Networks (RNN)</h2>
+  <p>
+    Unlike feedforward networks, Recurrent Neural Networks incorporate feedback loops allowing internal states (hidden memory) to persist across discrete time steps:
+  </p>
+  <div class="card">
+    $$h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$$
+    $$y_t = \text{softmax}(W_{hy} h_t + b_y)$$
+  </div>
+  <p>
+    RNNs are applied to sequential domains including speech recognition, time-series forecasting, and machine translation (paving the way for modern LSTM and Transformer architectures).
+  </p>
+
+  <h2>Review Questions</h2>
+  <ol>
+    <li>Mathematically demonstrate why a single-layer perceptron cannot classify the XOR logic function.</li>
+    <li>Derive the backpropagation gradient update rule for a hidden-to-output layer weight using the Sigmoid activation function.</li>
+    <li>Describe how a Hopfield Network functions as an auto-associative memory and define its energy function.</li>
+    <li>Explain the vanishing gradient problem in standard recurrent networks and how gated architectures (LSTM/GRU) overcome it.</li>
+  </ol>
+</body>
+</html>
+

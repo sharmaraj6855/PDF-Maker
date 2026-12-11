@@ -1,0 +1,19 @@
+{
+  "module_ref": "MOD-04",
+  "module_title": "Introduction to Prolog",
+  "full_title": "MOD-04: Introduction to Prolog Programming",
+  "hours": 4,
+  "weightage_pct": 5,
+  "section": "Section I",
+  "bloom_taxonomy_level": "2, 5, 6 (Understand, Evaluate, Create)",
+  "course_outcome": "CO3",
+  "topics": [
+    "Introduction to Logic Programming Paradigm",
+    "Converting English Statements to Prolog Facts & Rules",
+    "Prolog Terminology: Atoms, Numbers, Variables, and Structures",
+    "Queries, Goals, and the Backtracking Mechanism",
+    "Control Structures: Cut (!) and Fail",
+    "Arithmetic Operators & Recursion in Prolog"
+  ]
+}
+

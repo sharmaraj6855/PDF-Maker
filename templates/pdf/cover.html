@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cover-container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      padding: 40px 20px;
+    }
+    .header-section {
+      border-bottom: 3px solid #1e40af;
+      padding-bottom: 20px;
+    }
+    .institution {
+      font-size: 24pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .department {
+      font-size: 14pt;
+      color: #475569;
+      margin-top: 6px;
+    }
+    .title-section {
+      margin: auto 0;
+    }
+    .module-ref {
+      font-size: 16pt;
+      color: #3b82f6;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .main-title {
+      font-size: 32pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      border: none;
+    }
+    .footer-meta {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      color: #64748b;
+      font-size: 10pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover-container">
+    <div class="header-section">
+      <div class="institution">{{ institution }}</div>
+      <div class="department">{{ department }} - {{ school }}</div>
+    </div>
+    <div class="title-section">
+      <div class="module-ref">{{ module_ref }}</div>
+      <div class="main-title">{{ module_title }}</div>
+    </div>
+    <div class="footer-meta">
+      <div>Author: {{ author }}</div>
+      <div>Academic Year: {{ academic_year }}</div>
+    </div>
+  </div>
+</body>
+</html>
+

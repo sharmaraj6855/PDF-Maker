@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/slides/slides.css">
+  <title>SECE4221 - Module 04 Presentation</title>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title-layout">
+    <div class="inst-badge">P P Savani University &bull; School of Engineering</div>
+    <h1>SECE4221: Artificial Intelligence</h1>
+    <div class="subtitle">Module 04: Introduction to Prolog Programming</div>
+    <div class="author-info">
+      <strong>Instructor:</strong> Mr. Raj Kumar Sharma &nbsp;|&nbsp; 
+      <strong>Hours:</strong> 4 Hrs &nbsp;|&nbsp; <strong>Weightage:</strong> 5%
+    </div>
+  </section>
+
+  <!-- Slide 2: Logic Programming Foundations -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Logic Programming</div>
+      <h2>Declarative Paradigm & Syntax</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Syntax Elements:</strong>
+          <ul>
+            <li><strong>Atoms:</strong> <code>socrates</code>, <code>apple</code>, <code>'John Doe'</code></li>
+            <li><strong>Variables:</strong> Start with uppercase (<code>X</code>, <code>Person</code>, <code>_</code>)</li>
+            <li><strong>Structures:</strong> <code>parent(tom, bob)</code></li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <strong>Knowledge Base Structure:</strong>
+          <ul>
+            <li><strong>Facts:</strong> Unconditional assertions (e.g. <code>likes(john, pizza).</code>)</li>
+            <li><strong>Rules:</strong> <code>Head :- Body1, Body2.</code></li>
+            <li><strong>Queries:</strong> <code>?- likes(Who, pizza).</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 2</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: Execution & Control -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Execution Mechanism</div>
+      <h2>Unification, Backtracking & Cuts</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Unification & Backtracking:</strong>
+          <ul>
+            <li>Depth-first goal resolution.</li>
+            <li>Automatic variable binding and unbinding.</li>
+            <li>Tries all alternative rule branches until goals succeed or fail.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Control Primitives:</strong>
+          <ul>
+            <li><strong>Cut (<code>!</code>):</strong> Prunes alternative search branches. Prevents unwanted backtracking.</li>
+            <li><strong>Fail:</strong> Forces immediate failure.</li>
+            <li><strong>Cut-Fail Combination:</strong> Expresses negative conditions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 3</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Code Patterns -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Prolog Coding</div>
+      <h2>Practical Implementation Patterns</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <strong>Family Tree Knowledge Base:</strong>
+        <pre><code>parent(pam, bob).   parent(tom, bob).   parent(tom, liz).
+parent(bob, ann).   parent(bob, pat).   parent(pat, jim).
+
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+ancestor(X, Z) :- parent(X, Z).
+ancestor(X, Z) :- parent(X, Y), ancestor(Y, Z).</code></pre>
+      </div>
+      <div class="highlight-box" style="margin-top: 10px;">
+        <strong>Lab Practical Connection:</strong> Practicals #5 and #6 implement animal classification and complex family trees using Prolog.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

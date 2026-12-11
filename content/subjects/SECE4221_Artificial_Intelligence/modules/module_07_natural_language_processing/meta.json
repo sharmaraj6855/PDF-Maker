@@ -1,0 +1,19 @@
+{
+  "module_ref": "MOD-07",
+  "module_title": "Natural Language Processing",
+  "full_title": "MOD-07: Natural Language Processing (NLP)",
+  "hours": 5,
+  "weightage_pct": 10,
+  "section": "Section II",
+  "bloom_taxonomy_level": "2, 3 (Understand, Apply)",
+  "course_outcome": "CO5",
+  "topics": [
+    "Introduction to Natural Language Processing & Challenges",
+    "Phonological and Morphological Processing",
+    "Syntactic Analysis: Context-Free Grammars (CFG) & Parsing",
+    "Semantic Analysis: Meaning Representations & Word Sense Disambiguation",
+    "Discourse and Pragmatic Processing: Anaphora Resolution",
+    "Spell Checking & Edit Distance Algorithms"
+  ]
+}
+

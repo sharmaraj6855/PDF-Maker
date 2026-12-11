@@ -1,0 +1,74 @@
+{
+  "subject_code": "SECE4221",
+  "subject_name": "Artificial Intelligence",
+  "total_practical_hours": 30,
+  "practicals": [
+    {
+      "sr_no": 1,
+      "title": "Overview of Artificial Intelligence Systems",
+      "hours": 2,
+      "description": "Exploration of modern AI systems, architecture components, intelligent agents, and environment classification."
+    },
+    {
+      "sr_no": 2,
+      "title": "Breadth-First Search (BFS) Implementation",
+      "hours": 2,
+      "description": "Write a program in Python to implement BFS for 8-puzzle problem or Water Jug problem."
+    },
+    {
+      "sr_no": 3,
+      "title": "Depth-First Search (DFS) Implementation",
+      "hours": 2,
+      "description": "Write a program in Python to implement DFS for 8-puzzle problem or Water Jug problem."
+    },
+    {
+      "sr_no": 4,
+      "title": "A* Search Algorithm Implementation",
+      "hours": 4,
+      "description": "Write a program to implement A* search using Euclidean or Manhattan distance heuristic for pathfinding."
+    },
+    {
+      "sr_no": 5,
+      "title": "Prolog Knowledge Base: Animal & Behavioral Characteristics",
+      "hours": 2,
+      "description": "Prolog representation of animals, mammals, traits, and behavioral characteristics using facts and rules."
+    },
+    {
+      "sr_no": 6,
+      "title": "Prolog Family Tree with Complex Relationships",
+      "hours": 2,
+      "description": "Prolog implementation of a simple family tree with parent, ancestor, sibling, and cousin predicates."
+    },
+    {
+      "sr_no": 7,
+      "title": "Exploration of Python Packages for AI",
+      "hours": 2,
+      "description": "Hands-on exploration of NumPy, SciPy, NLTK, SymPy, and Scikit-learn applicable in AI and machine learning."
+    },
+    {
+      "sr_no": 8,
+      "title": "Bayesian Network Construction",
+      "hours": 4,
+      "description": "Write a Python program to construct a Bayesian Network and define conditional probability distributions from given data."
+    },
+    {
+      "sr_no": 9,
+      "title": "Inference from Bayesian Network",
+      "hours": 2,
+      "description": "Write a Python program to infer posterior probabilities from the constructed Bayesian Network."
+    },
+    {
+      "sr_no": 10,
+      "title": "Character Recognition Application",
+      "hours": 4,
+      "description": "Implement a handwritten/printed character recognition system using Python and basic neural networks / KNN."
+    },
+    {
+      "sr_no": 11,
+      "title": "Natural Language Processing (NLP) Application",
+      "hours": 4,
+      "description": "Build an NLP application (sentiment analysis or spam detector) using tokenization, stop-word removal, and TF-IDF."
+    }
+  ]
+}
+

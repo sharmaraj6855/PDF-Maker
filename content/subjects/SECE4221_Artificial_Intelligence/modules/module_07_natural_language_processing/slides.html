@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/slides/slides.css">
+  <title>SECE4221 - Module 07 Presentation</title>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title-layout">
+    <div class="inst-badge">P P Savani University &bull; School of Engineering</div>
+    <h1>SECE4221: Artificial Intelligence</h1>
+    <div class="subtitle">Module 07: Natural Language Processing (NLP)</div>
+    <div class="author-info">
+      <strong>Instructor:</strong> Mr. Raj Kumar Sharma &nbsp;|&nbsp; 
+      <strong>Hours:</strong> 5 Hrs &nbsp;|&nbsp; <strong>Weightage:</strong> 10%
+    </div>
+  </section>
+
+  <!-- Slide 2: NLP Pipeline -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">NLP Pipeline</div>
+      <h2>The Five Core Levels of Linguistic Processing</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>1. Morphology & Lexicon:</strong>
+          <ul>
+            <li>Tokenization, stemming (Porter), lemmatization.</li>
+            <li>Part-of-Speech (POS) tagging.</li>
+          </ul>
+          <strong>2. Syntax:</strong>
+          <ul>
+            <li>Grammatical tree construction via CFGs.</li>
+            <li>Top-down vs bottom-up parsing.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>3. Semantics:</strong>
+          <ul>
+            <li>Extracting literal meaning representations.</li>
+            <li>Word Sense Disambiguation (Lesk algorithm).</li>
+          </ul>
+          <strong>4. Discourse & Pragmatics:</strong>
+          <ul>
+            <li>Anaphora / co-reference resolution.</li>
+            <li>Intent classification and conversational context.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 2</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: Syntactic Ambiguity -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Parsing & Ambiguity</div>
+      <h2>Syntactic Trees & Grammar Rules</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <strong>Context-Free Grammar Example:</strong><br>
+        <code>S &rarr; NP VP</code> &nbsp;|&nbsp; <code>NP &rarr; Det N | Det N PP</code> &nbsp;|&nbsp; <code>VP &rarr; V NP | V NP PP</code>
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="highlight-box">
+          <strong>Prepositional Phrase Attachment:</strong><br>
+          <em>"I saw the man with the telescope."</em><br>
+          Interpretation 1: The man had the telescope ($PP$ attaches to $NP$).<br>
+          Interpretation 2: I used the telescope to see ($PP$ attaches to $VP$).
+        </div>
+        <div class="highlight-box">
+          <strong>Efficient Parsing:</strong><br>
+          CYK (Cocke-Younger-Kasami) algorithm and Chart Parsing employ dynamic programming to avoid exponential re-evaluations.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 3</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Spell Checking & Applications -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Applications</div>
+      <h2>Spell Checking & Lab Connections</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Spell Checking Mechanism:</strong>
+          <ul>
+            <li><strong>Levenshtein Edit Distance:</strong> Insertion, Deletion, Substitution costs.</li>
+            <li><strong>N-Gram Language Models:</strong> Prior probabilities $P(w_i \mid w_{i-1})$.</li>
+            <li>Candidate ranking: $\arg\max_c P(c) \cdot P(w \mid c)$.</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <strong>Practical #11 Connection:</strong>
+          <ul>
+            <li>Building an NLP Sentiment Classifier in Python using NLTK and Scikit-learn.</li>
+            <li>Feature extraction: Bag of Words, TF-IDF vectors, and Naive Bayes classification.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

@@ -1,0 +1,13 @@
+{
+  "name": "pdf_slides_maker",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Academic Content and PDF/Slides Generation Pipeline",
+  "scripts": {
+    "render": "node scripts/render_pdf.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^25.10.0"
+  }
+}
+

@@ -1,0 +1,63 @@
+{
+  "course_code": "SECE4221",
+  "course_name": "Artificial Intelligence",
+  "department": "Department of Computer Engineering",
+  "school": "School of Engineering",
+  "institution": "P P Savani University",
+  "author": "Mr. Raj Kumar Sharma",
+  "academic_year": "2026 - 2027",
+  "semester": "Semester 7 / 8",
+  "prerequisite": "Data Structures (SECE2221)",
+  "credits": {
+    "theory_hours_per_week": 3,
+    "practical_hours_per_week": 2,
+    "tutorial_hours_per_week": 0,
+    "total_credits": 4
+  },
+  "examination_scheme": {
+    "theory": { "continuous_evaluation": 40, "end_sem_exam": 60 },
+    "practical": { "continuous_evaluation": 40, "end_sem_exam": 60 },
+    "total_marks": 200
+  },
+  "objectives": [
+    "To help learners understand the basics and foundations of Artificial Intelligence.",
+    "To develop awareness of future intelligence roles and introduce machine intelligence paradigms.",
+    "To design AI agents, problem-solving search strategies, and knowledge-based reasoning systems."
+  ],
+  "course_outcomes": {
+    "CO1": "Understand the search technique procedures applied to real-world problems.",
+    "CO2": "Understand and use various types of logic and knowledge representation schemes.",
+    "CO3": "Use Prolog programming language using predicate logic.",
+    "CO4": "Understand various game playing techniques and apply them in programs.",
+    "CO5": "Gain knowledge in AI applications and recent advances in Artificial Intelligence."
+  },
+  "textbooks": [
+    {
+      "title": "Artificial Intelligence: A Modern Approach",
+      "authors": "Stuart Russell and Peter Norvig",
+      "edition": "Pearson, 4th Edition",
+      "year": "2020"
+    }
+  ],
+  "reference_books": [
+    {
+      "title": "Artificial Intelligence",
+      "authors": "Elaine Rich, Kevin Knight, Shivashankar B. Nair",
+      "edition": "McGraw-Hill, 3rd Edition",
+      "year": "2008"
+    },
+    {
+      "title": "Neural Networks and Deep Learning",
+      "authors": "Charu C. Aggarwal",
+      "edition": "Springer, 1st Edition",
+      "year": "2018"
+    },
+    {
+      "title": "Prolog Programming for Artificial Intelligence",
+      "authors": "Ivan Bratko",
+      "edition": "Addison-Wesley, 4th Edition",
+      "year": "2011"
+    }
+  ]
+}
+

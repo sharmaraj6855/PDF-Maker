@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/pdf/styles.css">
+  <title>MOD-06: Game Theory and Adversarial Search</title>
+</head>
+<body>
+  <h1>MOD-06: Game Theory</h1>
+
+  <div class="card">
+    <strong>Course:</strong> SECE4221 - Artificial Intelligence &nbsp;|&nbsp; 
+    <strong>Theory Hours:</strong> 05 &nbsp;|&nbsp; 
+    <strong>Weightage:</strong> 10% &nbsp;|&nbsp; 
+    <strong>RBT Level:</strong> 5, 6 (Evaluate, Create)
+  </div>
+
+  <h2>1. Introduction to Adversarial Games</h2>
+  <p>
+    In classical search, the agent operates in an environment where no other goal-directed entity opposes its actions. In <strong>adversarial game playing</strong>, multiple agents compete with conflicting utility goals. A standard two-player game is formally defined as:
+  </p>
+  <ul>
+    <li><strong>$S_0$:</strong> Initial game state (e.g., initial board layout in Chess or Tic-Tac-Toe).</li>
+    <li><strong>$Player(s)$:</strong> Determines which player has the move in state $s$.</li>
+    <li><strong>$Actions(s)$:</strong> Set of legal moves available in state $s$.</li>
+    <li><strong>$Result(s, a)$:</strong> Transition model describing board state after move $a$.</li>
+    <li><strong>$Terminal\text{-}Test(s)$:</strong> True when the game is over; states where game has ended are terminal states.</li>
+    <li><strong>$Utility(s, p)$:</strong> Objective score function for player $p$ at terminal state $s$ (e.g., $+1$ for win, $-1$ for loss, $0$ for draw).</li>
+  </ul>
+
+  <h2>2. The Minimax Algorithm</h2>
+  <p>
+    Minimax computes the optimal move for player <strong>MAX</strong> assuming opponent <strong>MIN</strong> plays optimally.
+  </p>
+  <div class="card">
+    $$Minimax(s) = \begin{cases} 
+      Utility(s) & \text{if } Terminal\text{-}Test(s) \\
+      \max_{a \in Actions(s)} Minimax(Result(s, a)) & \text{if } Player(s) = MAX \\
+      \min_{a \in Actions(s)} Minimax(Result(s, a)) & \text{if } Player(s) = MIN 
+    \end{cases}$$
+  </div>
+  <p>
+    Minimax performs a complete depth-first exploration of the game tree. For branching factor $b$ and search depth $m$, the time complexity is $O(b^m)$ and space complexity is $O(bm)$.
+  </p>
+
+  <div class="page-break"></div>
+
+  <h2>3. Alpha-Beta Pruning</h2>
+  <p>
+    Alpha-Beta pruning returns the identical minimax value while eliminating subtrees that cannot influence the final decision:
+  </p>
+  <ul>
+    <li><strong>$\alpha$ (Alpha):</strong> The value of the best (highest-value) choice found so far along the path for MAX. Initialized to $-\infty$.</li>
+    <li><strong>$\beta$ (Beta):</strong> The value of the best (lowest-value) choice found so far along the path for MIN. Initialized to $+\infty$.</li>
+  </ul>
+  <div class="card">
+    <strong>Pruning Condition:</strong> Whenever $\alpha \ge \beta$, the current node can be pruned (cutoff) because neither player would permit play to enter that branch under rational play.
+  </div>
+  <p>
+    With perfect move ordering, alpha-beta pruning reduces the effective branching factor to $\sqrt{b}$, reducing time complexity to $O(b^{m/2})$, effectively doubling the search depth achievable in equal time.
+  </p>
+
+  <h2>4. Evaluation Functions & Heuristics</h2>
+  <p>
+    For complex games (e.g., Chess with $10^{120}$ states), searching to the terminal depth is intractable. Search is cut off at depth $d$, and terminal utility is replaced by a heuristic <strong>Evaluation Function</strong> $Eval(s)$:
+  </p>
+  <ul>
+    <li>Weighted linear combination of features: $Eval(s) = w_1 f_1(s) + w_2 f_2(s) + \dots + w_n f_n(s)$.</li>
+    <li>Features include material balance, piece mobility, king safety, and board control.</li>
+  </ul>
+
+  <h2>5. Search Refinements & Techniques</h2>
+  <ul>
+    <li><strong>Iterative Deepening Search (IDS):</strong> Incrementally searches to depths $1, 2, 3, \dots$ until time runs out. Ensures a viable move is always available.</li>
+    <li><strong>Transposition Tables:</strong> Hash tables storing evaluations of previously encountered board positions (handling transpositions where different move orders yield identical states).</li>
+    <li><strong>Quiescence Search:</strong> Overcomes the <em>Horizon Effect</em> by expanding unstable (non-quiescent) positions (e.g., in the middle of piece captures) before applying static evaluation.</li>
+  </ul>
+
+  <h2>Review Questions</h2>
+  <ol>
+    <li>Trace the Minimax value and identify all pruned branches using Alpha-Beta pruning on a provided 3-level game tree.</li>
+    <li>Explain why perfect move ordering is critical to maximizing the efficiency of Alpha-Beta pruning.</li>
+    <li>What is the Horizon Effect in adversarial search, and how does Quiescence Search mitigate it?</li>
+    <li>Compare adversarial game playing with standard single-agent search algorithms (like A*).</li>
+  </ol>
+</body>
+</html>
+

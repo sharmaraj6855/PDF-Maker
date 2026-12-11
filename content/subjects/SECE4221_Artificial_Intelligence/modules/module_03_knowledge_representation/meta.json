@@ -1,0 +1,21 @@
+{
+  "module_ref": "MOD-03",
+  "module_title": "Knowledge Representation",
+  "full_title": "MOD-03: Knowledge Representation & Reasoning",
+  "hours": 9,
+  "weightage_pct": 20,
+  "section": "Section I",
+  "bloom_taxonomy_level": "2, 3 (Understand, Apply)",
+  "course_outcome": "CO2",
+  "topics": [
+    "Representations and Mappings",
+    "Approaches to Knowledge Representation",
+    "Propositional Logic & First-Order Predicate Logic (FOPL)",
+    "Resolution Principle & Clausal Form (CNF)",
+    "Structured KR: Semantic Networks and Frame-Based Systems",
+    "Procedural Versus Declarative Knowledge",
+    "Forward Reasoning vs Backward Reasoning",
+    "Symbolic Reasoning Under Uncertainty: Non-Monotonic Reasoning"
+  ]
+}
+

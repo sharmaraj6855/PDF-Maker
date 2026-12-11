@@ -1,0 +1,19 @@
+{
+  "module_ref": "MOD-08",
+  "module_title": "Connectionist Models",
+  "full_title": "MOD-08: Connectionist Models & Neural Networks",
+  "hours": 5,
+  "weightage_pct": 15,
+  "section": "Section II",
+  "bloom_taxonomy_level": "2, 3, 4 (Understand, Apply, Analyze)",
+  "course_outcome": "CO5",
+  "topics": [
+    "Biological Foundations & The Artificial Neuron (Perceptron)",
+    "Learning Rules in Neural Networks (Hebbian, Perceptron, Delta Rule)",
+    "Multilayer Perceptrons (MLP) & Backpropagation Algorithm",
+    "Hopfield Networks: Associative Memory & Energy Function",
+    "Recurrent Neural Networks (RNN) and Sequential Modeling",
+    "Applications of Neural Networks in Modern AI"
+  ]
+}
+

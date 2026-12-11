@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/pdf/styles.css">
+  <title>MOD-04: Introduction to Prolog Programming</title>
+</head>
+<body>
+  <h1>MOD-04: Introduction to Prolog</h1>
+
+  <div class="card">
+    <strong>Course:</strong> SECE4221 - Artificial Intelligence &nbsp;|&nbsp; 
+    <strong>Theory Hours:</strong> 04 &nbsp;|&nbsp; 
+    <strong>Weightage:</strong> 5% &nbsp;|&nbsp; 
+    <strong>RBT Level:</strong> 2, 5, 6 (Understand, Evaluate, Create)
+  </div>
+
+  <h2>1. The Logic Programming Paradigm</h2>
+  <p>
+    Prolog (<strong>PRO</strong>gramming in <strong>LOG</strong>ic) was developed in 1972 by Alain Colmerauer and Philippe Roussel with Robert Kowalski. Unlike imperative languages that specify <em>how</em> to compute, Prolog is declarative: the programmer defines <em>what</em> is true (facts and relations), and the runtime inference engine deduces answers through automated theorem proving (SLD-Resolution).
+  </p>
+
+  <h2>2. Fundamental Syntax & Terminology</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Atoms:</strong> Identifiers starting with a lowercase letter or enclosed in single quotes (e.g., <code>socrates</code>, <code>'New York'</code>, <code>cat</code>).</li>
+      <li><strong>Numbers:</strong> Integers and floating-point literals (e.g., <code>42</code>, <code>3.1415</code>).</li>
+      <li><strong>Variables:</strong> Identifiers starting with an uppercase letter or an underscore (e.g., <code>X</code>, <code>Person</code>, <code>_Tail</code>). The single underscore <code>_</code> denotes the anonymous variable.</li>
+      <li><strong>Compound Terms (Structures):</strong> A functor followed by comma-separated arguments in parentheses (e.g., <code>parent(john, mary)</code>, <code>date(2026, 11, 4)</code>).</li>
+    </ul>
+  </div>
+
+  <h2>3. Facts, Rules, and Queries</h2>
+  <p><strong>Facts:</strong> Assert unconditional truths about the domain:</p>
+  <pre><code>human(socrates).
+human(plato).
+parent(bob, ann).
+parent(bob, pat).</code></pre>
+
+  <p><strong>Rules:</strong> Conditional assertions having a head and a body separated by the neck operator <code>:-</code> (read as "IF"):</p>
+  <pre><code>mortal(X) :- human(X).
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.</code></pre>
+
+  <p><strong>Queries (Goals):</strong> Questions posed to the Prolog interactive interpreter:</p>
+  <pre><code>?- mortal(socrates).
+true.
+
+?- sibling(ann, Who).
+Who = pat.</code></pre>
+
+  <div class="page-break"></div>
+
+  <h2>4. The Execution Model: Unification & Backtracking</h2>
+  <p>
+    When a query is entered, Prolog attempts to match the goal with facts or rule heads from top to bottom in the database. When a variable is bound, Prolog proceeds to subsequent subgoals. If a subgoal fails, Prolog <strong>backtracks</strong> to the most recent choice point, unbinds the variables, and attempts alternative clauses.
+  </p>
+
+  <h2>5. Control Structures: Cut (<code>!</code>) and Fail</h2>
+  <ul>
+    <li><strong>The Cut (<code>!</code>):</strong> Commits the system to all choices made since the parent rule was selected. Once crossed, Prolog will not backtrack past the cut, pruning the search tree for efficiency or implementing negation-as-failure.</li>
+    <li><strong>The Fail Predicate:</strong> Always fails immediately. Combined with Cut (Cut-Fail pattern), it models exclusionary rules:</li>
+  </ul>
+  <pre><code>non_flyer(X) :- penguin(X), !, fail.
+can_fly(X) :- bird(X).</code></pre>
+
+  <h2>6. Arithmetic Operators in Prolog</h2>
+  <p>
+    In Prolog, arithmetic expressions are not evaluated automatically unless invoked via the <code>is</code> operator:
+  </p>
+  <pre><code>% Correct:
+?- X is 5 + 3.
+X = 8.
+
+% Incorrect (treats + as an unevaluated structure):
+?- X = 5 + 3.
+X = 5 + 3.</code></pre>
+
+  <h3>Recursive Example: Factorial Computation</h3>
+  <pre><code>factorial(0, 1).
+factorial(N, F) :-
+    N &gt; 0,
+    N1 is N - 1,
+    factorial(N1, F1),
+    F is N * F1.</code></pre>
+
+  <h2>Review & Practical Questions</h2>
+  <ol>
+    <li>Translate the following into Prolog: "Every person who owns a dog is an animal lover."</li>
+    <li>Explain the difference between green cuts and red cuts with illustrative examples.</li>
+    <li>Write a recursive Prolog rule <code>length_of_list(List, Count)</code> to compute list length.</li>
+    <li>Trace the step-by-step backtracking behavior for the query <code>?- sibling(X, Y).</code></li>
+  </ol>
+</body>
+</html>
+

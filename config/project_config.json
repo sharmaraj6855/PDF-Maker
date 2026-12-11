@@ -1,0 +1,10 @@
+{
+  "institution": "P P Savani University",
+  "department": "Department of Computer Science",
+  "school": "School of Engineering",
+  "author": "Mr. Raj Kumar Sharma",
+  "academic_year": "2026 - 2027",
+  "theme": "default",
+  "output_formats": ["pdf", "html", "slides"]
+}
+

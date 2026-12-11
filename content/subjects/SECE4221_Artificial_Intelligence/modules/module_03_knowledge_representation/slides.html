@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/slides/slides.css">
+  <title>SECE4221 - Module 03 Presentation</title>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title-layout">
+    <div class="inst-badge">P P Savani University &bull; School of Engineering</div>
+    <h1>SECE4221: Artificial Intelligence</h1>
+    <div class="subtitle">Module 03: Knowledge Representation & Automated Reasoning</div>
+    <div class="author-info">
+      <strong>Instructor:</strong> Mr. Raj Kumar Sharma &nbsp;|&nbsp; 
+      <strong>Hours:</strong> 9 Hrs &nbsp;|&nbsp; <strong>Weightage:</strong> 20%
+    </div>
+  </section>
+
+  <!-- Slide 2: Approaches to KR -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Knowledge Representation</div>
+      <h2>Core Approaches to Representing Knowledge</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>1. Relational Knowledge:</strong>
+          <ul>
+            <li>Tabular records representing facts and entities.</li>
+            <li>Limited inferential capability.</li>
+          </ul>
+          <strong>2. Inheritable Knowledge:</strong>
+          <ul>
+            <li>Taxonomic trees with <code>isa</code> and <code>instance</code> links.</li>
+            <li>Strict inheritance and default overriding.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>3. Inferential Knowledge:</strong>
+          <ul>
+            <li>Formal mathematical logic (FOPL).</li>
+            <li>Guaranteed sound and complete inference procedures.</li>
+          </ul>
+          <strong>4. Procedural Knowledge:</strong>
+          <ul>
+            <li>Domain rules embedded in imperative routines.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 2</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: Resolution & Refutation -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Automated Deduction</div>
+      <h2>The Resolution Refutation Principle</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <strong>The Rule:</strong> From $(A \lor B)$ and $(\neg B \lor C)$, infer $(A \lor C)$ using unification.
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="highlight-box">
+          <strong>Conversion to CNF:</strong>
+          <ol>
+            <li>Eliminate $\implies$ and $\iff$.</li>
+            <li>Push $\neg$ inwards using De Morgan's laws.</li>
+            <li>Standardize variables.</li>
+            <li>Skolemize existential variables.</li>
+            <li>Drop universal quantifiers ($\forall$).</li>
+            <li>Distribute $\lor$ over $\land$.</li>
+          </ol>
+        </div>
+        <div class="highlight-box">
+          <strong>Refutation Process:</strong>
+          <ul>
+            <li>Negate the target query ($\neg Goal$).</li>
+            <li>Add negated goal to clausal axiom set.</li>
+            <li>Iteratively resolve complementary pairs.</li>
+            <li>Reaching the empty clause ($\Box$) proves the original hypothesis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 3</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Structured Schemes -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Knowledge Structures</div>
+      <h2>Semantic Networks & Frames</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Semantic Networks:</strong>
+          <ul>
+            <li>Nodes represent objects, concepts, or events.</li>
+            <li>Arcs represent binary semantic relations.</li>
+            <li>Inheritance along <code>isa</code> hierarchy.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Frame-Based Systems:</strong>
+          <ul>
+            <li>Collections of labeled slots and fillers.</li>
+            <li>Supports default reasoning.</li>
+            <li>Attached procedures (demons): <code>if-needed</code>, <code>if-added</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top: 16px;">
+        <strong>Forward vs Backward Chaining:</strong> Forward is data-driven (premises &rarr; conclusion); Backward is goal-driven (hypothesis &rarr; premises, utilized by Prolog).
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

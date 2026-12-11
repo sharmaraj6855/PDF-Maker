@@ -1,0 +1,19 @@
+{
+  "module_ref": "MOD-02",
+  "module_title": "State Space Search & Heuristic Search Techniques",
+  "full_title": "MOD-02: Problems, State Space Search & Heuristic Search Techniques",
+  "hours": 7,
+  "weightage_pct": 15,
+  "section": "Section I",
+  "bloom_taxonomy_level": "1, 2, 3 (Remember, Understand, Apply)",
+  "course_outcome": "CO1",
+  "topics": [
+    "Defining Problems as State Space Search",
+    "Production Systems: Control and Search Strategies",
+    "Uninformed Search: Depth First Search (DFS) & Breadth First Search (BFS)",
+    "Heuristic Search: Greedy Best First Search",
+    "Hill Climbing: Simple, Steepest Ascent, and Pitfalls",
+    "A* Search Algorithm: Admissibility, Consistency, and Optimality"
+  ]
+}
+

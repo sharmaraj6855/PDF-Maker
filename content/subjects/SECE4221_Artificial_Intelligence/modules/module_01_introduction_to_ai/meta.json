@@ -1,0 +1,18 @@
+{
+  "module_ref": "MOD-01",
+  "module_title": "Introduction to Artificial Intelligence",
+  "full_title": "MOD-01: Introduction to Artificial Intelligence",
+  "hours": 2,
+  "weightage_pct": 5,
+  "section": "Section I",
+  "bloom_taxonomy_level": "1, 2 (Remember, Understand)",
+  "course_outcome": "CO1, CO5",
+  "topics": [
+    "The AI Problems",
+    "The Underlying Assumption (Physical Symbol System Hypothesis)",
+    "AI Techniques and Definitions",
+    "Major Areas and Applications of AI",
+    "History of Artificial Intelligence"
+  ]
+}
+

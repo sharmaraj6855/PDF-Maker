@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/slides/slides.css">
+  <title>SECE4221 - Module 08 Presentation</title>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title-layout">
+    <div class="inst-badge">P P Savani University &bull; School of Engineering</div>
+    <h1>SECE4221: Artificial Intelligence</h1>
+    <div class="subtitle">Module 08: Connectionist Models & Neural Networks</div>
+    <div class="author-info">
+      <strong>Instructor:</strong> Mr. Raj Kumar Sharma &nbsp;|&nbsp; 
+      <strong>Hours:</strong> 5 Hrs &nbsp;|&nbsp; <strong>Weightage:</strong> 15%
+    </div>
+  </section>
+
+  <!-- Slide 2: Artificial Neuron & Perceptron -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Connectionist Models</div>
+      <h2>The Perceptron & Learning Rules</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Perceptron Model:</strong><br>
+          $$y = f\left(\sum_{i=1}^n w_i x_i + b\right)$$
+          <ul>
+            <li>Non-linear activation functions: Sigmoid, Tanh, ReLU.</li>
+            <li>Limited to linearly separable decision boundaries (cannot solve XOR without hidden layers).</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <strong>Key Learning Rules:</strong>
+          <ul>
+            <li><strong>Hebbian Learning:</strong> $\Delta w = \eta y_i y_j$ (co-activation).</li>
+            <li><strong>Perceptron Rule:</strong> $\Delta w_i = \eta (t - y) x_i$.</li>
+            <li><strong>Delta Rule (LMS):</strong> Gradient descent on squared error.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 2</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: MLP & Backpropagation -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Deep Architectures</div>
+      <h2>Multilayer Perceptron & Backpropagation</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <strong>Universal Approximation Theorem:</strong> An MLP with at least one non-linear hidden layer can approximate any continuous function.
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="highlight-box">
+          <strong>Backpropagation Algorithm:</strong>
+          <ol>
+            <li><strong>Forward Pass:</strong> Compute activations and loss $E$.</li>
+            <li><strong>Backward Pass:</strong> Apply chain rule to compute error gradients $\delta$.</li>
+            <li><strong>Weight Updates:</strong> $w \leftarrow w - \eta \frac{\partial E}{\partial w}$.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <strong>Practical #10 Connection:</strong>
+          <ul>
+            <li>Handwritten Character Recognition in Python.</li>
+            <li>Trains an MLP / KNN classifier on character pixel grids.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 3</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Hopfield & RNN -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Recurrent Networks</div>
+      <h2>Hopfield Networks & Recurrent Models</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Hopfield Networks:</strong>
+          <ul>
+            <li>Auto-associative content-addressable memory.</li>
+            <li>Symmetric weights ($w_{ij} = w_{ji}$, $w_{ii} = 0$).</li>
+            <li>Guaranteed convergence to local energy minimum:
+              $$E = -\frac{1}{2} \sum \sum w_{ij} s_i s_j$$
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Recurrent Neural Networks (RNN):</strong>
+          <ul>
+            <li>Feedback loops capture sequential/temporal context.</li>
+            <li>Hidden state: $h_t = f(W_{hh} h_{t-1} + W_{xh} x_t)$.</li>
+            <li>Applications: Speech recognition, language translation, time-series analysis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

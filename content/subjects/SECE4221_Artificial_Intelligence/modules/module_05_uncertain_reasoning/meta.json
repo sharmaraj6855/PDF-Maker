@@ -1,0 +1,21 @@
+{
+  "module_ref": "MOD-05",
+  "module_title": "Uncertain Reasoning and Alternatives",
+  "full_title": "MOD-05: Uncertain Reasoning and Alternatives",
+  "hours": 8,
+  "weightage_pct": 20,
+  "section": "Section II",
+  "bloom_taxonomy_level": "2, 3, 4 (Understand, Apply, Analyze)",
+  "course_outcome": "CO2, CO5",
+  "topics": [
+    "Handling Uncertainty in Real-World AI",
+    "Probability Theory & Bayes' Theorem",
+    "Certainty Factors & Rule-Based Expert Systems",
+    "Bayesian Networks (Belief Networks) & Conditional Independence",
+    "Dempster-Shafer Theory of Evidence",
+    "Fuzzy Sets, Membership Functions, and Fuzzy Logic",
+    "Fuzzy Inference Systems (Mamdani & Sugeno)",
+    "Hidden Markov Models (HMM): Structure, Evaluation, and Decoding"
+  ]
+}
+

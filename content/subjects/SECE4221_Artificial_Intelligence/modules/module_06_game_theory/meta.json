@@ -1,0 +1,20 @@
+{
+  "module_ref": "MOD-06",
+  "module_title": "Game Theory",
+  "full_title": "MOD-06: Game Theory and Adversarial Search",
+  "hours": 5,
+  "weightage_pct": 10,
+  "section": "Section II",
+  "bloom_taxonomy_level": "5, 6 (Evaluate, Create)",
+  "course_outcome": "CO4",
+  "topics": [
+    "Introduction to Adversarial Search and Game Playing",
+    "Zero-Sum Games with Perfect Information",
+    "The Minimax Search Algorithm",
+    "Alpha-Beta Pruning: Concepts and Cutoff Conditions",
+    "Evaluation Functions & Heuristics for Complex Games",
+    "Refinements: Horizon Effect, Transposition Tables, Quiescence Search",
+    "Iterative Deepening in Time-Constrained Games"
+  ]
+}
+

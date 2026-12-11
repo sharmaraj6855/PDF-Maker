@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/slides/slides.css">
+  <title>SECE4221 - Module 06 Presentation</title>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title-layout">
+    <div class="inst-badge">P P Savani University &bull; School of Engineering</div>
+    <h1>SECE4221: Artificial Intelligence</h1>
+    <div class="subtitle">Module 06: Game Theory and Adversarial Search</div>
+    <div class="author-info">
+      <strong>Instructor:</strong> Mr. Raj Kumar Sharma &nbsp;|&nbsp; 
+      <strong>Hours:</strong> 5 Hrs &nbsp;|&nbsp; <strong>Weightage:</strong> 10%
+    </div>
+  </section>
+
+  <!-- Slide 2: Adversarial Search & Minimax -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Adversarial Search</div>
+      <h2>Game Trees & The Minimax Principle</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Two-Player Zero-Sum Games:</strong>
+          <ul>
+            <li><strong>MAX:</strong> Strives to maximize terminal utility.</li>
+            <li><strong>MIN:</strong> Strives to minimize MAX's payoff.</li>
+            <li>Perfect information (deterministic, fully observable).</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <strong>Minimax Recursive Rules:</strong>
+          <ul>
+            <li>If leaf: return utility.</li>
+            <li>If MAX node: $\max$ of children's minimax values.</li>
+            <li>If MIN node: $\min$ of children's minimax values.</li>
+            <li>Complexity: $O(b^m)$ time, $O(bm)$ space.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 2</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: Alpha-Beta Pruning -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Optimization</div>
+      <h2>Alpha-Beta Pruning Efficiency</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <strong>The Pruning Rule:</strong> Prune the branch whenever $\alpha \ge \beta$.
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="card">
+          <strong>$\alpha$ (Alpha):</strong>
+          <ul>
+            <li>Best (highest) value MAX can guarantee so far.</li>
+            <li>Updated only at MAX nodes. Initialized to $-\infty$.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>$\beta$ (Beta):</strong>
+          <ul>
+            <li>Best (lowest) value MIN can guarantee so far.</li>
+            <li>Updated only at MIN nodes. Initialized to $+\infty$.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top: 10px;">
+        <strong>Performance Benefit:</strong> Reduces branching factor from $b$ to $\sqrt{b}$ under optimal move ordering!
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 3</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Real-World Heuristics -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Game Engines</div>
+      <h2>Heuristic Evaluation & Refinements</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Heuristic Evaluation Function:</strong>
+          <ul>
+            <li>Used when game tree cannot be expanded to leaves.</li>
+            <li>Linear combinations: $w_1 f_1(s) + w_2 f_2(s) + \dots$.</li>
+            <li>Evaluates material, control, and mobility.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Practical Refinements:</strong>
+          <ul>
+            <li><strong>Iterative Deepening:</strong> Always have a move ready before time expires.</li>
+            <li><strong>Transposition Tables:</strong> Cache evaluations using Zobrist hashing.</li>
+            <li><strong>Quiescence Search:</strong> Overcomes the Horizon Effect.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

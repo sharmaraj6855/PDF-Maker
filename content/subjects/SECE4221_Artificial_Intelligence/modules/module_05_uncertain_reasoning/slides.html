@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/slides/slides.css">
+  <title>SECE4221 - Module 05 Presentation</title>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title-layout">
+    <div class="inst-badge">P P Savani University &bull; School of Engineering</div>
+    <h1>SECE4221: Artificial Intelligence</h1>
+    <div class="subtitle">Module 05: Uncertain Reasoning and Alternative Paradigms</div>
+    <div class="author-info">
+      <strong>Instructor:</strong> Mr. Raj Kumar Sharma &nbsp;|&nbsp; 
+      <strong>Hours:</strong> 8 Hrs &nbsp;|&nbsp; <strong>Weightage:</strong> 20%
+    </div>
+  </section>
+
+  <!-- Slide 2: Bayes Theorem & Certainty Factors -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Statistical Reasoning</div>
+      <h2>Bayes' Theorem & Certainty Factors</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Bayes' Rule:</strong><br>
+          $$P(H \mid E) = \frac{P(E \mid H) \cdot P(H)}{P(E)}$$
+          <ul>
+            <li>$P(H)$: Prior probability.</li>
+            <li>$P(E \mid H)$: Likelihood.</li>
+            <li>$P(H \mid E)$: Posterior belief.</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <strong>Certainty Factors (MYCIN):</strong><br>
+          $$CF(H, E) = MB(H, E) - MD(H, E)$$
+          <ul>
+            <li>Range: $[-1.0, +1.0]$.</li>
+            <li>Separates belief from disbelief.</li>
+            <li>Rule chaining: $CF_{comb} = CF_1 + CF_2(1 - CF_1)$.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 2</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: Bayesian Networks -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Probabilistic Graphical Models</div>
+      <h2>Bayesian Networks (Belief Networks)</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <strong>Structure:</strong> Directed Acyclic Graph (DAG) + Conditional Probability Tables (CPTs).
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="highlight-box">
+          <strong>Factorization Property:</strong><br>
+          $$P(X_1, \dots, X_n) = \prod_{i=1}^n P(X_i \mid \text{Parents}(X_i))$$
+          Exponential joint table replaced by local compact CPTs.
+        </div>
+        <div class="highlight-box">
+          <strong>Applications in Lab:</strong><br>
+          Practicals #8 & #9: Constructing Bayesian Networks in Python and executing inference algorithms (Variable Elimination).
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 3</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Fuzzy Logic & HMM -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="subject-tag">Alternative Frameworks</div>
+      <h2>Fuzzy Logic & Hidden Markov Models</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Fuzzy Logic (Zadeh):</strong>
+          <ul>
+            <li>Degrees of truth $\mu(x) \in [0, 1]$.</li>
+            <li>Handles linguistic vagueness ("warm", "fast").</li>
+            <li>AND: $\min$, OR: $\max$, NOT: $1 - \mu$.</li>
+            <li>Mamdani / Sugeno Fuzzy Inference Systems.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Hidden Markov Models:</strong>
+          <ul>
+            <li>Temporal sequences with hidden states.</li>
+            <li>Transition matrix $A$, Emission matrix $B$.</li>
+            <li>Forward-Backward (Evaluation).</li>
+            <li>Viterbi Algorithm (Optimal State Decoding).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>SECE4221: Artificial Intelligence</span>
+      <span>Slide 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

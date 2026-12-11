@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../../../../templates/pdf/styles.css">
+  <title>MOD-03: Knowledge Representation & Reasoning</title>
+</head>
+<body>
+  <h1>MOD-03: Knowledge Representation</h1>
+
+  <div class="card">
+    <strong>Course:</strong> SECE4221 - Artificial Intelligence &nbsp;|&nbsp; 
+    <strong>Theory Hours:</strong> 09 &nbsp;|&nbsp; 
+    <strong>Weightage:</strong> 20% &nbsp;|&nbsp; 
+    <strong>RBT Level:</strong> 2, 3 (Understand, Apply)
+  </div>
+
+  <h2>1. Representations and Mappings</h2>
+  <p>
+    An intelligent agent needs an internal model of the external world. Knowledge Representation (KR) establishes a formal mapping between:
+  </p>
+  <ul>
+    <li><strong>Facts in the Real World:</strong> Actual objects, physical constraints, and events.</li>
+    <li><strong>Internal Representations:</strong> Structured symbols, sentences, and data structures manipulated by automated inference programs.</li>
+  </ul>
+  <p>
+    A desirable KR scheme must possess four key properties: <em>Representational Adequacy</em>, <em>Inferential Adequacy</em>, <em>Inferential Efficiency</em>, and <em>Acquisitional Efficiency</em>.
+  </p>
+
+  <h2>2. Approaches to Knowledge Representation</h2>
+  <ol>
+    <li><strong>Simple Relational Knowledge:</strong> Tabular relational structures (similar to database tables).</li>
+    <li><strong>Inheritable Knowledge:</strong> Hierarchical network structures supporting property inheritance through <code>isa</code> and <code>instance</code> links.</li>
+    <li><strong>Inferential Knowledge:</strong> Formal logic systems (Propositional and First-Order Predicate Logic) where formal inference rules deduce novel facts.</li>
+    <li><strong>Procedural Knowledge:</strong> Encoding operational knowledge within executable code and subroutines.</li>
+  </ol>
+
+  <h2>3. First-Order Predicate Logic (FOPL)</h2>
+  <p>
+    Predicate logic extends propositional logic by introducing objects, relations (predicates), functions, and quantifiers:
+  </p>
+  <ul>
+    <li><strong>Universal Quantifier ($\forall$):</strong> "For all $x$". Example: $\forall x (Human(x) \implies Mortal(x))$.</li>
+    <li><strong>Existential Quantifier ($\exists$):</strong> "There exists some $x$". Example: $\exists x (Student(x) \land Pass(x))$.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <h2>4. The Resolution Principle & Clausal Form</h2>
+  <p>
+    Resolution (introduced by J. Alan Robinson in 1965) is an inference rule that operates on sentences converted into <strong>Conjunctive Normal Form (CNF)</strong>.
+  </p>
+  <div class="card">
+    <strong>Resolution Rule:</strong> From clauses $(A \lor B)$ and $(\neg B \lor C)$, infer the resolvent $(A \lor C)$.
+  </div>
+  <p>
+    <strong>Resolution Refutation Procedure:</strong>
+  </p>
+  <ol>
+    <li>Convert all knowledge base axioms into clausal form (eliminate implications, move negations inward, standardize variables, Skolemize, drop universal quantifiers).</li>
+    <li>Negate the theorem/goal to be proven, convert it to clausal form, and add it to the clausal set.</li>
+    <li>Repeatedly resolve pairs of clauses containing complementary literals using Unification.</li>
+    <li>If the empty clause ($\Box$ / Contradiction) is derived, the original theorem is proven valid.</li>
+  </ol>
+
+  <h2>5. Structured Representation Schemes</h2>
+  <div class="card">
+    <p><strong>Semantic Networks:</strong> Graphs where nodes represent concepts or physical entities, and directed labeled arcs represent semantic relationships (e.g., <code>Mammal --isa--> Animal</code>).</p>
+    <p><strong>Frame Systems:</strong> Generalized record structures with named slots and associated slot-fillers, default values, and attached procedures (demons: <code>if-needed</code>, <code>if-added</code>).</p>
+  </div>
+
+  <h2>6. Forward vs Backward Reasoning</h2>
+  <ul>
+    <li><strong>Forward Reasoning (Data-Driven):</strong> Starts from known premises and applies inference rules forward until the goal state is derived. Best suited when data is abundant and goal states are open-ended.</li>
+    <li><strong>Backward Reasoning (Goal-Driven):</strong> Starts from the target hypothesis and works backward to find supporting evidence. Utilized by Prolog and diagnostic expert systems.</li>
+  </ul>
+
+  <h2>7. Non-Monotonic Reasoning</h2>
+  <p>
+    Classical logic is monotonic: adding new axioms never invalidates previously derived theorems. In real-world reasoning, new facts frequently retract prior assumptions (e.g., birds fly, but Tweety is a penguin). Non-monotonic reasoning formalisms include <em>Default Logic</em>, <em>Circumscription</em>, and <em>Truth Maintenance Systems (TMS)</em>.
+  </p>
+
+  <h2>Review Questions</h2>
+  <ol>
+    <li>Differentiate between declarative and procedural knowledge with suitable illustrations.</li>
+    <li>Outline the nine algorithmic steps required to convert FOPL formulas into Conjunctive Normal Form (CNF).</li>
+    <li>Explain Skolemization and provide an example of Skolem constant versus Skolem function.</li>
+    <li>Trace a resolution refutation proof showing that: "Socrates is mortal" given "All men are mortal" and "Socrates is a man".</li>
+  </ol>
+</body>
+</html>
+
