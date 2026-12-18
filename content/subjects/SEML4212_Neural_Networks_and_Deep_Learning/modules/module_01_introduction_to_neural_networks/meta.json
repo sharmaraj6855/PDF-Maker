@@ -1,0 +1,19 @@
+{
+  "module_ref": "MOD-01",
+  "module_title": "Introduction to Neural Networks",
+  "full_title": "MOD-01: Introduction to Neural Networks",
+  "hours": 5,
+  "weightage_pct": 10,
+  "section": "Section I",
+  "bloom_taxonomy_level": "1, 2, 3 (Remember, Understand, Apply)",
+  "course_outcome": "CO1",
+  "topics": [
+    "Biological neuron model",
+    "Artificial neuron",
+    "Neural network architecture",
+    "Learning paradigms (supervised, unsupervised, reinforcement)",
+    "Perceptron",
+    "Multilayer Perceptron (MLP)",
+    "Activation functions"
+  ]
+}

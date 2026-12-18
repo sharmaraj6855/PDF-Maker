@@ -1,0 +1,15 @@
+{
+  "module_ref": "MOD-07",
+  "module_title": "Generative Models",
+  "full_title": "MOD-07: Generative Models",
+  "hours": 5,
+  "weightage_pct": 12,
+  "section": "Section II",
+  "bloom_taxonomy_level": "3, 4, 5 (Apply, Analyze, Evaluate)",
+  "course_outcome": "CO4, CO5",
+  "topics": [
+    "GANs (architecture, training challenges)",
+    "Variational Autoencoders (VAE)",
+    "Applications of generative models"
+  ]
+}

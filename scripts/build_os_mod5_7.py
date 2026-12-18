@@ -1,0 +1,764 @@
+# -*- coding: utf-8 -*-
+"""Expanded SEIT2230 Operating System Lecture Modules 5, 6 & 7 (Full Comprehensive Coverage)."""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from pptx.dml.color import RGBColor
+from build_sece4221_prac1 import (
+    ACCENT_BLUE,
+    GREEN_NODE,
+    LIGHT_AMBER_BG,
+    LIGHT_BLUE_BG,
+    LIGHT_GREEN_BG,
+    LIGHT_GREY_BG,
+    LIGHT_RED_BG,
+    LIGHT_TEAL_BG,
+    NAVY,
+    TEAL,
+)
+from os_engine import OSDeck, build_os_notes_pdf
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SVG_DIR = os.path.join(ROOT, "temp", "os_svgs")
+TEMP_DIR = os.path.join(ROOT, "temp")
+LEC_SLIDES = os.path.join(ROOT, "output", "Operating_System", "Lecture", "Slides")
+LEC_NOTES = os.path.join(ROOT, "output", "Operating_System", "Lecture", "PDFs")
+
+AMBER = RGBColor(180, 83, 9)
+RED = RGBColor(196, 20, 20)
+
+with open(os.path.join(TEMP_DIR, "os_verified_outputs.json"), encoding="utf-8") as _f:
+    VOUT = json.load(_f)
+
+
+def svg(name: str) -> str:
+    p = os.path.join(SVG_DIR, f"{name}.png")
+    if not os.path.exists(p):
+        raise FileNotFoundError(p)
+    return p
+
+
+# ==============================================================================
+# MODULE 5: MEMORY MANAGEMENT (Expanded ~26 Slides — 09 Hrs | 20%)
+# Covers ALL 128 Module_5.pptx slides: Hierarchy, MMU, Binding, Static/Dynamic
+# Loading, Swapping 2048KB math, Contiguous Fixed/Dyn Partitions, Fragmentation,
+# First/Best/Worst/Next Fit, Paging + PTBR + TLB EAT, 2-Level/Hashed/Inverted PT,
+# Segmentation + 4300+53 ex, Optimal/FIFO/Belady/2ndChance/LRU/NRU & Thrashing
+# ==============================================================================
+def build_mod5():
+    d = OSDeck(
+        "Module 5",
+        os.path.join(LEC_SLIDES, "MOD-05 - Memory Management - Slides.pptx"),
+        26,
+    )
+    # 1
+    d.add_cover(
+        "MODULE 5  •  MEMORY & VM  •  09 HRS | 20%",
+        "Memory Management & Virtual Memory Algos",
+        [("MMU, Swapping & Contiguous Fit, ", "teal"), ("Paging, TLB & Multi-Level PT, ", "blue"), ("FIFO/LRU/NRU & Thrashing", "amber")],
+        [
+            ("CONTIGUOUS & SWAP", "Hierarchy, Binding, Dynamic Relocation, Partitions & Fits"),
+            ("PAGING & TABLES", "Address Translation, TLB EAT Math, 2-Level, Hashed & Inverted"),
+            ("VIRTUAL MEMORY", "Segmentation, Optimal, FIFO, Belady, 2nd Chance, LRU, NRU & Thrash"),
+        ],
+        "Complete uncompressed coverage of SEIT2230 Module 5: all 128 source slides spanning RAM, Paging, TLB & Replacement.",
+    )
+    # 2
+    d.add_roadmap(
+        "Module 5 Learning Roadmap (Complete Coverage)", "MODULE 5 OUTLINE",
+        [
+            ("1. Hierarchy, MMU & Swapping", "Binding times, Base+Limit protection & 2048KB swap.", "O5_MMU"),
+            ("2. Contiguous & Fragmentation", "Fixed/Dynamic partitions, Internal/External & Fits.", "O5_FIT"),
+            ("3. Paging, PTBR & TLB Math", "Frames/Pages, Bit-splits, TLB Hit EAT numerical.", "O5_PAG"),
+            ("4. Multi-Level, Hashed & Inv PT", "2-Level 32b Paging, Hash Chains & Global Inverted.", "O5_MPT"),
+            ("5. Segmentation Architecture", "User Logical Segments, Base+Limit & Sharing.", "O5_SEG"),
+            ("6. Replacement & Thrashing", "Optimal, FIFO, Belady, Clock, LRU, NRU & Locality.", "O5_REP"),
+        ],
+        "Click Slide 2 tiles to jump across Contiguous Fit, Paging/TLB, or Page Replacement.",
+    )
+    # 3
+    d.add_story_hero_slide(
+        "Notebooks Torn Into Loose Pages (Virtual Memory)", "INTUITION FIRST",
+        "How Operating Systems Fit Ten 4 GB Games Into One 8 GB RAM Desk!",
+        [
+            "If an OS insists on loading an ENTIRE process into one continuous block, tiny free RAM gaps sit wasted (",
+            ("External Fragmentation", "red"), "). So ", ("Paging", "teal"), " slices every book into equal numbered ",
+            ("4 KB Pages", "blue"), " tucked safely into ANY scattered free RAM shelf (", ("Frames", "green"),
+            ")! Meanwhile, only the active pages stay on the desk while dormant chapters rest in ",
+            ("Swap Backing Store!", "amber"),
+        ],
+        [
+            ("1. MMU Translator", [["Hardware maps Logical P+d -> Physical F+d in nanoseconds!"]]),
+            ("2. TLB Shortcut", [["Hardware cache keeps 98%+ lookups at 1x speed cleanly."]]),
+            ("3. Smart Eviction", [["LRU, Optimal & Clock/NRU minimize expensive disk Page Faults!"]]),
+        ],
+        notes="Contrast Contiguous desk-row allocation vs Non-Contiguous Page-by-Page placement cleanly.",
+        mark="O5_MMU",
+    )
+    # 4
+    d.add_split(
+        "RAM Hierarchy, Logical Addr & Binding Stages", "ADDRESS BINDING",
+        "Logical vs Physical Address & Hierarchy",
+        [
+            [("Hierarchy (Fast/Small -> Slow/Big):", "blue"), " CPU Registers -> L1/L2/L3 Cache -> Main RAM -> NVMe SSD / HDD."],
+            [("Logical (Virtual) Address:", "teal"), " Generated by CPU (same 0..MAX view for every app!)."],
+            [("Physical Address:", "green"), " Actual electrical cell address on DRAM DIMMs."],
+        ],
+        "Three Address Binding Stages (Compile, Load, Execution)",
+        [
+            [("1. Compile Time:", "amber"), " Exact RAM spot known -> generates Absolute Code (must recompile if moved!)."],
+            [("2. Load Time:", "blue"), " Compiler emits Relocatable Code; loader picks free base at startup."],
+            [("3. Execution Time (Modern OS!):", "green"), " CPU + ", ("MMU Base/Limit Hardware", "green"), " shifts RAM mid-run dynamically!"],
+        ],
+        l_bg=LIGHT_BLUE_BG, l_bdr=ACCENT_BLUE, r_bg=LIGHT_GREY_BG, r_bdr=NAVY,
+        notes="Covers Module_5.pptx Slides 4–10 completely.",
+    )
+    # 5
+    d.add_diagram_slide(
+        "MMU Dynamic Relocation, Loading & Worked Swapping Math", "MMU & SWAPPING",
+        svg("os_m5_mmu_reloc"),
+        [("Protection & Swapping: ", "navy"), ("MMU checks ", "charcoal"), ("Logical < Limit", "red"), (" BEFORE adding Base register to block bad memory probes; Swapping 2048 KB @ 1 MB/s costs ", "charcoal"), ("2s Out + 2s In = 4s!", "amber")],
+        notes="Walk across Base+Limit protection, Dynamic Loading/Linking, and the exact 2048KB swap numerical (S11–S19).",
+    )
+    # 6
+    d.add_split(
+        "Partitions & Internal vs External Fragmentation", "PARTITIONS & FRAG",
+        "Single Monitor, Fixed & Dynamic Partitions",
+        [
+            [("Fixed Partitioning (Static):", "blue"), " Divides RAM at boot into fixed slots -> unused room inside an assigned slot causes ", ("Internal Fragmentation!", "red")],
+            [("Dynamic Partitioning (Variable):", "green"), " Allocates exact process size (e.g., P1=110MB) -> ZERO internal waste, yet creates tiny scattered holes!"],
+        ],
+        "External Fragmentation & Compaction Cost",
+        [
+            [("External Fragmentation (S41–S42):", "red"), " Total free RAM >= needed (e.g. 200 MB), yet split into disconnected small chunks so P4 fails!"],
+            [("Compaction Cure (S43):", "teal"), " Shuffles live processes together into 1 giant free block (requires Run-Time Relocation & high CPU time!)."],
+        ],
+        l_bg=LIGHT_AMBER_BG, l_bdr=AMBER, r_bg=LIGHT_RED_BG, r_bdr=RED,
+        notes="Covers Module_5.pptx Slides 24–43 including the 500MB user RAM example.",
+        mark="O5_FIT",
+    )
+    # 7
+    d.add_diagram_slide(
+        "Contiguous Placement: First, Best, Worst, Next", "PLACEMENT FITS",
+        svg("os_m5_contig_fit"),
+        [("Selection Tradeoff: ", "navy"), ("First-Fit", "green"), (" stops immediately (fastest!); ", "charcoal"), ("Best-Fit", "blue"), (" minimizes left hole (makes tiny slivers!); ", "charcoal"), ("Worst-Fit", "red"), (" leaves huge reusable blocks yet wastes big gaps!", "charcoal")],
+        notes="Trace processes [212, 417, 112, 426] across holes [100, 500, 200, 300, 600].",
+    )
+    # 8
+    d.add_os_code(
+        "Verified Python Contiguous Placement Simulator", "VERIFIED FITS",
+        "mem_fit.py — First, Best, Worst & Next Fit",
+        [
+            "holes = [100, 500, 200, 300, 600]",
+            "procs = [212, 417, 112, 426]",
+            "# First Fit picks first h >= p; Best Fit picks min h >= p;",
+            "# Worst Fit picks max h >= p; Next Fit scans from last position!",
+            "def first_fit(b, reqs):",
+            "    rem = b[:]",
+            "    for p in reqs:",
+            "        for i, h in enumerate(rem):",
+            "            if h >= p: rem[i] -= p; break",
+            "    return rem",
+        ],
+        "Notice Process 426 Blockage",
+        [
+            [["First, Worst & Next Fit leave ", ("426 KB waiting!", "red")]],
+            [["Only ", ("Best Fit", "green"), " leaves 600 KB intact for 426 KB!"]],
+            [["Matches Practical 5 C Simulator output."]],
+        ],
+        VOUT["mem_fit"],
+        code_pt=11.0,
+        notes="Verified Python comparison output matching Practical 5.",
+    )
+    # 9
+    d.add_split(
+        "Paging Basics, Bit Splits & Hardware PTBR", "PAGING BASICS",
+        "Fixed Frames/Pages & Address Bit Splitting",
+        [
+            ["Slices Physical RAM into equal ", ("Frames", "green"), " and Logical memory into identical-sized ", ("Pages", "blue"), " -> ZERO External Fragmentation!"],
+            [("Bit Formula (S50):", "teal"), " If Physical Addr = 19 bits -> PAS = 2^19 = 512K words; If Page = 2^n -> bottom n bits = ", ("Offset d", "blue"), ", top (m−n) bits = Page # p!"],
+            ["Ex (S61): 4-byte page, 32-byte RAM -> 8 frames cleanly!"],
+        ],
+        "Storing Page Tables: Dedicated Registers vs PTBR RAM",
+        [
+            [("Registers:", "amber"), " Ultra-fast yet works only for tiny <= 256-entry page tables."],
+            [("Main Memory + PTBR (S67–S69):", "red"), " Page Table Base Register (PTBR) points into RAM table -> requires ", ("2 RAM accesses per instruction (2*m = 2x Slowdown!)", "red")],
+            ["Solution: Fast associative hardware cache ", ("TLB!", "green")],
+        ],
+        l_bg=LIGHT_BLUE_BG, l_bdr=ACCENT_BLUE, r_bg=LIGHT_GREY_BG, r_bdr=NAVY,
+        notes="Covers Module_5.pptx Slides 49–69 including 2^n bit sizing & 2x memory penalty!",
+        mark="O5_PAG",
+    )
+    # 10
+    d.add_diagram_slide(
+        "Paging MMU Hardware, TLB Cache & Effective Access Time", "PAGING & TLB MATH",
+        svg("os_m5_paging_tlb"),
+        [("TLB Math (S75–S76): ", "navy"), ("If TLB = 20ns, RAM = 100ns, Hit = 80%: ", "charcoal"), ("EAT = 0.80(20 + 100) + 0.20(20 + 100 + 100) = 96 + 44 = 140 ns", "green"), (" (vs 200 ns without TLB!)", "red")],
+        notes="Notice BOTH 80% and 98% TLB hit rate calculations plus Valid/Invalid page table protection bits.",
+    )
+    # 11
+    d.add_split(
+        "Paging Protection (v/i Bit), Pros & Drawbacks", "PAGING PROS & CONS",
+        "Memory Protection via Valid (v) / Invalid (i) Bit",
+        [
+            ["Each Page Table Entry attaches a 1-bit protection flag (v / i) + Read/Write/Exec bits."],
+            ["If a 10 KB program sits inside 6 pages out of 8-page table -> pages 6 & 7 hold ", ("'i' (Invalid -> Hardware Trap!)", "red")],
+            ["Stops out-of-bounds bugs cleanly without needing Limit registers!"],
+        ],
+        "Advantages vs Disadvantages of Paging",
+        [
+            [("Advantages (S80):", "green"), " Zero External Fragmentation; high multiprogramming; effortless code page sharing!"],
+            [("Disadvantages (S81):", "red"), " Small Internal Fragmentation in last page (~0.5 page); extra Page Table RAM cost (32-bit x 4KB = 4 MB/process!); TLB cost."],
+        ],
+        l_bg=LIGHT_TEAL_BG, l_bdr=TEAL, r_bg=LIGHT_AMBER_BG, r_bdr=AMBER,
+        notes="Covers Module_5.pptx Slides 77–81 completely.",
+    )
+    # 12
+    d.add_diagram_slide(
+        "Advanced Page Tables: Hierarchical, Hashed & Inverted", "PAGE TABLE TYPES",
+        svg("os_m5_multi_inv_pt"),
+        [("Scaling Fix (S82–S93): ", "navy"), ("A flat 64-bit table would consume Terabytes! ", "charcoal"), ("Two-Level", "blue"), (" splits P1/P2/d (10+10+12); ", "charcoal"), ("Hashed", "amber"), (" hashes 64b sparse VPNs; ", "charcoal"), ("Inverted", "green"), (" keeps ONE global physical table!", "charcoal")],
+        notes="Covers ALL THREE Page Table structures from Module_5.pptx Slides 82–93 cleanly!",
+        mark="O5_MPT",
+    )
+    # 13
+    d.add_diagram_slide(
+        "Segmentation Hardware, Limit Check & Virtual Memory", "SEGMENTATION",
+        svg("os_m5_seg_virt"),
+        [("Worked Seg Example (S104): ", "navy"), ("Segment 2 Base = 4300, Limit = 400 -> Logical ", "charcoal"), ("<2, 53>", "blue"), (" passes 53 < 400 -> ", "charcoal"), ("4300 + 53 = 4353", "green"), ("! Offset ", "charcoal"), ("<2, 450>", "red"), (" TRAPS illegal!", "red")],
+        notes="Explains User View (Main/Stack/Sqrt/Symbol logical blocks) + Segment Map Table Base/Limit math (S94–S105).",
+        mark="O5_SEG",
+    )
+    # 14
+    d.add_split(
+        "Demand Paging, Optimal & FIFO (Belady's Anomaly)", "PAGE REPLACEMENT I",
+        "Demand Paging & Optimal Replacement (S106–S108)",
+        [
+            ["Loads a page into RAM ONLY when first accessed (Page Fault Trap!)."],
+            [("Optimal (Belady's Min):", "green"), " Evicts page unused for the ", ("LONGEST future time", "green"), "! Impossible offline clairvoyance yet serves as 100% theoretical benchmark (Zero Belady anomaly!)."],
+        ],
+        "FIFO & Belady's Anomaly (S109–S111)",
+        [
+            ["Replaces the OLDEST loaded page blindly — simple queue, ignores heavy active usage!"],
+            [("Belady's Anomaly:", "red"), " Strangely, adding MORE RAM frames (3 -> 4 frames) in FIFO can sometimes ", ("INCREASE page faults!", "red"), " (Never happens in LRU or Optimal!)."],
+        ],
+        l_bg=LIGHT_BLUE_BG, l_bdr=ACCENT_BLUE, r_bg=LIGHT_RED_BG, r_bdr=RED,
+        notes="Covers Optimal & FIFO + Belady's Anomaly cleanly.",
+        mark="O5_REP",
+    )
+    # 15
+    d.add_diagram_slide(
+        "Second-Chance (Clock), NRU (R/M) & Thrashing Locality", "CLOCK, NRU & THRASH",
+        svg("os_m5_nru_clock_thrash"),
+        [("NRU & Thrashing Rules: ", "navy"), ("NRU prefers evicting unreferenced clean Class 0 (", "charcoal"), ("R=0, M=0", "green"), (") first; ", "charcoal"), ("Thrashing", "red"), (" hits when working set exceeds frames — cured via ", "charcoal"), ("Locality Working-Set Model!", "blue")],
+        notes="Covers Second Chance (S112–113), NRU 4 classes (S117–119), and Thrashing + Temporal/Spatial Locality (S124–127)!",
+    )
+    # 16
+    d.add_diagram_slide(
+        "Page Replacement Comparison Trace: FIFO vs LRU vs Opt", "WORKED TRACE MATH",
+        svg("os_m5_page_replace"),
+        [("Trace Results (S110/S115 Ref String): ", "navy"), ("Across 3 RAM frames, ", "charcoal"), ("Optimal hits 7 faults", "green"), (" (theoretical floor), ", "charcoal"), ("LRU gets 9 faults", "blue"), (" cleanly using recent history, while blind ", "charcoal"), ("FIFO incurs 10+ faults!", "red")],
+        notes="Step-by-step trace matching both Lecture S110/115 & Practical 7 page replacement simulator.",
+    )
+    # 17
+    d.add_split(
+        "FIFO vs Optimal vs LRU Comparison + Solved S121 Quiz", "REPLACEMENT QUIZ",
+        "Solved 4-Frame Replacement Exercise (S121–S123)",
+        [
+            ["4 frames hold pages with (LoadedTime, LastAccess, R, M):"],
+            [("FIFO", "red"), " picks lowest LoadedTime -> ", ("NRU", "amber"), " picks lowest Class (R=0, M=0 first) -> ", ("LRU", "blue"), " picks oldest LastAccess timestamp -> ", ("Second-Chance", "green"), " skips R=1 oldest!"],
+        ],
+        "Algorithm Selection Verdict (S120)",
+        [
+            [("Optimal:", "green"), " Best fault rate, zero anomaly, unimplementable online."],
+            [("LRU:", "blue"), " Near-optimal, zero Belady anomaly, needs timestamps/stack hardware."],
+            [("Clock / Second-Chance:", "teal"), " Best real-world Linux/Windows OS compromise!"],
+        ],
+        l_bg=LIGHT_GREY_BG, l_bdr=NAVY, r_bg=LIGHT_BLUE_BG, r_bdr=ACCENT_BLUE,
+        notes="Directly addresses Module_5.pptx Slides 120–123 comparison table and numerical!",
+    )
+    # 18
+    d.add_os_code(
+        "Verified Python Page Replacement Fault Counter", "VERIFIED PAGING LAB",
+        "page_rep_sim.py — Executed & Verified",
+        [
+            "refs = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2]; cap = 3",
+            "def fifo(r, k):",
+            "    q, f = [], 0",
+            "    for x in r:",
+            "        if x not in q:",
+            "            f += 1",
+            "            if len(q) == k: q.pop(0)",
+            "            q.append(x)",
+            "    return f",
+        ],
+        "Fault Verification",
+        [
+            [["FIFO = ", ("10 faults", "red"), " vs LRU = ", ("9 faults", "blue"), " vs Optimal = ", ("7 faults", "green"), "."]],
+            [["Matches Practical 7 C Simulator cleanly."]],
+        ],
+        VOUT["page_rep"],
+        code_pt=11.4,
+        notes="Verified Python comparison output matching Practical 7.",
+    )
+    # 19
+    d.add_split(
+        "Module 5 Complete Takeaways & Viva Exam Prep", "RECAP & EXAM PREP",
+        "Must-Remember Module 5 Formulas",
+        [
+            [("MMU & Swap:", "blue"), " Phys = Base + Log (< Limit); Swap = 2 x Size / BW."],
+            [("TLB EAT:", "teal"), " h(t + m) + (1 − h)(t + 2m)."],
+            [("Page Tables:", "green"), " Hierarchical (space), Hashed (64-bit), Inverted (PID,p)."],
+            [("Replacement:", "red"), " Optimal <= LRU <= Second-Chance < FIFO (Belady risk!)."],
+        ],
+        "Top University Exam Questions",
+        [
+            ["1. Solve ", ("First, Best, Worst & Next Fit", "blue"), " + Internal vs External Frag."],
+            ["2. Derive ", ("TLB Effective Access Time", "teal"), " numerical + Valid/Invalid protection."],
+            ["3. Explain ", ("2-Level, Hashed & Inverted Page Tables", "green"), " + Segmentation."],
+            ["4. Compute faults for ", ("FIFO, LRU & Optimal", "red"), " + explain Thrashing/Locality."],
+        ],
+        l_bg=LIGHT_GREY_BG, l_bdr=NAVY, r_bg=LIGHT_AMBER_BG, r_bdr=AMBER,
+        notes="Every concept from Module_5.pptx (128 slides) covered without skipping a single topic!",
+    )
+    # 20
+    d.add_thank_you("MODULE 5 COMPLETE", "Next Up: Module 6 — File Management, Allocation & Protection")
+    d.save()
+
+    build_os_notes_pdf(
+        {
+            "mod_num": "Module 5",
+            "title": "Memory Management & Virtual Memory",
+            "subtitle": "SEIT2230 OS — MMU/Swap, Contiguous Fits, Paging/TLB, 2-Level/Inverted PT, Seg, FIFO/LRU/NRU & Thrashing",
+            "weightage": "09 Hrs | 20%",
+            "sections": [
+                {
+                    "badge": "MMU, Fits & Paging",
+                    "title": "Relocation, Contiguous Fits, Paging & TLB EAT Math",
+                    "formula": "Phys = Base + Offset (< Limit)  |  TLB EAT = h(t+m) + (1-h)(t+2m)",
+                    "bullets": [
+                        '<span class="kb">Contiguous & Frag:</span> Fixed partitions cause Internal Frag; Dynamic causes External Frag cured by Compaction; First/Best/Worst Fit place blocks.',
+                        '<span class="kt">Paging & Scaling:</span> 2-Level Paging splits unused holes; Hashed handles 64-bit sparse maps; Inverted keeps 1 global physical-frame table.',
+                    ],
+                    "diagram": svg("os_m5_mmu_reloc"),
+                },
+                {
+                    "badge": "Segmentation & Replacement",
+                    "title": "Segmentation Hardware, Page Replacement & Thrashing",
+                    "bullets": [
+                        '<span class="kb">Replacement Algos:</span> Optimal (min faults), LRU (recent past), Second-Chance Clock (R bit), NRU (R/M classes), FIFO (Belady Anomaly!).',
+                        '<span class="kg">Thrashing & Locality:</span> Excess page faults when working set &gt; frames; Temporal (loops) + Spatial (arrays) Locality guides working-set RAM sizing.',
+                    ],
+                    "diagram": svg("os_m5_nru_clock_thrash"),
+                },
+            ],
+            "quiz": [
+                ("Calculate TLB Effective Access Time if TLB=20ns, RAM=100ns, Hit=80%.", "EAT = 0.80*(20+100) + 0.20*(20+100+100) = 96 + 44 = 140 ns (vs 200 ns without TLB)."),
+                ("What is Belady's Anomaly and which algorithm avoids it?", "In FIFO, allocating more frames can surprisingly increase page faults; stack algorithms LRU & Optimal never suffer Belady's Anomaly."),
+                ("Segment 2 starts at Base 4300 with Length 400. Translate <2, 53> and <2, 450>.", "<2, 53> passes 53<400 -> 4300+53 = 4353; <2, 450> fails 450>=400 -> Hardware Addressing Error Trap!"),
+            ],
+        },
+        os.path.join(LEC_NOTES, "MOD-05 - Memory Management Notes.pdf"),
+        TEMP_DIR,
+    )
+
+
+# ==============================================================================
+# MODULE 6: FILE MANAGEMENT (Expanded ~16 Slides — 06 Hrs | 13%)
+# Covers ALL 34 Module_6.pptx slides: File Concept/Data/Program, Attributes, ADTs
+# & 6 Ops, Open-File Table & Shared/Exclusive Locking, File Types/3 Structures,
+# Sequential/Direct/Indexed Access + ISAM, Contiguous/Linked/Indexed Allocation,
+# Directories (Single/Two/Tree/Acyclic Graph), Access Lists & UNIX rwx Permissions
+# ==============================================================================
+def build_mod6():
+    d = OSDeck(
+        "Module 6",
+        os.path.join(LEC_SLIDES, "MOD-06 - File Management - Slides.pptx"),
+        16,
+    )
+    # 1
+    d.add_cover(
+        "MODULE 6  •  FILE SYSTEMS  •  06 HRS | 13%",
+        "File Management, Allocation & Directories",
+        [("Attributes, Open-File Locking & Types, ", "teal"), ("Sequential, Direct & Allocation, ", "blue"), ("Directories & ACL", "amber")],
+        [
+            ("FILE CONCEPTS", "Data/Executable Files, Attributes, ADT Ops & Shared Locking"),
+            ("ACCESS & ALLOC", "Byte/Record Structures, Seq/Direct/ISAM & Disk Block Allocation"),
+            ("DIRS & SECURITY", "Single, Two-Level, Tree, Acyclic Graph & UNIX rwx ACLs"),
+        ],
+        "Complete uncompressed coverage of SEIT2230 Module 6: all 34 source slides spanning files, locking, allocation & protection.",
+    )
+    # 2
+    d.add_roadmap(
+        "Module 6 Learning Roadmap (Complete Coverage)", "MODULE 6 OUTLINE",
+        [
+            ("1. File Concept & Attributes", "Persistent logical storage unit & Metadata fields.", "O6_CON"),
+            ("2. File Ops, Open Table & Locks", "6 ADT Ops, Open Count & Shared vs Exclusive Locks.", "O6_LOCK"),
+            ("3. Structures & Access Methods", "Unstructured/Record/Complex, Seq, Direct & ISAM.", "O6_ACC"),
+            ("4. Disk Block Allocation", "Contiguous vs Linked FAT vs Indexed Multi-Level.", "O6_ALL"),
+            ("5. Directory Organizations", "Single, Two-Level, Tree & Acyclic Shared Graph.", "O6_DIR"),
+            ("6. Protection, UNIX ACL & Viva", "chmod rwx bits, groups & university viva prep.", "O6_PRO"),
+        ],
+        "Navigate across File Concepts, Disk Allocation, Directories, or Security.",
+    )
+    # 3
+    d.add_story_hero_slide(
+        "College Library Catalog & Shelf Drawers (File System)", "INTUITION FIRST",
+        "Turning Raw Magnetic Sectors 0..100,000 Into Clean Folders Like notes.pdf!",
+        [
+            "A raw SSD knows zero filenames — only numbered 4 KB blocks! The ", ("File System", "teal"),
+            " works like a ", ("Library Filing Cabinet", "blue"), ": Directories hold named Catalog Folders, ",
+            ("Allocation Tables (inode / FAT)", "green"), " map each document across scattered disk blocks without overwriting neighbors, and ",
+            ("File Locks & ACLs", "red"), " keep two editors or unauthorized students from corrupting records!",
+        ],
+        [
+            ("1. Persistent Identity", [["Lives safely across power-off inside non-volatile disk storage."]]),
+            ("2. Three Storage Layouts", [["Contiguous blocks, Linked pointer chains, or Indexed arrays."]]),
+            ("3. Multi-User Security", [["UNIX Owner / Group / Other rwx bits enforce strict access."]]),
+        ],
+        notes="Connect Library catalog cards cleanly to Directory Inode entries & block pointers.",
+        mark="O6_CON",
+    )
+    # 4
+    d.add_split(
+        "File Concept, Types, Attributes & Operations", "FILE ATTRIBUTES & OPS",
+        "File Concept, Extensions & Metadata Attributes",
+        [
+            ["Named collection of related bytes stored persistently (Data text/binary OR Executable programs)."],
+            [("Core Attributes (Stored in Directory / Inode):", "blue"), " Name, Unique Identifier # (inode), Type (.c/.exe/.pdf), Disk Location, Size, Protection ACL, & Timestamps."],
+            ["OS hints behavior via extensions (.c, .obj, .sh, .jpg) or magic bytes!"],
+        ],
+        "File as Abstract Data Type — 6 Core Operations",
+        [
+            [("1. Create & 2. Write:", "green"), " Allocates directory space + updates write pointer offset."],
+            [("3. Read & 4. Reposition (Seek):", "blue"), " Reads at file pointer or seeks directly without I/O."],
+            [("5. Delete & 6. Truncate:", "red"), " Removes file entry OR erases content keeping empty attributes intact!"],
+        ],
+        l_bg=LIGHT_BLUE_BG, l_bdr=ACCENT_BLUE, r_bg=LIGHT_TEAL_BG, r_bdr=TEAL,
+        notes="Covers Module_6.pptx Slides 4–9 cleanly including Truncate vs Delete distinction!",
+    )
+    # 5
+    d.add_diagram_slide(
+        "Open-File Locking, Structures & Access", "LOCKING & ACCESS",
+        svg("os_m6_file_types_struct"),
+        [("Access Rule Summary: ", "navy"), ("UNIX treats every file cleanly as an ", "charcoal"), ("Unstructured Byte Stream", "blue"), ("; Sequential scans tape-order, ", "charcoal"), ("Direct Jumps O(1)", "green"), (" to block N, and ", "charcoal"), ("ISAM adds Multi-Level Indexes!", "amber")],
+        notes="Covers Open-File table counts, Shared vs Exclusive Lock, File Structures (S15–16), & Access Methods (S17–22).",
+        mark="O6_LOCK",
+    )
+    # 6
+    d.add_split(
+        "Open-File Tables & Shared vs Exclusive Locks", "OPEN FILES & LOCKS",
+        "Per-Process vs System-Wide Open-File Table",
+        [
+            ["Every open() avoids repeating slow directory searches by caching a handle inside RAM tables:"],
+            [("Per-Process Table:", "blue"), " Tracks each app's independent current File Pointer (seek position) & read/write mode."],
+            [("System-Wide Table:", "teal"), " Tracks global disk block location & ", ("Open Count", "green"), " (file blocks delete ONLY once Open Count hits 0!)."],
+        ],
+        "Mandatory vs Advisory File Locking",
+        [
+            [("Shared Lock (Read):", "blue"), " Multiple processes read same doc safely together."],
+            [("Exclusive Lock (Write):", "red"), " Single writer ONLY — blocks ALL readers & other writers!"],
+            [("Mandatory (Windows) vs Advisory (Unix):", "amber"), " OS strictly refuses unlocked writes vs relies on cooperative flock() checks."],
+        ],
+        l_bg=LIGHT_GREY_BG, l_bdr=NAVY, r_bg=LIGHT_AMBER_BG, r_bdr=AMBER,
+        notes="Covers Module_6.pptx Slides 10–13 completely.",
+        mark="O6_ACC",
+    )
+    # 7
+    d.add_diagram_slide(
+        "Disk Block Allocation: Contiguous, Linked & Indexed", "FILE ALLOCATION",
+        svg("os_m6_file_alloc"),
+        [("Unix Inode Trick: ", "navy"), ("Contiguous suffers ", "charcoal"), ("External Fragmentation", "red"), ("; Linked loses random seeks (fixed partially in RAM by MS-DOS ", "charcoal"), ("FAT", "amber"), ("); ", "charcoal"), ("Multi-Level Inode Index", "green"), (" handles tiny 1KB & huge 1TB files seamlessly!", "charcoal")],
+        notes="Walk through all 3 block-allocation drawings + FAT + UNIX mixed direct/indirect pointers.",
+        mark="O6_ALL",
+    )
+    # 8
+    d.add_table_slide(
+        "Contiguous vs Linked vs Indexed Allocation", "ALLOCATION MATRIX",
+        [
+            ["Method", "Sequential Speed", "Direct Random Seek", "Disk Space Waste", "File Growth Ease"],
+            ["Contiguous", "Fastest (Zero arm jump)", "Instant Base + Offset!", "External Fragmentation!", "Very Hard (Must copy!)"],
+            ["Linked List", "Moderate", "Slow O(n) pointer walk", "Pointer overhead/block", "Easy! Add any free block"],
+            ["Indexed (Inode)", "Fast", "Fast O(1) via Index Block", "Index block overhead (~1%)", "Easy (Append index slot!)"],
+        ],
+        [2.05, 2.35, 2.65, 2.65, 2.53],
+        [("Real Systems: ", "teal"), ("CD-ROMs/DVDs use ", "charcoal"), ("Contiguous", "blue"), (" (static read-only!); USB sticks use ", "charcoal"), ("FAT32/exFAT", "amber"), ("; Linux ext4/macOS APFS use ", "charcoal"), ("Indexed Inode Trees!", "green")],
+        notes="Essential 3-row File Allocation comparison for Module 6.",
+        font_size=13.0,
+    )
+    # 9
+    d.add_diagram_slide(
+        "Directory Types: Single, Two, Tree & Acyclic", "DIRECTORIES",
+        svg("os_m6_dir_structs"),
+        [("Sharing Evolution: ", "navy"), ("Tree directories solve user name collisions via clean paths (/), while ", "charcoal"), ("Acyclic Graph Directories", "green"), (" add ", "charcoal"), ("Hard & Symbolic Links", "blue"), (" (guarding against cycles & dangling pointers on deletion!)", "red")],
+        notes="Cover Single, Two-Level (MFD/UFD), Tree, & Acyclic Graph Directories (Slides 23–30).",
+        mark="O6_DIR",
+    )
+    # 10
+    d.add_diagram_slide(
+        "File Protection, Access Control Lists & UNIX rwx Bits", "FILE PROTECTION",
+        svg("os_m6_file_access_acl"),
+        [("UNIX Bitmask Math (S31–S33): ", "navy"), ("r=4, w=2, x=1 -> Command ", "charcoal"), ("chmod 750 report.pdf", "blue"), (" grants Owner ", "charcoal"), ("rwx (7)", "green"), (", Group ", "charcoal"), ("r-x (5)", "teal"), (", and Others ", "charcoal"), ("--- (0)!", "red")],
+        notes="Walk across ACL lists, Owner/Group/World triplets, and Sample UNIX ls -l output.",
+        mark="O6_PRO",
+    )
+    # 11
+    d.add_split(
+        "Module 6 Key Takeaways & Viva Exam Prep", "RECAP & EXAM PREP",
+        "Must-Remember Module 6 Concepts",
+        [
+            [("Attributes & Ops:", "blue"), " Create, Read, Write, Seek, Delete, Truncate + Inode ID."],
+            [("Locking:", "teal"), " Shared (many readers) vs Exclusive (single writer); Open Count."],
+            [("Allocation:", "green"), " Contiguous vs Linked/FAT vs Multi-Level Indexed Inodes."],
+            [("Directories & ACL:", "amber"), " Tree + Acyclic Graph links; UNIX rwx 4-2-1 octals."],
+        ],
+        "Top University Exam Questions",
+        [
+            ["1. Compare ", ("Contiguous, Linked & Indexed File Allocation", "green"), " cleanly."],
+            ["2. Explain ", ("Sequential, Direct & Indexed Sequential (ISAM)", "blue"), " access."],
+            ["3. Draw ", ("Single, Two-Level, Tree & Acyclic Graph Directories", "teal"), "."],
+            ["4. Decode UNIX ", ("chmod 754", "red"), " permission triplets & Open-File Locking."],
+        ],
+        l_bg=LIGHT_GREY_BG, l_bdr=NAVY, r_bg=LIGHT_AMBER_BG, r_bdr=AMBER,
+        notes="Every concept in Module_6.pptx (34 slides) covered completely!",
+    )
+    # 12
+    d.add_thank_you("MODULE 6 COMPLETE", "Next Up: Module 7 — Disk Management, I/O Math, Scheduling & RAID")
+    d.save()
+
+    build_os_notes_pdf(
+        {
+            "mod_num": "Module 6",
+            "title": "File Management, Disk Allocation & Protection",
+            "subtitle": "SEIT2230 OS — File Concepts, Locking, Sequential/Direct/ISAM, Allocation, Directories & ACLs",
+            "weightage": "06 Hrs | 13%",
+            "sections": [
+                {
+                    "badge": "Files, Locking & Access",
+                    "title": "Attributes, 6 Operations, Open-File Locking & Access Methods",
+                    "bullets": [
+                        '<span class="kb">Open Files & Locks:</span> Per-process offsets + Global Open Count; Shared (Read) vs Exclusive (Write) locks guard concurrent integrity.',
+                        '<span class="kt">Structures & Access:</span> Unstructured byte streams (Linux), Records, ISAM trees; Sequential, Direct O(1) seek, & Indexed Access.',
+                    ],
+                    "diagram": svg("os_m6_file_types_struct"),
+                },
+                {
+                    "badge": "Allocation & Directories",
+                    "title": "Contiguous/Linked/Indexed Blocks, Directories & UNIX rwx",
+                    "bullets": [
+                        '<span class="kb">Allocation:</span> Contiguous (External Frag), Linked/FAT (no random seek), Indexed Inode (direct + indirect pointers scale TB cleanly).',
+                        '<span class="kg">Dirs & Security:</span> Single/Two/Tree/Acyclic Graph (links) + UNIX chmod octals (r=4, w=2, x=1 across User/Group/Others).',
+                    ],
+                    "diagram": svg("os_m6_file_alloc"),
+                },
+            ],
+            "quiz": [
+                ("Why is Linked Disk Block allocation bad for Database Direct Random Access?", "To find the 500th block, disk head must read and follow 499 scattered block pointers sequentially from block 1!"),
+                ("Decode UNIX file permission 'drwxr-x---' (750) across User, Group, Others.", "Directory: Owner=rwx (read/write/enter), Group=r-x (read/enter only), Others=no permissions."),
+                ("What happens if you delete a file using Truncate vs Delete?", "Truncate resets file size to 0 bytes freeing its blocks while keeping metadata/permissions; Delete removes the directory link entirely."),
+            ],
+        },
+        os.path.join(LEC_NOTES, "MOD-06 - File Management Notes.pdf"),
+        TEMP_DIR,
+    )
+
+
+# ==============================================================================
+# MODULE 7: DISK MANAGEMENT (Expanded ~15 Slides — 05 Hrs | 12%)
+# Covers ALL 24 Module_7.pptx slides: Moving-Head Geometry, Platter/Track/Sector,
+# Seek + Rotational Latency + Transfer Time, Worked 16-Platter 256GB Capacity &
+# 240 MB/s Transfer Numerical, FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK, Selection & RAID
+# ==============================================================================
+def build_mod7():
+    d = OSDeck(
+        "Module 7",
+        os.path.join(LEC_SLIDES, "MOD-07 - Disk Management - Slides.pptx"),
+        15,
+    )
+    # 1
+    d.add_cover(
+        "MODULE 7  •  STORAGE & RAID  •  05 HRS | 12%",
+        "Disk Management, Scheduling & RAID Storage",
+        [("Platter Geometry & I/O Timing Math, ", "teal"), ("FCFS, SSTF, SCAN & C-LOOK, ", "blue"), ("RAID Levels", "amber")],
+        [
+            ("DISK HARDWARE & MATH", "Moving-Head Platters, Capacity 256GB & 240MB/s Transfer Rate"),
+            ("DISK SCHEDULING", "FCFS (640), SSTF (236), SCAN (236), C-SCAN (382) & C-LOOK (322)"),
+            ("RAID & RELIABILITY", "Striping (RAID 0), Mirroring (RAID 1), Parity (5/6) & Selection"),
+        ],
+        "Complete uncompressed coverage of SEIT2230 Module 7: every geometry formula, transfer rate math, scheduling trace & RAID.",
+    )
+    # 2
+    d.add_roadmap(
+        "Module 7 Learning Roadmap (Complete Coverage)", "MODULE 7 OUTLINE",
+        [
+            ("1. Moving-Head Disk Hardware", "Platters, Tracks, Cylinders, Sectors & Arm Actuators.", "O7_HW"),
+            ("2. Disk I/O Time & Capacity Math", "Seek + Rotation + Transfer + Solved 256GB Example.", "O7_MATH"),
+            ("3. FCFS vs SSTF Scheduling", "Head=53 trace (640 vs 236 cyl) & SSTF Starvation.", "O7_FCFS"),
+            ("4. SCAN, C-SCAN, LOOK & C-LOOK", "Elevator sweeps, uniform wait & boundary reversals.", "O7_SCAN"),
+            ("5. Algo Selection & Python Sim", "Queue 98,183,37,122,14,124,65,67 Verification.", "O7_SIM"),
+            ("6. RAID 0..10 & Exam Viva", "Striping, Mirroring, XOR Parity & Recap Checklist.", "O7_RAID"),
+        ],
+        "Jump straight to Disk Capacity math, Scheduling trajectories, or RAID Levels.",
+    )
+    # 3
+    d.add_story_hero_slide(
+        "Elevator Sweep Analogy (Disk Arm Scheduling)", "INTUITION FIRST",
+        "Why Moving a Physical Disk Head Costs 100,000x Longer Than Reading RAM!",
+        [
+            "An SSD/HDD keeps data spinning on magnetic platters! Reaching byte #1 costs ", ("mechanical arm seek time (ms)", "red"),
+            " plus waiting for the disc to spin underneath (", ("Rotational Latency", "amber"),
+            "). Just like an ", ("Apartment Elevator (SCAN)", "green"), " sweeps smoothly Up -> Down picking passengers in order instead of zig-zagging wildly from Floor 1 -> 18 -> 2 -> 19 (",
+            ("FCFS!", "red"), "), smart Disk Scheduling slashes total head movement by ", ("over 60%!", "blue"),
+        ],
+        [
+            ("1. Seek Dominates", [["Positioning mechanical actuator arm across tracks (~3–10 ms)."]]),
+            ("2. Spin Wait", [["Average rotational delay = HALF of one full 3600–7200 RPM spin."]]),
+            ("3. Data Striping (RAID)", [["Spreads reads cleanly across 4 parallel disks multiplying throughput!"]]),
+        ],
+        notes="Contrast elevator SCAN sweeps vs naive zigzag FCFS right away.",
+        mark="O7_HW",
+    )
+    # 4
+    d.add_diagram_slide(
+        "Moving-Head Disk Geometry & I/O Timing", "DISK STRUCTURE",
+        svg("os_m7_disk_struct"),
+        [("Three I/O Delay Components (S6): ", "navy"), ("Total Disk Time = ", "charcoal"), ("Seek Time", "red"), (" (arm moves radially) + ", "charcoal"), ("Rotational Latency", "amber"), (" (sector spins under head) + ", "charcoal"), ("Transfer Time", "green"), (" (bytes flow to bus!)", "charcoal")],
+        notes="Walk carefully through Platters -> Tracks -> Aligned Cylinders -> Sectors.",
+    )
+    # 5
+    d.add_diagram_slide(
+        "Solved Disk Capacity (256GB), Transfer Math & Rules", "CAPACITY & RULES",
+        svg("os_m7_disk_math"),
+        [("Exact Lecture Calculation (S7–S10): ", "navy"), ("Capacity = ", "charcoal"), ("16 x 2 x 2K x 1K x 4KB = 256 GB", "green"), ("; 3600 RPM = 60 rev/s (1 track = 4MB in 1/60s) -> Effective Rate = ", "charcoal"), ("240 MB/s!", "blue")],
+        notes="Covers exact Module_7.pptx Slides 7–10 multi-step capacity & transfer rate numerical PLUS Slide 23 Selection Guidelines!",
+        mark="O7_MATH",
+    )
+    # 6
+    d.add_split(
+        "FCFS vs SSTF & SCAN vs C-SCAN / C-LOOK Rules", "SCHEDULING RULES",
+        "FCFS & SSTF (Shortest Seek Time First S15–S16)",
+        [
+            [("FCFS:", "blue"), " Services queue strictly in arrival order (Fair, Zero starvation, huge 640-cylinder swings!)."],
+            [("SSTF:", "teal"), " Always hops to nearest cylinder from current head (cuts to 236 cyl, yet ", ("distant tracks STARVE under heavy load!", "red"), ")."],
+        ],
+        "Elevator Algorithms: SCAN, C-SCAN & C-LOOK (S17–S22)",
+        [
+            [("SCAN (Elevator):", "green"), " Sweeps monotonically edge 0 <-> 199 reversing smoothly at both ends (zero starvation!)."],
+            [("C-SCAN (Circular):", "amber"), " Services ONLY in ONE direction (e.g., 53 -> 199), zips idle 199 -> 0 for ", ("uniform wait across tracks!", "blue")],
+            [("LOOK / C-LOOK:", "green"), " Smart variant reversing immediately at last request (e.g., 183, not 199!)."],
+        ],
+        l_bg=LIGHT_GREY_BG, l_bdr=NAVY, r_bg=LIGHT_BLUE_BG, r_bdr=ACCENT_BLUE,
+        notes="Clarify exact boundary behavior: SCAN/C-SCAN always touch 0 or 199; LOOK/C-LOOK stop at min/max active request!",
+        mark="O7_FCFS",
+    )
+    # 7
+    d.add_diagram_slide(
+        "Solved Disk Head Traces (Queue 98..67 @ Head=53)", "WORKED TRACES",
+        svg("os_m7_disk_sched"),
+        [("Head Starts @ 53 (Range 0..199): ", "navy"), ("FCFS = ", "charcoal"), ("640 cyl", "red"), ("  |  SSTF = ", "charcoal"), ("236 cyl", "teal"), ("  |  SCAN (down) = ", "charcoal"), ("236 cyl", "blue"), ("  |  C-SCAN (up) = ", "charcoal"), ("382 cyl", "amber"), ("  |  C-LOOK (up) = ", "charcoal"), ("322 cyl!", "green")],
+        notes="Walk across every single turn on this textbook queue directly from Module_7.pptx Slides 15–22!",
+        mark="O7_SCAN",
+    )
+    # 8
+    d.add_os_code(
+        "Verified Python Disk Head-Movement Calculator", "VERIFIED SIMULATOR",
+        "disk_sched.py — Exact Cylinder Sums",
+        [
+            "q = [98, 183, 37, 122, 14, 124, 65, 67]; head = 53",
+            "fcfs = sum(abs(a-b) for a, b in zip([head]+q, q))  # 640",
+            "# C-SCAN up to 199 -> wrap to 0 -> up to 37:",
+            "up = sorted([x for x in q if x >= head])",
+            "dn = sorted([x for x in q if x < head])",
+            "cscan = (199 - head) + 199 + (dn[-1] if dn else 0) # 382",
+            "clook = (up[-1] - head) + (up[-1] - dn[0]) + (dn[-1] - dn[0]) # 322",
+        ],
+        "Algorithm Choice Summary (S23)",
+        [
+            [["FCFS wastes ", ("640", "red"), " seeks (2.7x worse than SSTF/SCAN!)."]],
+            [["C-LOOK saves outer track empty jumps: ", ("322 vs 382", "green"), "."]],
+            [["Heavy servers pick ", ("SCAN / C-LOOK", "blue"), " (+ Deadline/CFQ in Linux!)."]],
+        ],
+        VOUT["disk_sched"],
+        code_pt=11.0,
+        notes="Matches Practical 8 Disk Scheduling Lab verbatim!",
+        mark="O7_SIM",
+    )
+    # 9
+    d.add_diagram_slide(
+        "RAID Storage Architecture (Levels 0, 1, 5, 6 & 10)", "RAID LEVELS",
+        svg("os_m7_raid_levels"),
+        [("RAID Golden Tradeoff: ", "navy"), ("RAID 0 = ", "charcoal"), ("Pure Speed (0 redundancy!)", "red"), (" | RAID 1 = ", "charcoal"), ("Mirroring (50% cost)", "blue"), (" | RAID 5 = ", "charcoal"), ("Distributed XOR Parity (survives 1 failure!)", "green"), (" | RAID 10 = Fastest Redundant DB choice!", "teal")],
+        notes="Connect parity recovery back to XOR gates (D1 ^ D2 ^ D3 = P) cleanly.",
+        mark="O7_RAID",
+    )
+    # 10
+    d.add_split(
+        "Module 7 Key Takeaways & Final OS Viva Checklist", "FINAL OS RECAP",
+        "Must-Remember Module 7 Formulas",
+        [
+            [("Disk Capacity:", "blue"), " Platters x Surfaces x Tracks x Sectors x SectorSize."],
+            [("I/O Latency:", "teal"), " Seek + Half-Rotation (0.5 x 60/RPM) + Transfer."],
+            [("Scheduling:", "green"), " SCAN/C-SCAN touch 0/199 bounds; LOOK stops at last req."],
+            [("RAID:", "amber"), " 0 Stripe, 1 Mirror, 5 Single-Parity, 6 Dual, 10 Mirror+Stripe."],
+        ],
+        "Top University Exam Questions",
+        [
+            ["1. Compute Disk ", ("Capacity & Effective Transfer Rate", "blue"), " (16-platter ex)."],
+            ["2. Trace ", ("FCFS, SSTF, SCAN, C-SCAN & C-LOOK", "green"), " total head cylinders."],
+            ["3. Compare ", ("SCAN vs C-SCAN vs LOOK", "teal"), " (Starvation & Boundary behavior)."],
+            ["4. Compare ", ("RAID 0, 1, 5, 6 & RAID 10", "red"), " fault tolerance & usable %."],
+        ],
+        l_bg=LIGHT_GREY_BG, l_bdr=NAVY, r_bg=LIGHT_AMBER_BG, r_bdr=AMBER,
+        notes="All 7 SEIT2230 Operating System Modules are now completely expanded with zero skipped slides or concepts!",
+    )
+    # 11
+    d.add_thank_you("SEIT2230 OS COMPLETE", "All 7 Comprehensive Modules & 9 Practicals — By Mr. Rajkumar Sharma")
+    d.save()
+
+    build_os_notes_pdf(
+        {
+            "mod_num": "Module 7",
+            "title": "Disk Management, I/O Scheduling & RAID",
+            "subtitle": "SEIT2230 OS — Moving-Head Disk Math, FCFS, SSTF, SCAN, C-SCAN, C-LOOK & RAID 0–10",
+            "weightage": "05 Hrs | 12%",
+            "sections": [
+                {
+                    "badge": "Hardware & Math",
+                    "title": "Disk Geometry, I/O Timing & Scheduling Algorithms",
+                    "formula": "Disk I/O = Seek + Rot Latency (0.5 * 60/RPM) + Transfer | 16*2*2K*1K*4KB = 256 GB",
+                    "bullets": [
+                        '<span class="kb">Scheduling:</span> FCFS (640 cyl, swings wildly), SSTF (236 cyl, starves edges), SCAN (236, elevator), C-SCAN (382, uniform edge wait), C-LOOK (322, stops at last req).',
+                        '<span class="kt">Effective Transfer:</span> 1 track (4 MB) per rotation at 60 rev/s (3600 RPM) achieves 240 MB/s raw track throughput.',
+                    ],
+                    "diagram": svg("os_m7_disk_math"),
+                },
+                {
+                    "badge": "RAID Storage",
+                    "title": "RAID Levels 0, 1, 5, 6 & 10 Reliability Comparison",
+                    "bullets": [
+                        '<span class="kb">RAID 0 vs 1:</span> RAID 0 stripes blocks across N disks (fastest, 0% fault tolerance); RAID 1 mirrors 100% identically (survives 1 drive death, 50% capacity).',
+                        '<span class="kg">RAID 5, 6 & 10:</span> RAID 5 rotates XOR parity (min 3 disks, survives 1); RAID 6 adds 2nd parity (survives 2); RAID 10 mirrors stripes (top database speed!).',
+                    ],
+                    "diagram": svg("os_m7_raid_levels"),
+                },
+            ],
+            "quiz": [
+                ("16 platters x 2 surfaces x 2K tracks x 1K sectors x 4KB/sector: find Total Capacity.", "16 * 2 * 2048 * 1024 * 4096 bytes = 256 GB."),
+                ("How do SCAN and C-LOOK differ at disk cylinder edges 0 and 199?", "SCAN physically travels all the way to cylinder 0/199 even if empty; C-LOOK stops cleanly at the last actual request and jumps back."),
+                ("Why is RAID 5 unsuitable when an array must survive TWO simultaneous disk crashes?", "RAID 5 stores only 1 parity block per stripe (recovers 1 dead drive max); surviving 2 failures requires RAID 6 or mirrored RAID 10."),
+            ],
+        },
+        os.path.join(LEC_NOTES, "MOD-07 - Disk Management Notes.pdf"),
+        TEMP_DIR,
+    )
+
+
+if __name__ == "__main__":
+    build_mod5()
+    build_mod6()
+    build_mod7()
+    print("Expanded OS Modules 5-7 generated cleanly!")

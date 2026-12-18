@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" font-family="Cambria, serif">
+  <rect width="1400" height="620" fill="#FFFFFF"/>
+  <g stroke="#E2E8F0" stroke-width="1.5">
+    <line x1="110" y1="120" x2="1320" y2="120"/>
+    <line x1="110" y1="220" x2="1320" y2="220"/>
+    <line x1="110" y1="320" x2="1320" y2="320"/>
+    <line x1="110" y1="420" x2="1320" y2="420"/>
+  </g>
+  <path d="M 120 500 C 200 490, 270 280, 360 280 C 440 280, 480 410, 560 410 C 630 410, 670 270, 730 270 L 820 270 C 865 270, 910 95, 975 95 C 1045 95, 1085 370, 1150 370 L 1300 370 L 1300 520 L 120 520 Z"
+        fill="#E0F2FE" opacity="0.65"/>
+  <path d="M 120 500 C 200 490, 270 280, 360 280 C 440 280, 480 410, 560 410 C 630 410, 670 270, 730 270 L 820 270 C 865 270, 910 95, 975 95 C 1045 95, 1085 370, 1150 370 L 1300 370"
+        fill="none" stroke="#0F294A" stroke-width="6" stroke-linecap="round"/>
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F294A"/>
+    </marker>
+  </defs>
+  <line x1="110" y1="520" x2="1340" y2="520" stroke="#0F294A" stroke-width="4" marker-end="url(#ax)"/>
+  <line x1="110" y1="520" x2="110" y2="45" stroke="#0F294A" stroke-width="4" marker-end="url(#ax)"/>
+  <text x="720" y="575" text-anchor="middle" fill="#0F294A" font-size="28" font-weight="bold">State Space (Possible Solutions)</text>
+  <text x="48" y="290" text-anchor="middle" fill="#0F294A" font-size="28" font-weight="bold" transform="rotate(-90 48 290)">Objective Value h(n)</text>
+
+  <circle cx="242" cy="390" r="12" fill="#0284C7" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="255" y1="365" x2="288" y2="320" stroke="#0284C7" stroke-width="4" marker-end="url(#ax)"/>
+  <circle cx="360" cy="280" r="11" fill="#B91C1C" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="360" y1="266" x2="360" y2="215" stroke="#B91C1C" stroke-width="3"/>
+  <circle cx="775" cy="270" r="11" fill="#B45309" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="775" y1="256" x2="775" y2="215" stroke="#B45309" stroke-width="3"/>
+  <circle cx="975" cy="95" r="13" fill="#15803D" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="975" y1="80" x2="975" y2="48" stroke="#15803D" stroke-width="3"/>
+  <circle cx="1225" cy="370" r="11" fill="#0D7377" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="1225" y1="356" x2="1225" y2="305" stroke="#0D7377" stroke-width="3"/>
+</svg>

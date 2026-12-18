@@ -1,0 +1,18 @@
+{
+  "module_ref": "MOD-05",
+  "module_title": "Recurrent Neural Networks (RNNs)",
+  "full_title": "MOD-05: Recurrent Neural Networks (RNNs)",
+  "hours": 6,
+  "weightage_pct": 13,
+  "section": "Section II",
+  "bloom_taxonomy_level": "2, 3, 4 (Understand, Apply, Analyze)",
+  "course_outcome": "CO2, CO4",
+  "topics": [
+    "Sequence modeling",
+    "RNN architecture",
+    "Backpropagation Through Time (BPTT)",
+    "LSTM",
+    "GRU",
+    "Applications in NLP"
+  ]
+}

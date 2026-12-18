@@ -1,0 +1,16 @@
+{
+  "module_ref": "MOD-04",
+  "module_title": "Convolutional Neural Networks (CNNs)",
+  "full_title": "MOD-04: Convolutional Neural Networks (CNNs)",
+  "hours": 8,
+  "weightage_pct": 18,
+  "section": "Section I",
+  "bloom_taxonomy_level": "2, 3, 4 (Understand, Apply, Analyze)",
+  "course_outcome": "CO2, CO4",
+  "topics": [
+    "Convolution",
+    "Pooling, padding, stride",
+    "CNN architectures (LeNet, AlexNet, VGG, ResNet)",
+    "Applications: image classification"
+  ]
+}

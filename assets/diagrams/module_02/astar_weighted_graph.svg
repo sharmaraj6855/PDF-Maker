@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" font-family="Cambria, serif">
+  <rect width="1100" height="520" fill="#FFFFFF"/>
+  <line x1="150" y1="260" x2="430" y2="120" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="150" y1="260" x2="430" y2="400" stroke="#15803D" stroke-width="6"/>
+  <line x1="430" y1="120" x2="710" y2="120" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="430" y1="120" x2="710" y2="400" stroke="#CBD5E1" stroke-width="3"/>
+  <line x1="430" y1="400" x2="710" y2="400" stroke="#15803D" stroke-width="6"/>
+  <line x1="710" y1="120" x2="960" y2="260" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="710" y1="400" x2="960" y2="260" stroke="#15803D" stroke-width="6"/>
+  <circle cx="150" cy="260" r="38" fill="#0F294A"/><text x="150" y="268" text-anchor="middle" fill="#FFF" font-size="24" font-weight="bold">S (h=6)</text>
+  <circle cx="430" cy="120" r="38" fill="#0D7377"/><text x="430" y="128" text-anchor="middle" fill="#FFF" font-size="24" font-weight="bold">A (h=6)</text>
+  <circle cx="430" cy="400" r="38" fill="#15803D"/><text x="430" y="408" text-anchor="middle" fill="#FFF" font-size="24" font-weight="bold">B (h=3)</text>
+  <circle cx="710" cy="120" r="38" fill="#0D7377"/><text x="710" y="128" text-anchor="middle" fill="#FFF" font-size="24" font-weight="bold">C (h=5)</text>
+  <circle cx="710" cy="400" r="38" fill="#15803D"/><text x="710" y="408" text-anchor="middle" fill="#FFF" font-size="24" font-weight="bold">D (h=2)</text>
+  <circle cx="960" cy="260" r="40" fill="#15803D"/><text x="960" y="268" text-anchor="middle" fill="#FFF" font-size="24" font-weight="bold">G (h=0)</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "module_ref": "MOD-03",
+  "module_title": "Deep Learning Basics",
+  "full_title": "MOD-03: Deep Learning Basics",
+  "hours": 5,
+  "weightage_pct": 10,
+  "section": "Section I",
+  "bloom_taxonomy_level": "2, 3, 4 (Understand, Apply, Analyze)",
+  "course_outcome": "CO2, CO3",
+  "topics": [
+    "Deep neural network architecture",
+    "Vanishing/exploding gradients",
+    "Optimization algorithms (SGD, Momentum, RMSProp, Adam)"
+  ]
+}

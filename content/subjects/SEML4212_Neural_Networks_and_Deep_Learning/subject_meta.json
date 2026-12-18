@@ -1,0 +1,60 @@
+{
+  "course_code": "SEML4212",
+  "alternate_code": "SECE4212",
+  "course_name": "Neural Networks and Deep Learning",
+  "department": "Department of Computer Science & Engineering (ML & AI)",
+  "school": "School of Engineering",
+  "institution": "P P Savani University",
+  "author": "Mr. Rajkumar Sharma",
+  "academic_year": "2026 - 2027",
+  "semester": "Semester 7 / 8",
+  "prerequisite": "Foundation of Machine Learning & Machine Learning",
+  "credits": {
+    "theory_hours_per_week": 3,
+    "practical_hours_per_week": 2,
+    "tutorial_hours_per_week": 0,
+    "total_credits": 4
+  },
+  "examination_scheme": {
+    "theory": {
+      "continuous_evaluation": 40,
+      "end_sem_exam": 60
+    },
+    "practical": {
+      "continuous_evaluation": 40,
+      "end_sem_exam": 60
+    },
+    "total_marks": 200
+  },
+  "objectives": [
+    "Understand the foundations of artificial neural networks and deep learning architectures.",
+    "Learn mathematical models, training algorithms, and optimization techniques for neural networks.",
+    "Develop the ability to design, implement, and evaluate deep learning models for real-world applications."
+  ],
+  "course_outcomes": {
+    "CO1": "Understand neural network architectures and their mathematical foundations.",
+    "CO2": "Apply deep learning algorithms for classification and prediction tasks.",
+    "CO3": "Analyze and optimize neural network performance using training strategies and regularization.",
+    "CO4": "Design and implement deep learning models using modern DL frameworks.",
+    "CO5": "Evaluate and deploy trained models for real-world applications."
+  },
+  "textbooks": [
+    {
+      "title": "Deep Learning",
+      "authors": "Ian Goodfellow, Yoshua Bengio, Aaron Courville",
+      "edition": "MIT Press",
+      "year": "2016"
+    }
+  ],
+  "reference_books": [
+    {
+      "title": "Deep Learning with Python",
+      "authors": "Francois Chollet",
+      "edition": "Manning",
+      "year": "2021"
+    }
+  ],
+  "web_links": [
+    "https://onlinecourses.nptel.ac.in/noc20_cs62/preview"
+  ]
+}

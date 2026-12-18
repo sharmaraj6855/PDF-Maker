@@ -1,0 +1,58 @@
+{
+  "subject_code": "SEML4212",
+  "subject_name": "Neural Networks and Deep Learning",
+  "total_listed_hours": 20,
+  "syllabus_total_hours": 30,
+  "practicals": [
+    {
+      "sr_no": 1,
+      "title": "Python & DL frameworks setup (TensorFlow/PyTorch)",
+      "hours": 2
+    },
+    {
+      "sr_no": 2,
+      "title": "Implement perceptron & activation functions",
+      "hours": 2
+    },
+    {
+      "sr_no": 3,
+      "title": "Build and train a deep neural network",
+      "hours": 2
+    },
+    {
+      "sr_no": 4,
+      "title": "Implement CNN for image classification",
+      "hours": 2
+    },
+    {
+      "sr_no": 5,
+      "title": "Use transfer learning with pretrained models",
+      "hours": 2
+    },
+    {
+      "sr_no": 6,
+      "title": "Implement RNN/LSTM for text sequence",
+      "hours": 2
+    },
+    {
+      "sr_no": 7,
+      "title": "Autoencoder training & denoising",
+      "hours": 2
+    },
+    {
+      "sr_no": 8,
+      "title": "GAN implementation",
+      "hours": 2
+    },
+    {
+      "sr_no": 9,
+      "title": "Model hyperparameter tuning",
+      "hours": 2
+    },
+    {
+      "sr_no": 10,
+      "title": "Deploy model for inference",
+      "hours": 2
+    }
+  ]
+}

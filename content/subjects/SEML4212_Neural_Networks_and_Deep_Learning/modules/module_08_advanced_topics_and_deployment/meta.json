@@ -1,0 +1,18 @@
+{
+  "module_ref": "MOD-08",
+  "module_title": "Advanced Topics & Deployment",
+  "full_title": "MOD-08: Advanced Topics & Deployment",
+  "hours": 5,
+  "weightage_pct": 15,
+  "section": "Section II",
+  "bloom_taxonomy_level": "4, 5, 6 (Analyze, Evaluate, Create)",
+  "course_outcome": "CO4, CO5",
+  "topics": [
+    "Transfer learning",
+    "Fine-tuning",
+    "Model compression",
+    "ONNX introduction",
+    "Deployment on cloud/edge devices",
+    "Real-world case studies"
+  ]
+}

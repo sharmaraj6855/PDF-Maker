@@ -1,0 +1,16 @@
+{
+  "module_ref": "MOD-06",
+  "module_title": "Autoencoders & Representation Learning",
+  "full_title": "MOD-06: Autoencoders & Representation Learning",
+  "hours": 5,
+  "weightage_pct": 10,
+  "section": "Section II",
+  "bloom_taxonomy_level": "3, 4, 5 (Apply, Analyze, Evaluate)",
+  "course_outcome": "CO3, CO4",
+  "topics": [
+    "Undercomplete/Overcomplete autoencoders",
+    "Denoising autoencoder",
+    "Sparse autoencoder",
+    "Applications in feature extraction"
+  ]
+}

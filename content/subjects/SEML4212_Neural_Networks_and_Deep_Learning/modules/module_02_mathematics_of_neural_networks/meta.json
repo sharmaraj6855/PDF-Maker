@@ -1,0 +1,18 @@
+{
+  "module_ref": "MOD-02",
+  "module_title": "Mathematics of Neural Networks",
+  "full_title": "MOD-02: Mathematics of Neural Networks",
+  "hours": 6,
+  "weightage_pct": 12,
+  "section": "Section I",
+  "bloom_taxonomy_level": "2, 3, 4 (Understand, Apply, Analyze)",
+  "course_outcome": "CO1, CO2, CO3",
+  "topics": [
+    "Linear algebra basics",
+    "Gradient descent",
+    "Loss functions",
+    "Backpropagation algorithm",
+    "Regularization (L1/L2, dropout)",
+    "Overfitting & underfitting"
+  ]
+}
