@@ -15,8 +15,12 @@ import math
 import os
 import re
 import subprocess
+import sys
 import pymupdf
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from svg_3d_styler import stylize_svg_3d
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
@@ -63,6 +67,7 @@ def find_chrome() -> str:
 
 
 def render_svg_to_png(chrome_bin: str, svg_str: str, png_path: str, width_px: int, height_px: int, temp_dir: str):
+    svg_str = stylize_svg_3d(svg_str)
     html_p = os.path.join(temp_dir, "_svg_render.html")
     raw_p = os.path.join(temp_dir, "_svg_raw.png")
     html_body = f"""<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff;">

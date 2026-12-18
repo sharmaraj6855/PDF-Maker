@@ -18,7 +18,11 @@ Strict rules enforced:
 import os
 import re
 import subprocess
+import sys
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from svg_3d_styler import stylize_svg_3d
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
@@ -556,6 +560,7 @@ def build_hill_climbing_svg_and_png(root: str, temp_dir: str) -> str:
   <line x1="1225" y1="356" x2="1225" y2="305" stroke="#0D7377" stroke-width="3"/>
 </svg>"""
 
+    svg_markup = stylize_svg_3d(svg_markup)
     with open(svg_path, "w", encoding="utf-8") as f:
         f.write(svg_markup)
 

@@ -33,12 +33,53 @@ def _save(im: Image.Image, path: str, w: int, h: int):
     return path
 
 
+def _rgb(hx: str) -> tuple[int, int, int]:
+    h = hx.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _mix_rgb(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> tuple[int, int, int]:
+    return (
+        max(0, min(255, round(c1[0] + (c2[0] - c1[0]) * t))),
+        max(0, min(255, round(c1[1] + (c2[1] - c1[1]) * t))),
+        max(0, min(255, round(c1[2] + (c2[2] - c1[2]) * t))),
+    )
+
+
 def _box(dr, x0, y0, x1, y1, S, fill="#FFFFFF", outline=NAVY, lw=2, r=12):
+    # Soft 3D offset ground shadow
+    sh_off = max(3, int(3.5 * S))
+    dr.rounded_rectangle(
+        [x0 * S + sh_off, y0 * S + sh_off, x1 * S + sh_off, y1 * S + sh_off],
+        radius=r * S, fill="#CBD5E1",
+    )
     dr.rounded_rectangle([x0*S, y0*S, x1*S, y1*S], radius=r*S, fill=fill, outline=outline, width=lw*S)
+    # 3D inner specular top highlight bar on dark or colored boxes
+    base = _rgb(fill if isinstance(fill, str) and fill.startswith("#") else "#FFFFFF")
+    lum = (0.299 * base[0] + 0.587 * base[1] + 0.114 * base[2]) / 255.0
+    bw = (x1 - x0) * S
+    bh = (y1 - y0) * S
+    if bw >= 36 * S and bh >= 20 * S and lum < 0.96:
+        hi = _mix_rgb(base, (255, 255, 255), 0.30 if lum < 0.5 else 0.45)
+        gh = max(4, min(int(10 * S), int(bh * 0.28)))
+        pad = max(2, lw * S)
+        dr.rounded_rectangle(
+            [x0 * S + pad, y0 * S + pad, x1 * S - pad, y0 * S + pad + gh],
+            radius=max(2, int(r * S * 0.6)), fill=hi,
+        )
 
 
 def _node(dr, cx, cy, r, S, text, fill=NAVY, outline="#FFFFFF", tcol="#FFFFFF", fnt=None):
-    dr.ellipse([(cx-r)*S, (cy-r)*S, (cx+r)*S, (cy+r)*S], fill=fill, outline=outline, width=2*S)
+    sh_off = max(3, int(4 * S))
+    dr.ellipse([(cx-r)*S + sh_off, (cy-r)*S + sh_off, (cx+r)*S + sh_off, (cy+r)*S + sh_off], fill="#94A3B8")
+    base = _rgb(fill if isinstance(fill, str) and fill.startswith("#") else "#0F294A")
+    dark = _mix_rgb(base, (2, 6, 23), 0.38)
+    mid = base
+    hi = _mix_rgb(base, (255, 255, 255), 0.52)
+    # Layered concentric 3D sphere shading offset top-left
+    dr.ellipse([(cx-r)*S, (cy-r)*S, (cx+r)*S, (cy+r)*S], fill=dark, outline=outline, width=2*S)
+    dr.ellipse([(cx-r*0.90)*S, (cy-r*0.90)*S, (cx+r*0.76)*S, (cy+r*0.76)*S], fill=mid)
+    dr.ellipse([(cx-r*0.58)*S, (cy-r*0.62)*S, (cx+r*0.18)*S, (cy+r*0.14)*S], fill=hi)
     dr.text((cx*S, cy*S), str(text), font=fnt or _f(20*S), fill=tcol, anchor="mm")
 
 

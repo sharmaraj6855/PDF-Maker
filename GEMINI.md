@@ -1,10 +1,11 @@
 ---
-description: Standard formatting, semantic keyword highlighting, and heading alignment rules for all PowerPoint presentations (PPT/PPTX) in this workspace.
+description: Standard formatting, semantic keyword highlighting, single-line heading alignment, content borders, and 3D visual rules scoped strictly to all existing, ongoing, and future files inside the output/ folder.
 ---
 
-# PowerPoint Presentation Standard (SEML4212 / SECE4221 & Future PPTs)
+# PowerPoint Presentation Standard (`output/` Folder Only)
 
-Apply these rules automatically to **every slide** in all future PowerPoint presentations (PPT/PPTX) without skipping any slide:
+> [!IMPORTANT]
+> **STRICT FOLDER SCOPE (`output/` ONLY)**: Apply all rules below automatically to **every existing, ongoing, and future file and subfolder inside `f:\PDF Maker\output\` ONLY** (without skipping any slide or file). **Do NOT apply these folder-specific presentation/document rules to files outside `output/`.**
 
 1. **Keyword & Phrase Highlighting (RED & Harmonious Professional Colors)**:
    - Highlight important keywords, key phrases, core definitions, critical formulas, key numerical results, and real-life examples using **high-contrast RED** (`#C41414` on light backgrounds; `#FF7676` on dark navy backgrounds) alongside **suitable harmonious accent colors** from the academic palette to make slides visually appealing, scannable, and attractive:
@@ -21,10 +22,10 @@ Apply these rules automatically to **every slide** in all future PowerPoint pres
    - **Do not change the font style or font size** (`Cambria` across all text, titles, tables, diagrams, footers, and code panels unless explicitly instructed otherwise).
    - **Do not increase or decrease font size** during refinement passes.
 
-3. **Heading Alignment, Single-Line Title Fit & Effective Header Usage**:
+3. **Heading & Subheading Alignment, Single-Line Fit & Effective Header Usage**:
    - Use the header area of **every slide** effectively to display clear, meaningful topic headings and section pill badges (`left = 0.55"`, `top = 0.18"`) for quick student understanding.
    - Fix heading alignment across **every slide** (Cover, Table of Contents, Content slides, and Closing slide).
-   - Ensure **all slide headings** — including long titles (e.g., `"Examples of Intelligent Agents & Self-Driving Walk-Through"`) — fit neatly on a **single line** without wrapping and **without changing the font size**.
+   - Ensure **all slide headings AND subheadings** — including long titles (e.g., `"Examples of Intelligent Agents & Self-Driving Walk-Through"`) — fit neatly on a **single line** without wrapping and **without changing the font size**.
    - Keep slide titles consistently positioned (`left = 0.55"`, `top = 0.46"`, `width = 10.50"`, `height = 0.63"`, top header band flush-left aligned with section pills and divider rules, `0"` left/right text margin, `LEFT` aligned, vertically `MIDDLE` anchored) alongside crisp top-right logo placement (`soelogo.png` at `left = 11.00"`, `top = 0.18"`, `width = 1.95"`) so wide single-line titles never wrap or overlap the logo, and align inner card headings cleanly with card bullets beneath them.
 
 4. **Complete Coverage & Institutional Branding**:
@@ -35,3 +36,8 @@ Apply these rules automatically to **every slide** in all future PowerPoint pres
    - Place clean, purposeful borders (`RoundedRectangle`, `0.035` corner radius, crisp `1.25–1.50 pt` accent border in Navy `#0F294A` / Teal `#0D7377`, soft `#F8FAFC` or pastel fill, generous inner text padding) around distinct multi-bullet content columns, definitions, formulas, worked examples, code blocks, and standalone diagram panels/charts so slides stay structured and easy to scan.
    - Use crisp `0.75 pt` `#CBD5E1` cell gridlines on data tables (`1.40–1.50 pt` `#0F294A` on puzzle/matrix grids) so white cells never blend into the slide background.
    - **Avoid unnecessary borders**: do NOT box single-line lead-in sentences (`height <= 0.65"`), brief callout captions, small diagram labels, footer strips, watermark images, or already-bordered card containers.
+
+6. **3D-Style Visuals & Cool Professional Color Palette**:
+   - Render all SVG diagrams, flowcharts, and vector cover illustrations in an attractive **3D visual style** using cool, harmonious academic palettes (Deep Navy `#0F294A`, Royal Cobalt `#0369A1`, Cyan-Teal `#0D7377`, Emerald `#15803D`, Indigo/Violet `#4F46E5` / `#6D28D9`, Amber `#B45309`, Crimson `#C41414`), directional multi-stop 3D surface gradients, radial 3D sphere shading on nodes, crisp specular edge highlights, and clean `feDropShadow` elevation depth while keeping all `Cambria` labels and mathematical symbols crystal-clear and un-distorted.
+   - Apply subtle native PowerPoint OOXML **3D elevation & cool soft drop shadows** (`outerShdw` + clean `<a:sp3d>` bevel depth where appropriate) to embedded diagram frames and standalone cover artwork across existing and future `.pptx` decks, avoiding muddy shadows behind logos, watermarks, or dense text/equation screenshots.
+

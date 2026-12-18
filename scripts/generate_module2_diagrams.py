@@ -6,7 +6,11 @@ using Chrome Headless (--screenshot) + Pillow cropping.
 
 import os
 import subprocess
+import sys
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from svg_3d_styler import stylize_svg_3d
 
 
 CHROME_CANDIDATES = [
@@ -25,6 +29,7 @@ def find_chrome():
 
 
 def render_svg_to_png(chrome_bin: str, svg_markup: str, width: int, height: int, out_png: str, temp_dir: str):
+    svg_markup = stylize_svg_3d(svg_markup, is_cover=("cover_" in os.path.basename(out_png)))
     html_path = os.path.join(temp_dir, "_diag.html")
     raw_png = os.path.join(temp_dir, "_diag_raw.png")
     with open(html_path, "w", encoding="utf-8") as f:

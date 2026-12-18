@@ -5,7 +5,11 @@ for SECE2221 Data Structures Modules 1-9 (matching AI Module 1 & 2 SVG standard)
 import hashlib
 import os
 import subprocess
+import sys
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from svg_3d_styler import stylize_svg_3d
 
 CHROME_CANDIDATES = [
     r"C:\Users\HP\.cache\puppeteer\chrome-headless-shell\win64-156.0.8078.47\chrome-headless-shell-win64\chrome-headless-shell.exe",
@@ -53,6 +57,7 @@ def render_svg_batch(svgs: list[tuple[str, int, int, str]], out_dir: str, temp_d
         dst = os.path.join(out_dir, f"{name}.png")
         sig_p = os.path.join(out_dir, f"{name}.sig")
         svg_full = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Cambria, Georgia, serif">\n<rect width="{w}" height="{h}" fill="#ffffff"/>\n{SVG_DEFS}\n{body}\n</svg>'
+        svg_full = stylize_svg_3d(svg_full, is_cover=name.startswith("cover_"))
         sig = hashlib.md5(svg_full.encode("utf-8")).hexdigest()
         if os.path.exists(dst) and os.path.exists(sig_p):
             with open(sig_p, "r", encoding="utf-8") as sf:
