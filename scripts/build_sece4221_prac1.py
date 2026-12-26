@@ -239,7 +239,8 @@ def render_syntax_code(tb, code_lines: list[str], code_size_pt: float = 14.0):
     keywords = {
         "from", "import", "def", "class", "while", "for", "in", "if", "elif", "else",
         "return", "is", "None", "not", "and", "or", "range", "len", "print", "sum",
-        "break", "True", "False", "self", "list", "input",
+        "break", "True", "False", "self", "list", "input", "int", "float", "str",
+        "try", "except", "raise", "ValueError", "abs", "round", "continue",
     }
     token_re = re.compile(r'(#.*$|"(?:\\.|[^"])*"|\'(?:\\.|[^\'])*\'|\b[A-Za-z_][A-Za-z0-9_]*\b|\b\d+\b)')
 
@@ -250,8 +251,9 @@ def render_syntax_code(tb, code_lines: list[str], code_size_pt: float = 14.0):
     for idx, line in enumerate(code_lines):
         p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
         if not line.strip():
-            p.space_after = Pt(1.0)
-            set_run(p.add_run(), " ", 7.0, color=SYN_PLAIN)
+            p.space_after = Pt(0.5)
+            p.line_spacing = 0.45
+            set_run(p.add_run(), " ", code_size_pt, color=SYN_PLAIN)
             continue
         p.space_after = Pt(1.5)
         pos = 0
@@ -304,8 +306,8 @@ def add_python_panel(
     tab.fill.solid(); tab.fill.fore_color.rgb = CODE_ACCENT; no_border(tab)
 
     add_text_box(
-        slide, 0.75, 1.39, 7.18, 0.35,
-        [(code_title, 14.5, True, RGBColor(186, 230, 253), 0)],
+        slide, 0.75, 1.38, 7.18, 0.36,
+        [(code_title, 16.5, True, RGBColor(186, 230, 253), 0)],
         valign=MSO_ANCHOR.MIDDLE, margin_in=0.0,
     )
 
@@ -314,17 +316,17 @@ def add_python_panel(
 
     add_card(slide, 8.21, 1.38, 4.57, 3.02, fill=LIGHT_BLUE_BG, border=ACCENT_BLUE, border_pt=1.35)
     add_text_box(slide, 8.33, 1.46, 4.35, 0.40, [(explain_title, 19.5, True, NAVY, 0)], margin_in=0.0)
-    add_bullet_list(slide, 8.35, 1.90, 4.31, 2.40, explain_bullets, size_pt=16.0, space_after=5)
+    add_bullet_list(slide, 8.35, 1.90, 4.31, 2.40, explain_bullets, size_pt=16.5, space_after=5)
 
     add_card(slide, 8.21, 4.56, 4.57, 2.24, fill=CODE_BG, border=TERM_BORDER, border_pt=1.5, radius=0.0)
     ohdr = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(8.21), Inches(4.56), Inches(4.57), Inches(0.38))
     ohdr.fill.solid(); ohdr.fill.fore_color.rgb = TERM_HDR; no_border(ohdr)
     add_text_box(
         slide, 8.33, 4.58, 4.35, 0.34,
-        [(output_title, 15.5, True, TERM_TITLE, 0)],
+        [(output_title, 16.5, True, TERM_TITLE, 0)],
         valign=MSO_ANCHOR.MIDDLE, margin_in=0.0,
     )
-    add_text_box(slide, 8.35, 5.00, 4.31, 1.72, [(output_text, 14.0, True, TERM_TEXT, 0)], valign=MSO_ANCHOR.MIDDLE, margin_in=0.02)
+    add_text_box(slide, 8.35, 5.00, 4.31, 1.72, [(output_text, 14.5, True, TERM_TEXT, 0)], valign=MSO_ANCHOR.MIDDLE, margin_in=0.02)
 
 
 def add_styled_table(
@@ -716,34 +718,28 @@ def build_presentation():
     sl = next_slide("Reference Code: Simple Reflex Vacuum Agent", "STARTER CODE")
     add_python_panel(
         sl,
-        "Python 3  •  Simple Reflex Agent (Vacuum World — Starter Code)",
+        "Python 3  •  Interactive Reflex Vacuum Agent (Starter Code)",
         [
             "def reflex_vacuum_agent(location, status):",
-            '    if status == "Dirty":',
-            '        return "Suck"            # clean current square',
-            '    elif location == "A":',
-            '        return "Right"           # move A -> B',
-            "    else:",
-            '        return "Left"            # move B -> A',
+            '    """Return condition-action move without internal memory."""',
+            '    if status.lower() == "dirty":',
+            '        return "Suck"            # Clean dirty square first',
+            '    return "Right" if location.upper() == "A" else "Left"',
             "",
-            'world = {"A": "Dirty", "B": "Dirty"}   # two-square world',
-            'location = "A"',
-            "for step in range(4):",
-            "    action = reflex_vacuum_agent(location, world[location])",
-            '    print(step, location, world[location], "->", action)',
-            '    if action == "Suck":',
-            '        world[location] = "Clean"',
-            "    else:",
-            '        location = "B" if action == "Right" else "A"',
+            "# Interactive user prompt for room location & cleanliness",
+            'loc = input("Current Room (A or B): ").strip().upper() or "A"',
+            'st  = input("Status (Dirty or Clean): ").strip().title() or "Dirty"',
+            'action = reflex_vacuum_agent(loc, st)',
+            'print(f"Percept=({loc}, {st}) -> Selected Action: {action}")',
         ],
         "How This Agent Works:",
         [
-            {"runs": [("No Memory: ", 16, True, NAVY), ("Decides purely from ", 16, False, CHARCOAL), ("(location, status)", 16, True, HL_TEAL), (".", 16, False, CHARCOAL)]},
-            {"runs": [("Rule 1: ", 16, True, NAVY), ("If dirty → ", 16, False, CHARCOAL), ('"Suck"', 16, True, HL_GREEN), (" immediately.", 16, False, CHARCOAL)]},
+            {"runs": [("Interactive Input: ", 16, True, HL_RED), ("Reads Room ", 16, False, CHARCOAL), ("(A/B)", 16, True, HL_BLUE), (" & Status ", 16, False, CHARCOAL), ("(Dirty/Clean)", 16, True, HL_TEAL), (" cleanly.", 16, False, CHARCOAL)]},
+            {"runs": [("Rule 1: ", 16, True, NAVY), ("If dirty → emits ", 16, False, CHARCOAL), ('"Suck"', 16, True, HL_GREEN), (" immediately.", 16, False, CHARCOAL)]},
             {"runs": [("Rule 2: ", 16, True, NAVY), ("If clean at A → ", 16, False, CHARCOAL), ('"Right"', 16, True, HL_BLUE), ("; at B → ", 16, False, CHARCOAL), ('"Left"', 16, True, HL_BLUE), (".", 16, False, CHARCOAL)]},
             {"runs": [("Catch: ", 16, True, HL_RED), ("Once both squares are clean, it keeps pacing ", 16, False, CHARCOAL), ("A ↔ B forever", 16, True, HL_RED), ("!", 16, False, CHARCOAL)]},
         ],
-        "0 A Dirty -> Suck\n1 A Clean -> Right\n2 B Dirty -> Suck\n3 B Clean -> Left",
+        "Current Room (A or B): A\nStatus (Dirty or Clean): Dirty\nPercept=(A, Dirty) -> Selected Action: Suck",
         code_size_pt=14.0,
     )
     add_notes(sl, "Show students how clean and short a condition-action reflex agent is in Python, then highlight its limitation: even after cleaning both squares, it moves Left forever because it lacks memory.")
@@ -903,34 +899,33 @@ def build_presentation():
 
     add_python_panel(
         sl,
-        "Python 3  •  Task 04 Multi-Config Benchmark & Performance Scorer",
+        "Python 3  •  Task 04 Multi-Config Simulator (With Input)",
         [
             "def run_reflex(init_a, init_b, steps=6):",
+            '    """Simulate reflex vacuum agent and score cleanliness."""',
             '    world = {"A": init_a, "B": init_b}',
             '    loc, actions, score = "A", [], 0',
             "    for _ in range(steps):",
             "        act = reflex_vacuum_agent(loc, world[loc])",
             "        actions.append(act)",
-            '        if act == "Suck":',
-            '            world[loc] = "Clean"',
-            "        else:",
-            '            loc = "B" if act == "Right" else "A"',
+            '        if act == "Suck": world[loc] = "Clean"',
+            '        else: loc = "B" if act == "Right" else "A"',
             '        score += list(world.values()).count("Clean")',
             "    return actions, score",
             "",
-            'configs = [("Dirty","Dirty"), ("Dirty","Clean"),',
-            '           ("Clean","Dirty"), ("Clean","Clean")]',
-            "for a, b in configs:",
-            "    acts, sc = run_reflex(a, b)",
-            '    print(f"({a},{b}) score={sc} | {acts}")',
+            "# Prompt student for custom initial room states",
+            'a0 = input("Room A initial (Dirty/Clean): ").strip().title() or "Dirty"',
+            'b0 = input("Room B initial (Dirty/Clean): ").strip().title() or "Dirty"',
+            "acts, sc = run_reflex(a0, b0)",
+            'print(f"Config ({a0}, {b0}) -> Score={sc}/12 | Moves={acts}")',
         ],
         "How Scoring Works:",
         [
-            {"runs": [("Count After Action: ", 16, True, NAVY), ("Add ", 16, False, CHARCOAL), ("+1 for each Clean square", 16, True, HL_GREEN), (" at the end of every step.", 16, False, CHARCOAL)]},
-            {"runs": [("6 Steps Max: ", 16, True, NAVY), ("Up to ", 16, False, CHARCOAL), ("6 × 2 = 12 points", 16, True, HL_TEAL), (" per run.", 16, False, CHARCOAL)]},
-            {"runs": [("Always 6 Moves: ", 16, True, HL_RED), ("Cannot emit ", 16, False, CHARCOAL), ('"NoOp"', 16, True, HL_RED), (" because no memory exists!", 16, False, CHARCOAL)]},
+            {"runs": [("Interactive Config: ", 16, True, HL_RED), ("Test any of the 4 setups live via ", 16, False, CHARCOAL), ("input()", 16, True, HL_BLUE), (".", 16, False, CHARCOAL)]},
+            {"runs": [("Count After Action: ", 16, True, NAVY), ("Add ", 16, False, CHARCOAL), ("+1 per Clean room", 16, True, HL_GREEN), (" at each step (max 12).", 16, False, CHARCOAL)]},
+            {"runs": [("Always 6 Moves: ", 16, True, HL_RED), ("Cannot emit ", 16, False, CHARCOAL), ('"NoOp"', 16, True, HL_RED), (" without state memory!", 16, False, CHARCOAL)]},
         ],
-        "('Dirty','Dirty') score=10 | ['Suck','Right','Suck',...]\n('Dirty','Clean') score=12 | ['Suck','Right','Left',...]\n('Clean','Dirty') score=11 | ['Right','Suck','Left',...]\n('Clean','Clean') score=12 | ['Right','Left','Right',...]",
+        "Room A initial (Dirty/Clean): Dirty  |  Room B: Dirty\nConfig (Dirty, Dirty) -> Score=10/12 | Moves=['Suck','Right','Suck',...]",
         code_size_pt=13.5,
     )
     add_notes(sl, "Walk students through the exact 6-step loop and point out why Dirty/Dirty scores 10 (1 + 1 + 2 + 2 + 2 + 2 = 10) while still executing 6 physical moves.")
@@ -938,7 +933,7 @@ def build_presentation():
     # =========================================================================
     # SLIDE 13: TASK 05 — MODEL-BASED REFLEX AGENT (Page 11)
     # =========================================================================
-    sl = next_slide("Task 05: Model-Based Reflex Agent (With Internal State)", "TASK 05 • MEMORY AGENT")
+    sl = next_slide("Task 05: Model-Based Reflex Agent (State Memory)", "TASK 05 • MEMORY AGENT")
     add_card(sl, 0.55, 1.38, 6.20, 5.40, fill=RGBColor(15, 31, 56), border=TEAL, border_pt=1.5, radius=0.0)
     hdr13 = sl.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(1.38), Inches(6.20), Inches(0.38))
     hdr13.fill.solid(); hdr13.fill.fore_color.rgb = RGBColor(22, 50, 92); no_border(hdr13)
@@ -1006,16 +1001,17 @@ def build_presentation():
     add_text_box(sl, 7.12, 3.92, 5.49, 0.34, [("Python Pattern  •  Forward Rule Matcher + Explanation", 14.0, True, RGBColor(186, 230, 253), 0)], margin_in=0.0)
     tb_es = sl.shapes.add_textbox(Inches(7.12), Inches(4.30), Inches(5.49), Inches(2.40))
     render_syntax_code(tb_es, [
-        "rules = [",
-        '    ("R1", {"no_power", "fan_silent"},',
-        '     "Check power cable & wall socket / PSU"),',
-        '    ("R2", {"power_on", "blank_screen"},',
-        '     "Check display cable / monitor input"),',
-        "]",
+        'rules = [("R1", {"no_power", "fan_silent"}, "Check cable / PSU"),',
+        '         ("R2", {"power_on", "blank_screen"}, "Check HDMI / monitor")]',
+        'raw = input("Enter symptoms (comma-separated): ").lower().split(",")',
+        "facts = {s.strip() for s in raw if s.strip()}",
+        "fired = False",
         "for rid, conds, advice in rules:",
         "    if conds.issubset(facts):",
         '        print(f"Fired {rid}: {conds} -> {advice}")',
-    ], code_size_pt=13.5)
+        "        fired = True",
+        'if not fired: print("No matching rule — escalate to lab tech!")',
+    ], code_size_pt=13.2)
     add_notes(sl, "Emphasize that a true Expert System never just prints an answer—it includes an explanation facility citing exact rule IDs and matched conditions.")
 
     # =========================================================================
@@ -1088,20 +1084,21 @@ def build_presentation():
     add_text_box(sl, 4.94, 1.39, 7.68, 0.34, [("Python 3  •  Magic Square Win / Block Function", 14.0, True, RGBColor(186, 230, 253), 0)], valign=MSO_ANCHOR.MIDDLE, margin_in=0.0)
     tb16 = sl.shapes.add_textbox(Inches(4.94), Inches(1.80), Inches(7.68), Inches(3.52))
     render_syntax_code(tb16, [
-        "MAGIC = [8, 1, 6, 3, 5, 7, 4, 9, 2]",
+        "MAGIC = [8, 1, 6, 3, 5, 7, 4, 9, 2]       # Magic square sums to 15",
         "def find_line_move(owned, free):",
         "    for i in range(len(owned)):",
         "        for j in range(i + 1, len(owned)):",
         "            need = 15 - (owned[i] + owned[j])",
-        "            if need in free: return need",
+        "            if need in free: return need   # Completes line of 15!",
         "    return None",
         "def suggest_move(me, opp):",
         "    free = [m for m in MAGIC if m not in me + opp]",
-        "    win = find_line_move(me, free)",
-        '    if win:  return f"WIN at {win}"',
-        "    blk = find_line_move(opp, free)",
-        '    if blk:  return f"BLOCK at {blk}"',
-        '    return f"PLAY {5 if 5 in free else free[0]}"',
+        "    if (w := find_line_move(me, free)):  return f'WIN at {w}'",
+        "    if (b := find_line_move(opp, free)): return f'BLOCK at {b}'",
+        "    return f'PLAY {5 if 5 in free else free[0]}'",
+        'me  = [int(x) for x in input("Your squares (e.g. 8 1): ").split()]',
+        'opp = [int(x) for x in input("Opp squares  (e.g. 3 5): ").split()]',
+        'print("AI Move ->", suggest_move(me, opp))',
     ], code_size_pt=12.6)
 
     add_card(sl, 4.78, 5.52, 8.00, 1.26, fill=RGBColor(15, 31, 56), border=RGBColor(13, 148, 136), border_pt=1.5, radius=0.0)

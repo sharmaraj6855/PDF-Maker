@@ -168,7 +168,7 @@ def _ensure_3d_base_defs(defs: ET.Element) -> None:
         defs.append(g)
 
 
-def stylize_svg_3d(svg_str: str, is_cover: bool = False) -> str:
+def stylize_svg_3d(svg_str: str, is_cover: bool = False, transparent_bg: bool = False) -> str:
     """Upgrade a full <svg>...</svg> string into 3D cool-palette artwork.
 
     Falls back to returning `svg_str` untouched if malformed XML is given.
@@ -180,6 +180,7 @@ def stylize_svg_3d(svg_str: str, is_cover: bool = False) -> str:
 
     cw = _num(root.attrib.get("width"), 1000.0)
     ch = _num(root.attrib.get("height"), 400.0)
+    bg_to_remove: list[tuple[ET.Element, ET.Element]] = []
 
     defs = None
     for child in root:
@@ -240,7 +241,9 @@ def stylize_svg_3d(svg_str: str, is_cover: bool = False) -> str:
                 # Full-bleed white background canvas
                 is_bg = parent_is_root and idx <= 2 and rx_x <= 2 and ry_y <= 2 and rw >= cw * 0.95 and rh >= ch * 0.95
                 if is_bg:
-                    if is_cover and hx == "#ffffff":
+                    if transparent_bg:
+                        bg_to_remove.append((parent, el))
+                    elif is_cover and hx == "#ffffff":
                         el.attrib["fill"] = "url(#coverAura3d)"
                     continue
 
@@ -302,4 +305,6 @@ def stylize_svg_3d(svg_str: str, is_cover: bool = False) -> str:
             parent.insert(ins_idx, new_el)
 
     process_container(root, parent_is_root=True)
+    for par, bg_el in bg_to_remove:
+        par.remove(bg_el)
     return ET.tostring(root, encoding="unicode")

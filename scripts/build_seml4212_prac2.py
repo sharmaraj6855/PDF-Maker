@@ -72,7 +72,7 @@ def generate_plots(plot_dir: str) -> tuple[str, str]:
 
     # 1. Task A3: 5 Activation Functions (2x3 subplot)
     W, H = 1320 * S, 780 * S
-    im = Image.new("RGB", (W, H), "#F8FAFC")
+    im = Image.new("RGBA", (W, H), (255, 255, 255, 0))
     dr = ImageDraw.Draw(im)
     f_title = _load_cambria(27 * S, bold=True)
     f_tick = _load_cambria(22 * S, bold=False)
@@ -142,7 +142,7 @@ def generate_plots(plot_dir: str) -> tuple[str, str]:
 
     # 2. AND vs OR vs XOR Linear Separability
     SW, SH = 1230 * S, 480 * S
-    sim = Image.new("RGB", (SW, SH), "#F8FAFC")
+    sim = Image.new("RGBA", (SW, SH), (255, 255, 255, 0))
     sdr = ImageDraw.Draw(sim)
     f_lbl = _load_cambria(16 * S, bold=True)
     f_warn = _load_cambria(19 * S, bold=True)
@@ -451,23 +451,22 @@ def build_presentation():
     sl = next_slide("Part A Code: Implement & Test 5 Activations", "PART A • NUMPY CODE")
     add_python_panel(
         sl,
-        "Python 3  •  NumPy Activation Functions (Task A1 & A2)",
+        "Python 3  •  Interactive NumPy Activation Tester (Tasks A1–A2)",
         [
             "import numpy as np",
             "",
-            "def step(x): return np.where(x >= 0, 1, 0)       # Provided",
-            "def sigmoid(x): return 1 / (1 + np.exp(-x))    # Task A1",
-            "def tanh(x): return np.tanh(x)                 # Task A1",
-            "def relu(x): return np.maximum(0, x)           # Task A1",
-            "def linear(x): return x                        # Provided",
+            "def step(x):    return np.where(x >= 0, 1, 0)       # Binary threshold",
+            "def sigmoid(x): return 1 / (1 + np.exp(-x))        # S-curve (0, 1)",
+            "def tanh(x):    return np.tanh(x)                  # Zero-centered",
+            "def relu(x):    return np.maximum(0, x)            # Linear for x > 0",
             "",
-            "# Task A2: Test all 5 functions on [-4, -2, 0, 2, 4]",
-            "x = np.array([-4, -2, 0, 2, 4])",
-            'print("Step:   ", step(x))',
+            "# Interactive scalar/list evaluation with safe default",
+            'raw = input("Enter values (e.g. -4 -2 0 2 4): ").split()',
+            "x = np.array([float(v) for v in raw]) if raw else np.array([-4,-2,0,2,4])",
+            'print("Step   :", step(x))',
             'print("Sigmoid:", np.round(sigmoid(x), 4))',
-            'print("Tanh:   ", np.round(tanh(x), 4))',
-            'print("ReLU:   ", relu(x))',
-            'print("Linear: ", linear(x))',
+            'print("Tanh   :", np.round(tanh(x), 4))',
+            'print("ReLU   :", relu(x))',
         ],
         "NumPy Vectorization Notes:",
         [
@@ -570,23 +569,22 @@ def build_presentation():
     sl = next_slide("Part B Code: Smart Irrigation Water Pump Model", "PART B • PYTHON CODE")
     add_python_panel(
         sl,
-        "Python 3  •  Guided Single-Layer Perceptron (Irrigation AND)",
+        "Python 3  •  Interactive Irrigation Sensor Perceptron (AND)",
         [
             "import numpy as np",
-            "X = np.array([[0,0], [0,1], [1,0], [1,1]])",
-            "y = np.array([0, 0, 0, 1])",
-            "weights, bias = np.array([1.0, 1.0]), -1.5",
+            "weights, bias = np.array([1.0, 1.0]), -1.5   # AND threshold boundary",
             "",
-            "def step(z): return 1 if z >= 0 else 0",
+            "def predict_pump(dry_soil, no_rain):",
+            '    """Compute net sum z and switch pump ON when z >= 0."""',
+            "    z = np.dot([dry_soil, no_rain], weights) + bias",
+            "    return z, (1 if z >= 0 else 0)",
             "",
-            "def perceptron(inputs, weights, bias):",
-            "    z = np.dot(inputs, weights) + bias",
-            "    return z, step(z)",
-            "",
-            "for i in range(len(X)):",
-            "    z, out = perceptron(X[i], weights, bias)",
-            '    st = "PUMP ON" if out == 1 else "PUMP OFF"',
-            '    print(f"Dry={X[i][0]} NoRain={X[i][1]} z={z:.1f} -> {st}")',
+            "# Interactive sensor test prompt (0 or 1)",
+            'dry  = int(input("Is soil dry? (1=Yes, 0=No): ") or 1)',
+            'nor  = int(input("No rain forecast? (1=Yes, 0=No): ") or 1)',
+            "z, out = predict_pump(dry, nor)",
+            'state = "PUMP ON" if out == 1 else "PUMP OFF"',
+            'print(f"Dry={dry}, NoRain={nor} | z={z:.1f} -> {state}")',
         ],
         "Code Breakdown (Part B):",
         [
@@ -641,25 +639,23 @@ def build_presentation():
     sl = next_slide("Part C Code: Automatic Perceptron Training (AND)", "PART C • TRAINING CODE")
     add_python_panel(
         sl,
-        "Python 3  •  Perceptron Learning Algorithm (AND Gate)",
+        "Python 3  •  Interactive Perceptron Trainer (AND / OR Gate)",
         [
             "import numpy as np",
             "X = np.array([[0,0], [0,1], [1,0], [1,1]])",
-            "y = np.array([0, 0, 0, 1])",
-            "weights = np.zeros(X.shape[1])",
-            "bias, lr, epochs = 0.0, 0.1, 20",
-            "def step(z): return 1 if z >= 0 else 0",
+            'gate = input("Choose gate (AND / OR): ").strip().upper() or "AND"',
+            'y = np.array([0,0,0,1] if gate == "AND" else [0,1,1,1])',
+            'lr = float(input("Learning rate eta (e.g. 0.1): ") or 0.1)',
+            "w, b = np.zeros(2), 0.0",
             "",
-            "for epoch in range(epochs):",
-            "    total_errors = 0",
-            "    for i in range(len(X)):",
-            "        pred = step(np.dot(X[i], weights) + bias)",
-            "        err = y[i] - pred",
-            "        if err != 0:",
-            "            weights += lr * err * X[i]",
-            "            bias += lr * err",
-            "            total_errors += 1",
-            "    if total_errors == 0: break",
+            "for epoch in range(1, 21):",
+            "    errs = 0",
+            "    for xi, yi in zip(X, y):",
+            "        pred = 1 if (np.dot(xi, w) + b) >= 0 else 0",
+            "        if (err := yi - pred) != 0:",
+            "            w += lr * err * xi; b += lr * err; errs += 1",
+            "    if errs == 0: break                    # Stop when 100% fit!",
+            'print(f"{gate} converged in {epoch} epochs | w={w} | b={b:.1f}")',
         ],
         "AND Convergence Trace:",
         [
@@ -717,7 +713,7 @@ def build_presentation():
     quads = [
         ("Assignment 1: Activations (Q7–13)", LIGHT_BLUE_BG, ACCENT_BLUE, [
             "Code Sigmoid, Tanh & ReLU from scratch in NumPy & test [-4,-2,0,2,4].",
-            "Note outputs: Sigmoid ∈ (0,1); Tanh ∈ (-1,1); ReLU(-5) = 0; why nonlinearity breaks linear limits.",
+            "Note outputs: Sigmoid in (0,1); Tanh in (-1,1); ReLU(-5) = 0; why nonlinearity breaks linear limits.",
         ]),
         ("Assignment 2: Smart Streetlight (Q14–18)", LIGHT_GREEN_BG, GREEN_NODE, [
             "Light turns ON (1) only when Darkness=1 AND Movement=1 (AND truth table).",

@@ -99,7 +99,7 @@ def generate_p3_plots(plot_dir: str) -> tuple[str, str]:
 
     # Render Slide 8 dual-panel image: (a) Non-Linear XOR Contour Heatmap (b) XOR Loss Curve
     W, H = 1320 * S, 540 * S
-    im = Image.new("RGB", (W, H), "#F8FAFC")
+    im = Image.new("RGBA", (W, H), (255, 255, 255, 0))
     dr = ImageDraw.Draw(im)
     f_ttl = _load_cambria(24 * S, bold=True)
     f_tck = _load_cambria(18 * S, bold=False)
@@ -213,7 +213,7 @@ def generate_p3_plots(plot_dir: str) -> tuple[str, str]:
         W2r -= 0.12 * dW2r; b2r -= 0.12 * db2r
         W1r -= 0.12 * dW1r; b1r -= 0.12 * db1r
 
-    im2 = Image.new("RGB", (W, H), "#F8FAFC")
+    im2 = Image.new("RGBA", (W, H), (255, 255, 255, 0))
     dr2 = ImageDraw.Draw(im2)
 
     # Panel (a): Train vs Val Loss
@@ -573,23 +573,26 @@ def build_presentation():
     sl = next_slide("Part A Code (2/2): Backpropagation & Verified Log", "PART A • BACKPROP LOOP")
     add_python_panel(
         sl,
-        "Python 3  •  Forward, BCE Loss & Backpropagation Training Loop",
+        "Python 3  •  Interactive Backpropagation + Custom XOR Predictor",
         [
             "for ep in range(1, 801):",
             "    z1 = X @ W1 + b1;  a1 = relu(z1)",
             "    z2 = a1 @ W2 + b2; a2 = relu(z2)",
             "    z3 = a2 @ W3 + b3; yh = sigmoid(z3)",
-            "    loss = np.mean(-(y*np.log(yh+1e-8) + (1-y)*np.log(1-yh+1e-8)))",
-            "",
             "    dz3 = (yh - y) / len(X)",
             "    dW3 = a2.T @ dz3; db3 = np.sum(dz3, axis=0, keepdims=True)",
             "    dz2 = (dz3 @ W3.T) * drelu(z2)",
             "    dW2 = a1.T @ dz2; db2 = np.sum(dz2, axis=0, keepdims=True)",
             "    dz1 = (dz2 @ W2.T) * drelu(z1)",
             "    dW1 = X.T @ dz1;  db1 = np.sum(dz1, axis=0, keepdims=True)",
-            "",
             "    W3 -= lr*dW3; b3 -= lr*db3; W2 -= lr*dW2",
             "    b2 -= lr*db2; W1 -= lr*dW1; b1 -= lr*db1",
+            "",
+            "# Interactive XOR Inference Check from User Input",
+            'x1 = float(input("Enter x1 (0 or 1): ") or 1)',
+            'x2 = float(input("Enter x2 (0 or 1): ") or 0)',
+            "p = sigmoid(relu(relu([[x1, x2]] @ W1 + b1) @ W2 + b2) @ W3 + b3)[0, 0]",
+            'print(f"XOR({x1:g}, {x2:g}) -> Prob={p:.4f} | Class={int(p >= 0.5)}")',
         ],
         "Verified XOR Training Log:",
         [
@@ -638,23 +641,24 @@ def build_presentation():
     sl = next_slide("Part B1 Code: PyTorch DNN (nn.Sequential + Adam)", "PART B • PYTORCH DNN", mark_section="PartB")
     add_python_panel(
         sl,
-        "Python 3  •  PyTorch Deep Classifier on Kaggle",
+        "Python 3  •  Interactive PyTorch DNN (Kaggle)",
         [
             "import torch, torch.nn as nn",
+            'lr = float(input("Adam Learning Rate (e.g. 0.02): ") or 0.02)',
             "model = nn.Sequential(",
             "    nn.Linear(2, 16), nn.ReLU(),",
             "    nn.Linear(16, 8), nn.ReLU(),",
             "    nn.Linear(8, 1),  nn.Sigmoid()",
             ")",
             "loss_fn = nn.BCELoss()",
-            "opt = torch.optim.Adam(model.parameters(), lr=0.02)",
+            "opt = torch.optim.Adam(model.parameters(), lr=lr)",
             "",
             "for epoch in range(200):",
-            "    preds = model(X_train_t)         # 1. Forward",
-            "    loss = loss_fn(preds, y_train_t) # 2. Loss",
-            "    opt.zero_grad()                  # Clear old grads",
-            "    loss.backward()                  # 3. Autograd Backprop",
-            "    opt.step()                       # 4. Adam Update",
+            "    loss = loss_fn(model(X_train_t), y_train_t)  # Forward + BCE",
+            "    opt.zero_grad(); loss.backward(); opt.step()  # Backprop",
+            "",
+            'x_u = torch.tensor([[float(input("x1: ")), float(input("x2: "))]])',
+            'print("PyTorch Pred Prob:", round(float(model(x_u).item()), 4))',
         ],
         "PyTorch 4 Key Commands:",
         [

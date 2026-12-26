@@ -524,7 +524,7 @@ def build_presentation():
     sl = next_slide("Python Solution (Part 2): 2D Grid Maze (Manhattan h)", "PYTHON CODE • PART 2")
     add_python_panel(
         sl,
-        "Python 3  •  A* Pathfinding on 4×4 Obstacle Grid",
+        "Python 3  •  Interactive A* 4×4 Grid Maze (User Start & Goal)",
         [
             "def astar_grid(grid, start, goal):",
             "    R, C = len(grid), len(grid[0])",
@@ -538,9 +538,16 @@ def build_presentation():
             "            nr, nc = r + dr, c + dc",
             "            if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 0:",
             "                ng = g + 1",
-            '                if ng < best_g.get((nr, nc), 10**9):',
+            "                if ng < best_g.get((nr, nc), 10**9):",
             "                    best_g[(nr, nc)] = ng",
             "                    heapq.heappush(pq, (ng+manh((nr,nc)), ng, (nr,nc), path+[(nr,nc)]))",
+            "    return None, -1",
+            "",
+            "# Interactive start/goal selection on 4x4 grid (1 = wall)",
+            "maze = [[0,0,0,0],[1,1,0,1],[0,0,0,0],[0,1,1,0]]",
+            'r0, c0 = map(int, input("Start r c (e.g. 0 0): ").split())',
+            'rg, cg = map(int, input("Goal  r c (e.g. 3 3): ").split())',
+            'print("A* Optimal Grid Path & Cost ->", astar_grid(maze, (r0,c0), (rg,cg)))',
         ],
         "Option 3 (8-Puzzle) Tip:",
         [

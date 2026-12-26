@@ -44,7 +44,12 @@ def find_chrome() -> str:
     raise FileNotFoundError("Chrome binary not found.")
 
 
-def render_svg_batch(svgs: list[tuple[str, int, int, str]], out_dir: str, temp_dir: str) -> dict[str, str]:
+def render_svg_batch(
+    svgs: list[tuple[str, int, int, str]],
+    out_dir: str,
+    temp_dir: str,
+    transparent_bg: bool = False,
+) -> dict[str, str]:
     """Render all SVG strings into crisp 2x scale PNGs cleanly."""
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(temp_dir, exist_ok=True)
@@ -56,24 +61,30 @@ def render_svg_batch(svgs: list[tuple[str, int, int, str]], out_dir: str, temp_d
     for name, w, h, body in svgs:
         dst = os.path.join(out_dir, f"{name}.png")
         sig_p = os.path.join(out_dir, f"{name}.sig")
-        svg_full = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Cambria, Georgia, serif">\n<rect width="{w}" height="{h}" fill="#ffffff"/>\n{SVG_DEFS}\n{body}\n</svg>'
-        svg_full = stylize_svg_3d(svg_full, is_cover=name.startswith("cover_"))
-        sig = hashlib.md5(svg_full.encode("utf-8")).hexdigest()
+        if transparent_bg:
+            svg_full = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Cambria, Georgia, serif">\n{SVG_DEFS}\n{body}\n</svg>'
+        else:
+            svg_full = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Cambria, Georgia, serif">\n<rect width="{w}" height="{h}" fill="#ffffff"/>\n{SVG_DEFS}\n{body}\n</svg>'
+        svg_full = stylize_svg_3d(svg_full, is_cover=name.startswith("cover_"), transparent_bg=transparent_bg)
+        sig = hashlib.md5((("T|" if transparent_bg else "W|") + svg_full).encode("utf-8")).hexdigest()
         if os.path.exists(dst) and os.path.exists(sig_p):
             with open(sig_p, "r", encoding="utf-8") as sf:
                 if sf.read().strip() == sig:
                     paths[name] = dst
                     continue
-        html_str = f'<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff;overflow:hidden;">{svg_full}</body></html>'
+        body_bg = "transparent" if transparent_bg else "#ffffff"
+        html_str = f'<!DOCTYPE html><html><body style="margin:0;padding:0;background:{body_bg};overflow:hidden;">{svg_full}</body></html>'
         with open(html_p, "w", encoding="utf-8") as f:
             f.write(html_str)
         url = "file:///" + html_p.replace("\\", "/").lstrip("/")
-        subprocess.run(
-            [chrome, "--headless", "--disable-gpu", "--no-sandbox",
-             f"--window-size={w},{h + 24}", "--force-device-scale-factor=2",
-             f"--screenshot={raw_p}", url],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
+        cmd = [
+            chrome, "--headless", "--disable-gpu", "--no-sandbox",
+            f"--window-size={w},{h + 24}", "--force-device-scale-factor=2",
+        ]
+        if transparent_bg:
+            cmd.append("--default-background-color=00000000")
+        cmd.extend([f"--screenshot={raw_p}", url])
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         with Image.open(raw_p) as im:
             im.crop((0, 0, min(im.width, w * 2), min(im.height, h * 2))).save(dst)
         with open(sig_p, "w", encoding="utf-8") as sf:

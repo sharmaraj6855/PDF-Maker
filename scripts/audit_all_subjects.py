@@ -78,8 +78,8 @@ def check_pptx(path: str):
 
 def audit_subject(subj: str, check_pdfs: bool = False):
     sdir = os.path.join(ROOT, "output", subj)
-    lec_pptx = sorted(glob.glob(os.path.join(sdir, "Lecture", "Slides", "*.pptx")))
-    prac_pptx = sorted(glob.glob(os.path.join(sdir, "Practical", "Slides", "*.pptx")))
+    lec_pptx = sorted(p for p in glob.glob(os.path.join(sdir, "Lecture", "Slides", "*.pptx")) if not os.path.basename(p).startswith("~$"))
+    prac_pptx = sorted(p for p in glob.glob(os.path.join(sdir, "Practical", "Slides", "*.pptx")) if not os.path.basename(p).startswith("~$"))
     all_pptx = lec_pptx + prac_pptx
     tot_sl = tot_err = 0
     print(f"=== {subj}: {len(lec_pptx)} Lecture + {len(prac_pptx)} Practical = {len(all_pptx)} PPTXs ===")

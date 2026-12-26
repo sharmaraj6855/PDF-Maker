@@ -331,7 +331,7 @@ def build_presentation():
     sl = next_slide("Step 6: Configure GPU Acceleration (Optional)", "STEP 6 • GPU CHECK")
     add_python_panel(
         sl,
-        "Python 3  •  Kaggle Step 6: PyTorch CUDA & TensorFlow GPU Detection",
+        "Python 3  •  Step 6: PyTorch CUDA & TensorFlow GPU Check",
         [
             "import torch",
             "import tensorflow as tf",
@@ -415,21 +415,21 @@ def build_presentation():
     sl = next_slide("Steps 7–8: TensorFlow Tensors & Math Operations", "TENSORFLOW • 1D OPS")
     add_python_panel(
         sl,
-        "Python 3  •  TensorFlow Constants & Element-Wise Operations",
+        "Python 3  •  Interactive TensorFlow 1D Tensor Operations",
         [
             "import tensorflow as tf",
             "",
-            "# Step 7: Create two 1D TensorFlow tensors",
-            "a = tf.constant([10, 20, 30])",
+            "# Prompt user for 3 comma-separated integers cleanly",
+            'nums = [int(x) for x in input("3 ints (e.g. 10 20 30): ").split()]',
+            "a = tf.constant(nums or [10, 20, 30])   # Immutable TF tensor",
             "b = tf.constant([1, 2, 3])",
-            'print("Tensor A:", a)',
-            'print("Tensor B:", b)',
+            'print("Tensor A:", a.numpy(), "| Shape:", a.shape)',
             "",
-            "# Step 8: Perform element-wise math operations",
-            'print("Addition:", tf.add(a, b))',
-            'print("Subtraction:", tf.subtract(a, b))',
-            'print("Multiplication:", tf.multiply(a, b))',
-            'print("Division:", tf.divide(a, b))',
+            "# Element-wise TensorFlow arithmetic",
+            'print("Add :", tf.add(a, b).numpy())',
+            'print("Sub :", tf.subtract(a, b).numpy())',
+            'print("Mul :", tf.multiply(a, b).numpy())',
+            'print("Div :", tf.divide(a, b).numpy())   # Float output!',
         ],
         "TensorFlow Ops Key Points:",
         [
@@ -448,21 +448,21 @@ def build_presentation():
     sl = next_slide("Steps 10–11: PyTorch Tensors & Math Operations", "PYTORCH • 1D OPS", mark_section="PyTorch")
     add_python_panel(
         sl,
-        "Python 3  •  PyTorch Tensors & Arithmetic Functions",
+        "Python 3  •  Interactive PyTorch 1D Tensor Operations",
         [
             "import torch",
             "",
-            "# Step 10: Create two 1D PyTorch tensors",
-            "a = torch.tensor([10, 20, 30])",
-            "b = torch.tensor([1, 2, 3])",
-            'print("Tensor A:", a)',
-            'print("Tensor B:", b)',
+            "# Interactive PyTorch tensor entry with default fallback",
+            'vals = [float(x) for x in input("3 numbers (e.g. 10 20 30): ").split()]',
+            "a = torch.tensor(vals or [10.0, 20.0, 30.0])",
+            "b = torch.tensor([1.0, 2.0, 3.0])",
+            'print("Tensor A:", a, "| Dtype:", a.dtype)',
             "",
-            "# Step 11: Perform element-wise math operations",
-            'print("Addition:", torch.add(a, b))',
-            'print("Subtraction:", torch.sub(a, b))',
-            'print("Multiplication:", torch.mul(a, b))',
-            'print("Division:", torch.div(a, b))',
+            "# Element-wise PyTorch math operations",
+            'print("Add :", torch.add(a, b))',
+            'print("Sub :", torch.sub(a, b))',
+            'print("Mul :", torch.mul(a, b))',
+            'print("Div :", torch.div(a, b))',
         ],
         "PyTorch Naming & Output:",
         [
