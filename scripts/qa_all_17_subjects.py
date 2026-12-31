@@ -71,7 +71,7 @@ def audit_pdf(path: str, sid: int, code: str, is_answer: bool) -> dict:
             errs.append("level_label_in_q")
         if "[GATE PYQ]" in full_txt:
             errs.append("gate_pyq_pill_in_q")
-        for m_pyq in re.finditer(r"\[(?:BPSC TRE|STET)[^\]]*\]", full_txt):
+        for m_pyq in re.finditer(r"\[(?:(?:BPSC\s+)?TRE [123]\.\d|STET)\s*\([^\)\n]+\)(?:\s*\|\s*(?:(?:BPSC\s+)?TRE [123]\.\d|STET)\s*\([^\)\n]+\))*\]", full_txt):
             if not re.search(r"202\d", m_pyq.group(0)):
                 errs.append(f"pyq_missing_year:{m_pyq.group(0)[:30]}")
                 break
@@ -129,8 +129,8 @@ def audit_subject(sid: int, render_sample_pngs: bool = False) -> list[dict]:
         seen_in_test = set()
         for m in re.finditer(r"(?ms)^Q(\d+)\.\s*(.*?)(?=^\(A\)\s)", qtxt):
             raw_s = m.group(2)
-            has_pyq_tag = bool(re.search(r"\[(?:BPSC TRE|STET)", raw_s))
-            stem_only = re.sub(r"\[(?:BPSC TRE|STET)[^\]]*\]", "", raw_s)
+            has_pyq_tag = bool(re.search(r"\[(?:(?:BPSC\s+)?TRE [123]\.\d|STET)\s*\(", raw_s))
+            stem_only = re.sub(r"\[(?:(?:BPSC\s+)?TRE [123]\.\d|STET)\s*\([^\)\n]+\)(?:\s*\|\s*(?:(?:BPSC\s+)?TRE [123]\.\d|STET)\s*\([^\)\n]+\))*\]", "", raw_s)
             snorm = re.sub(r"\W+", "", stem_only.lower())[:300]
             if snorm and snorm in seen_in_test:
                 rq["errs"].append(f"dup_in_test:Q{m.group(1)}")

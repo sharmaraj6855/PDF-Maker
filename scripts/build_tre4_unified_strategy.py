@@ -38,7 +38,7 @@ from bpsc_cheat_engine import (
 )
 from bpsc_tre4_engine import _pil_font
 
-OUT_PDF = os.path.join(BPSC_ROOT, "Strategy", "TRE_4.0__Strategy.pdf")
+OUT_PDF = os.path.join(BPSC_ROOT, "Strategy", "TRE_4.0_Strategy.pdf")
 
 
 def make_unified_overview_chart(out_png: str) -> str:
@@ -72,12 +72,12 @@ def make_unified_overview_chart(out_png: str) -> str:
     # Divider
     dr.line([(W // 2, 12 * S), (W // 2, H - 10 * S)], fill="#CBD5E1", width=S)
 
-    # Right panel: 315-Hour Study Allocation (60 Days)
-    dr.text((W * 0.75, 16 * S), "RECOMMENDED STUDY TIME (315 Hrs / 60 Days)", font=f_ttl, fill="#0F294A", anchor="mm")
+    # Right panel: 290-Hour 90-Day Assistant Professor Study Allocation
+    dr.text((W * 0.75, 16 * S), "90-DAY ASST. PROF. PLAN (290 Hrs Total)", font=f_ttl, fill="#0F294A", anchor="mm")
     r_bars = [
-        ("Part I: Language (5%)", 15, 4.8, "#64748B"),
-        ("Part II: General Studies (19%)", 60, 19.0, "#D97706"),
-        ("Part III: Computer Science (76%)", 240, 76.2, "#0369A1"),
+        ("Part I: Language (4%)", 12, 4.1, "#64748B"),
+        ("Part II: General Studies (23%)", 68, 23.4, "#D97706"),
+        ("Part III: Computer Science (73%)", 210, 72.4, "#0369A1"),
     ]
     rx0, rx1 = int(W * 0.69), W - 75 * S
     for i, (nm, hrs, pct, col) in enumerate(r_bars):
@@ -245,20 +245,23 @@ def build_html(c_over: str) -> tuple[str, list[tuple[int, str, str, str]]]:
   </div>
 
   <div class="kpi-row">
-    <div class="kpi"><div class="k-lbl"><span class="tag-act">Exam Pattern</span> 150 Qs / 150m</div><div class="k-val">No Negative Mark</div><div class="k-sub">Part I Qualify (30) + Merit (120)</div></div>
-    <div class="kpi am"><div class="k-lbl"><span class="tag-act">Part I Target</span> Qualifying Only</div><div class="k-val">&ge; 9 / 30 (30%)</div><div class="k-sub">Aim 15+/30 in 15m · 15 Hrs Prep</div></div>
-    <div class="kpi em"><div class="k-lbl"><span class="tag-act">Part II Target</span> GS-40 (33.3% Merit)</div><div class="k-val">26+ / 40 Marks</div><div class="k-sub">Fixed 5x8 Blocks · 60 Hrs Prep</div></div>
-    <div class="kpi vi"><div class="k-lbl"><span class="tag-pred">Part III Target</span> CS-80 (66.7% Merit)</div><div class="k-val">54+ / 80 Marks</div><div class="k-sub">80+/120 Safe Score · 240 Hrs Prep</div></div>
+    <div class="kpi"><div class="k-lbl"><span class="tag-act">Revised Pattern</span> 150 Qs / 150m</div><div class="k-val">5 Opts | −1/3 Neg</div><div class="k-sub">Option (E) = Skip = 0 Penalty</div></div>
+    <div class="kpi am"><div class="k-lbl"><span class="tag-act">Part I Target</span> Qualifying Only</div><div class="k-val">&ge; 9 / 30 (30%)</div><div class="k-sub">Aim 15+/30 in 15m · 12 Hrs Prep</div></div>
+    <div class="kpi em"><div class="k-lbl"><span class="tag-act">Part II Target</span> GS-40 (33.3% Merit)</div><div class="k-val">26+ / 40 Marks</div><div class="k-sub">Fixed 5x8 Blocks · 68 Hrs Prep</div></div>
+    <div class="kpi vi"><div class="k-lbl"><span class="tag-pred">Part III Target</span> CS-80 (66.7% Merit)</div><div class="k-val">54+ / 80 Marks</div><div class="k-sub">80+/120 Safe UR · 210 Hrs Prep</div></div>
   </div>
 
   <div class="card">
-    <h3>Unified 3-Part Strategic Overview &amp; Clickable Section Index</h3>
+    <h3>Executive Summary, Verified Cut-Off Snapshot &amp; Clickable Section Index</h3>
+    <div class="box-em" style="margin-bottom:4px">
+      <b>Quick Summary &amp; Cut-Offs (Out of 120 Merit):</b> Portal-reported PGT CS (11–12) cut-offs: <b>TRE 1.0</b> (UR 63 / BC 50 / SC 39), <b>TRE 2.0</b> (UR 72 / BC 46–64 / SC 39–46), <b>TRE 3.0</b> (UR 53–72 / BC 41–50 / SC 39). Floor: UR 40% (48), BC 36.5% (44), EBC 34% (41), SC/ST/F 32% (39). Target <b>78–82+ net</b> via <b>90-Day Asst. Prof. schedule</b> (Weekday 2.5h + Weekend 5.0h) &amp; Option (E) safety.
+    </div>
     <table>
       <tr><th style="width:18%">Exam Section</th><th style="width:10%">Marks</th><th style="width:13%">Merit Weight</th><th style="width:12%">PYQ Base</th><th style="width:12%">Study Hours</th><th style="width:11%">Exam Time</th><th style="width:12%">Safe Target</th><th style="width:12%">Priority</th></tr>
-      <tr><td class='tl'><b>Part I: Language</b> (Eng 8 + Hin 22)</td><td><b>30 Qs</b></td><td>0% (Qualifying)</td><td>160 PYQs</td><td><b>15 h</b> (5%)</td><td>15 mins</td><td><b>15+/30</b> (Min 9)</td><td>{pb('IMP')}</td></tr>
-      <tr><td class='tl'><b>Part II: General Studies</b> (5x8)</td><td><b>40 Qs</b></td><td><b>33.3%</b> of Merit</td><td>118 PYQs</td><td><b>60 h</b> (19%)</td><td>40 mins</td><td><b>26+/40</b></td><td>{pb('MIMP')} {pb('PYQ')}</td></tr>
-      <tr><td class='tl'><b>Part III: Computer Science</b></td><td><b>80 Qs</b></td><td><b>66.7%</b> of Merit</td><td>240 PYQs</td><td><b>240 h</b> (76%)</td><td>85 mins</td><td><b>54+/80</b></td><td>{pb('MIMP')} {pb('PYQ')}</td></tr>
-      <tr style='background:#EEF2FF;font-weight:800'><td class='tl'>TOTAL BPSC TRE 4.0 PAPER</td><td>150 Qs</td><td>120 Merit</td><td>518 PYQs</td><td>315 h (60d)</td><td>140m + 10m OMR</td><td>80+/120</td><td>{pcluster()}</td></tr>
+      <tr><td class='tl'><b>Part I: Language</b> (Eng 8 + Hin 22)</td><td><b>30 Qs</b></td><td>0% (Qualifying)</td><td>160 PYQs</td><td><b>12 h</b> (4%)</td><td>15 mins</td><td><b>15+/30</b> (Min 9)</td><td>{pb('IMP')}</td></tr>
+      <tr><td class='tl'><b>Part II: General Studies</b> (5x8)</td><td><b>40 Qs</b></td><td><b>33.3%</b> of Merit</td><td>118 PYQs</td><td><b>68 h</b> (23%)</td><td>40 mins</td><td><b>26+/40</b></td><td>{pb('MIMP')} {pb('PYQ')}</td></tr>
+      <tr><td class='tl'><b>Part III: Computer Science</b></td><td><b>80 Qs</b></td><td><b>66.7%</b> of Merit</td><td>240 PYQs</td><td><b>210 h</b> (73%)</td><td>85 mins</td><td><b>54+/80</b></td><td>{pb('MIMP')} {pb('PYQ')}</td></tr>
+      <tr style='background:#EEF2FF;font-weight:800'><td class='tl'>TOTAL BPSC TRE 4.0 PAPER</td><td>150 Qs</td><td>120 Merit</td><td>518 PYQs</td><td>290 h (90d)</td><td>140m + 10m OMR</td><td>80+/120</td><td>{pcluster()}</td></tr>
     </table>
     <table style="margin-top:4px">
       <tr><th style="width:5%">CH</th><th style="width:41%">Strategy Section (Click to Jump)</th><th style="width:40%">Summary Focus</th><th style="width:14%">Priority</th></tr>
@@ -315,8 +318,8 @@ def build_html(c_over: str) -> tuple[str, list[tuple[int, str, str, str]]]:
     </table>
     <div class="two-col" style="margin-top:3px">
       <div class="box-blue">
-        <b>How to Prepare Part II (1 Hour/Day = 60 Hrs):</b><br>
-        1st Study <b>Math + Class 9–10 Science</b> (24h, near-100% accuracy) → 2nd Study <b>INM + Geography + Bihar GK</b> (22h) → Last 2 Weeks <b>12-Month Current Affairs + 5 GS Model Papers</b> (14h).
+        <b>How to Prepare Part II (90-Day Plan = 68 Hrs):</b><br>
+        1st Study <b>Math + Class 9–10 Science</b> (28h, near-100% accuracy) → 2nd Study <b>INM + Geography + Bihar GK</b> (24h) → Final 30 Days <b>12-Month Current Affairs + 5 GS Model Papers</b> (16h).
       </div>
       <div class="box-am">
         <b>High-Failure GS Traps to Practice Extra:</b><br>
@@ -354,57 +357,58 @@ def build_html(c_over: str) -> tuple[str, list[tuple[int, str, str, str]]]:
       <tr style='background:#EEF2FF;font-weight:800'><td colspan='2'>TOTAL CORE COMPUTER SCIENCE (PART III)</td><td>240 (100%)</td><td>80/80/80</td><td>80 (100%)</td><td>240 h</td><td>{pcluster()}</td></tr>
     </table>
     <div class="box-blue" style="margin-top:3px">
-      <b>Critical Note on STET Alignment:</b> Bihar STET (`1,300` PYQs in <code>STET/</code>) is useful strictly as secondary MCQ speed practice on shared topics — do NOT let STET's heavier Web/IoT/TOC split distort BPSC TRE's <b>89.6% Top-8 Core CS priority</b>.
+      <b>STET Overlap &amp; Class 6–10 Note:</b> STET-to-BPSC repeat overlap was <b>30.4% (TRE 1.0)</b>, <b>15.0% (TRE 2.0)</b>, and <b>44.3% (TRE 3.0)</b> (`1,300` STET PYQs = speed drill, not syllabus priority). For <b>Class 6–10 CS (SC/ST Welfare)</b>: same 150M pattern; prioritize NCERT VI–X + SCERT XI–XII (dept cut-offs are in official merit PDFs only).
     </div>
   </div>
 
-  <!-- PAGE 4: MASTER STUDY PLAN, REVISION & EXAM EXECUTION -->
+  <!-- PAGE 4: MASTER 90-DAY ASST PROF STUDY PLAN & EXAM EXECUTION -->
   <div id="sec_4" class="sec-banner pb-break">
-    <h2>CH 04. Master 60-Day Study Plan, Daily Routine, Revision &amp; Exam Execution</h2>
-    <span class="sec-sub">Unified Part I + Part II + Part III Action Roadmap (315 Hours Total)</span>
+    <h2>CH 04. Master 90-Day Assistant Professor Study Plan, Revision &amp; −1/3 Exam Clock</h2>
+    <span class="sec-sub">Working Faculty Schedule (Weekday 2.5h / Weekend 5.0h • 290 Hours Total)</span>
   </div>
   <div class="card">
-    <h3>4.1 Integrated 60-Day Phased Roadmap (5.25 Hours/Day Combined Schedule)</h3>
+    <h3>4.1 Integrated 90-Day Phased Roadmap (Mon–Fri 2.5 Hrs/Day + Sat–Sun 5.0 Hrs/Day)</h3>
     <table>
-      <tr><th style="width:13%">Phase</th><th style="width:27%">Part III Core CS (4.0 hrs/day)</th><th style="width:25%">Part II GS (1.0 hr/day)</th><th style="width:17%">Part I Lang (15m/d)</th><th style="width:18%">Phase Goal</th></tr>
-      <tr><td><b>Phase 1:<br>Days 1–22<br>(Foundation)</b></td><td class='tl'><b>Shared NCERT+SCERT Core:</b> Computer Units, Base Conv, Stack/Queue, Search/Sort, DB Keys, SQL, Networks, Ethics</td><td class='tl'><b>High-ROI Quant &amp; Sci:</b> Math (Work, %, Ratio, Mensuration) + NCERT Class 9–10 Physics/Bio</td><td class='tl'>1 English/Hindi Passage + basic Articles daily</td><td class='tl'>Lock <b>79 shared CS Qs</b> + <b>16 GS core marks</b> early!</td></tr>
-      <tr><td><b>Phase 2:<br>Days 23–42<br>(Differentiator)</b></td><td class='tl'><b>SCERT Exclusives + Python Defense:</b> C++ OOP/Classes/Inheritance/Pointers/<code>fstream</code>, Boolean/K-Maps, 2NF/3NF + Python/Pandas</td><td class='tl'><b>History &amp; Geo + Bihar:</b> Bihar Freedom Orgs (1857–1936), INC, India Maps, Bihar Census (8.58%)/Districts</td><td class='tl'>Solve <code>English/Hindi Model Paper 01–03</code></td><td class='tl'>Unlock <b>65 SCERT-only CS marks</b> + <b>16 GS Hist/Geo</b>!</td></tr>
-      <tr><td><b>Phase 3:<br>Days 43–60<br>(UG/PG + Mocks)</b></td><td class='tl'><b>UG/PG Score-Breakers + Mocks:</b> OS Paging/TLB/FCFS, BST/AVL/Catalan/Big-O, Flip-Flops/MUX, COA Registers, SE/TOC/IoT/AI</td><td class='tl'><b>12-Month CA + Polity + Mocks:</b> ISRO, Green Energy, CAA/UPI, <code>Reasoning_Cheat</code> + <code>Model_Paper_01–05</code></td><td class='tl'>Solve <code>Model Paper 04–05</code> + quick vocab review</td><td class='tl'>Neutralize <b>TRE 3.0 UG/PG shift</b> &amp; hit <b>80+/120</b>!</td></tr>
+      <tr><th style="width:13%">Phase</th><th style="width:27%">Part III Core CS (Wd 1.75h / We 3.5h)</th><th style="width:25%">Part II GS (Wd 45m / We 90m)</th><th style="width:17%">Part I &amp; Clinic</th><th style="width:18%">Phase Goal</th></tr>
+      <tr><td><b>Phase 1:<br>Days 1–30<br>(Foundation)</b></td><td class='tl'><b>Shared NCERT+SCERT Core:</b> Units, Base Conv, Stack/Queue, Search/Sort, Keys, SQL, Networks, Ethics</td><td class='tl'><b>High-ROI Quant &amp; Sci:</b> Math (Work, %, Ratio, Mensuration) + NCERT Class 9–10 Physics/Bio</td><td class='tl'>1 Eng/Hin passage (3x/wk) + Sun weak-topic clinic</td><td class='tl'>Lock <b>79 shared CS Qs</b> + <b>16 GS core marks</b> early!</td></tr>
+      <tr><td><b>Phase 2:<br>Days 31–60<br>(Differentiator)</b></td><td class='tl'><b>SCERT Exclusives + Python:</b> C++ OOP/Classes/Inheritance/Pointers/<code>fstream</code>, K-Maps, 2NF/3NF + Pandas</td><td class='tl'><b>History &amp; Geo + Bihar:</b> Bihar Freedom Orgs (1857–1936), INC, India Maps, Bihar Census/Districts</td><td class='tl'><code>Eng/Hin Model Paper 01–03</code> + Sun error log</td><td class='tl'>Unlock <b>65 SCERT-only CS marks</b> + <b>16 GS Hist/Geo</b>!</td></tr>
+      <tr><td><b>Phase 3:<br>Days 61–90<br>(UG/PG + Mocks)</b></td><td class='tl'><b>UG/PG + Full Mocks:</b> OS Paging/TLB/FCFS, BST/AVL/Big-O, Flip-Flops/MUX, COA, SE/TOC/IoT/AI</td><td class='tl'><b>12-Month CA + Polity + Mocks:</b> ISRO, Green Energy, CAA/UPI, <code>Reasoning_Cheat</code> + <code>Model_Paper_01–05</code></td><td class='tl'><code>Model Paper 04–05</code> + 5 timed 150m full mocks</td><td class='tl'>Neutralize <b>TRE 3.0 UG/PG shift</b> &amp; hit <b>80+/120</b>!</td></tr>
     </table>
   </div>
 
   <div class="two-col">
     <div class="card">
-      <h3>4.2 Daily Time Split &amp; 3-Pass Revision Strategy</h3>
+      <h3>4.2 Working Faculty Weekly Slot &amp; 3-Pass Revision</h3>
       <ul class="pts">
-        <li><b>Recommended Daily Block (~5.25 Hrs):</b>
-          <br>1. <b>90 mins</b> — New CS Concept Notes (<code>Subject_Notes.pdf</code> / <code>SCERT_11th/12th</code>)
-          <br>2. <b>90 mins</b> — CS Code Tracing, Numericals &amp; Topic Practice (<code>Practice/</code> + <code>BPSC_ALL_PYQs</code>)
-          <br>3. <b>60 mins</b> — Part II GS (35m Notes/Formula + 25m MCQs from <code>General_Studies_All_PYQ</code>)
-          <br>4. <b>15 mins</b> — Part I Qualifying Passage Drill
-          <br>5. <b>60 mins (Night)</b> — <b>Active Recall using <code>*_Cheat.pdf</code> + Error Log</b>!</li>
+        <li><b>Weekday Slot (2.5 Hrs — Morning/Evening):</b>
+          <br>1. <b>60m</b> — CS Concept Notes (<code>Subject_Notes.pdf</code> / <code>SCERT_11th/12th</code>)
+          <br>2. <b>45m</b> — CS Tracing, Numericals &amp; PYQs (<code>Practice/</code> + <code>BPSC_ALL_PYQs</code>)
+          <br>3. <b>45m</b> — Part II GS Notes/MCQs + Part I quick passage (3x/week)</li>
+        <li><b>Weekend Slot (5.0 Hrs/Day — Sat Practice, Sun Clinic &amp; Mocks):</b>
+          <br>1. <b>Sat:</b> Topic-wise CS &amp; GS drills + <b>Weak-Topic Clinic</b> on error-log traps.
+          <br>2. <b>Sun:</b> Timed Full/Sectional Mock under <b>+1 / −1/3 / Option E=0</b> + <b><code>*_Cheat.pdf</code> Recall</b>.</li>
         <li><b>3-Pass Revision Protocol:</b>
-          <br>• <b>Pass 1 (Days 1–42):</b> Read Notes + solve 100% chapter Practice MCQs once.
-          <br>• <b>Pass 2 (Days 43–54):</b> Cycle 2 subjects/day using <b>Cheat Books</b> + re-solve only wrong/flagged PYQs.
-          <br>• <b>Pass 3 (Days 55–60):</b> Complete scan of all <code>*_Cheat.pdf</code> files (CS + GS), zero new topics, sleep 7+ hrs!</li>
+          <br>• <b>Pass 1 (Days 1–60):</b> Notes + 100% Practice MCQs.
+          <br>• <b>Pass 2 (Days 61–80):</b> Cycle 2 subjects/day via <b>Cheat Books</b> + flagged PYQs.
+          <br>• <b>Pass 3 (Days 81–90):</b> Full <code>*_Cheat.pdf</code> scan + zero new topics!</li>
       </ul>
     </div>
     <div class="card">
       <h3>4.3 High-Risk Practice Targets &amp; 150-Minute Exam-Hall Clock</h3>
       <div class="box-am" style="margin-bottom:4px">
-        <b>Extra-Practice Checklist (Avoid Silly Marks Loss):</b>
+        <b>Extra-Practice Checklist (Avoid Negative Marks):</b>
         <ul class="pts">
           <li><b>CS Code/Numeric:</b> <code>sizeof()</code> unevaluated, <code>::i</code> scope, <code>cout</code> spaces, 2's comp `[-128,+127]`, Fractional `.1101`, Postfix leftover operand, BST Pre→Post, Page Offset bits, FCFS disk seek, SQL <code>ROUND(-k)</code> &amp; <code>HAVING</code>.</li>
           <li><b>GS Calculations:</b> Mensuration 4-wall/Cylinder, Loss on SP vs CP, Wire `R/R'=25`, Heater `I²R`, Bihar Orgs years, North/South Ganga districts.</li>
         </ul>
       </div>
       <div class="box-em">
-        <b>150-Minute Exam-Hall Order (Zero Negative Marking!):</b>
+        <b>150-Minute Exam-Hall Order (5 Options | −1/3 Negative Marking):</b>
         <ul class="pts">
-          <li><b>Min 0–15: Part I Language</b> → Solve passages + articles first; secure `15+/30` cleanly.</li>
+          <li><b>Min 0–15: Part I Language</b> → Passages + articles first; lock `15+/30` safely.</li>
           <li><b>Min 15–100: Part III CS (85m)</b> → Pass 1 (35m direct facts) + Pass 2 (50m code trace/K-Map/paging/SQL).</li>
           <li><b>Min 100–140: Part II GS (40m)</b> → Pass 1 (18m Sci/INM/Geo/CA) + Pass 2 (22m Math/Physics math).</li>
-          <li><b>Min 140–150: Option D/E Audit &amp; OMR Fill</b> → Verify all `D`/`E` candidates &amp; fill all 150 bubbles!</li>
+          <li><b>Min 140–150: Option (E) Risk Audit</b> → Mark <b>Option (E)</b> on pure blind guesses (`0` penalty vs `−0.33` risk!); verify `D` multi-true items.</li>
         </ul>
       </div>
     </div>

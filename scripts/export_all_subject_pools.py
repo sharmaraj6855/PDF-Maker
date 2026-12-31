@@ -94,34 +94,66 @@ def clean_item(
     }
 
 
+def _canon_pyq_key(q_txt: str) -> str:
+    """Group exact matches AND verified equivalent BPSC-TRE + STET cross-exam PYQs under one canonical key."""
+    ql = str(q_txt).lower()
+    if "spanning tree" in ql and "edge" in ql:
+        return "__canon_spanning_tree_edges"
+    if "ipv6" in ql and "address" in ql and ("length" in ql or "bits" in ql):
+        return "__canon_ipv6_len"
+    if "relational database" in ql and "primary key" in ql:
+        return "__canon_primary_key"
+    if "sql" in ql and "retrieve" in ql and ("database" in ql or "data" in ql):
+        return "__canon_sql_select"
+    if "sql" in ql and "remove" in ql and ("table" in ql or "relation" in ql):
+        return "__canon_sql_drop"
+    return norm(q_txt)
+
+
 # Index every verified PYQ appearance across BPSC TRE 1.0/2.0/3.0 & STET 2023-2026
 _rep_map = defaultdict(list)
 for _x in pyq_data["bpsc"]:
     _ex = _x["src"].split("•")[0].strip()
     _ym = re.search(r"20\d{2}", _x["src"])
     if _ym:
-        _rep_map[norm(_x["q"])].append(("BPSC", _ex, _ym.group(0)))
+        _rep_map[_canon_pyq_key(_x["q"])].append(("BPSC", _ex, _ym.group(0)))
 for _x in pyq_data["stet"]:
     _yr = str(_x.get("year") or "").strip()
     if not _yr:
         _ym = re.search(r"20\d{2}", _x["src"])
         _yr = _ym.group(0) if _ym else ""
     if _yr:
-        _rep_map[norm(_x["q"])].append(("STET", "STET", _yr))
+        _rep_map[_canon_pyq_key(_x["q"])].append(("STET", "STET", _yr))
+
+
+def _fmt_years(yrs: list[str]) -> str:
+    ys = sorted({str(y).strip() for y in yrs if str(y).strip()})
+    if not ys:
+        return ""
+    if len(ys) == 1:
+        return ys[0]
+    return ", ".join([ys[0]] + [y[-2:] if len(y) == 4 and y[:2] == ys[0][:2] else y for y in ys[1:]])
 
 
 def _format_pyq_meta(q_txt: str, fb_grp: str, fb_exam: str, fb_yr: str) -> tuple[str, int, str]:
-    entries = _rep_map.get(norm(q_txt), []) or [(fb_grp, fb_exam, fb_yr)]
+    entries = _rep_map.get(_canon_pyq_key(q_txt), []) or [(fb_grp, fb_exam, fb_yr)]
     rep_cnt = len(entries)
-    bpsc_set = sorted({f"{ex} ({yr})" for g, ex, yr in entries if g == "BPSC"})
-    stet_yrs = sorted({yr for g, _, yr in entries if g == "STET"})
-    parts = list(bpsc_set)
+    by_bpsc = defaultdict(list)
+    stet_yrs = []
+    for g, ex, yr in entries:
+        if g == "BPSC":
+            # Normalize "BPSC TRE 1.0" -> "TRE 1.0"
+            short_ex = re.sub(r"^BPSC\s+", "", ex.strip(), flags=re.I)
+            by_bpsc[short_ex].append(yr)
+        else:
+            stet_yrs.append(yr)
+    parts = [f"{ex} ({_fmt_years(ys)})" for ex, ys in sorted(by_bpsc.items())]
     if stet_yrs:
-        parts.append(f"STET ({', '.join(stet_yrs)})")
+        parts.append(f"STET ({_fmt_years(stet_yrs)})")
     has_b = any(g == "BPSC" for g, _, _ in entries)
     has_s = any(g == "STET" for g, _, _ in entries)
     origin = "BOTH" if (has_b and has_s) else ("BPSC" if has_b else "STET")
-    return " • ".join(parts), rep_cnt, origin
+    return " | ".join(parts), rep_cnt, origin
 
 
 # Build clean BPSC & STET items per subject ch=1..17
@@ -220,6 +252,10 @@ for tag, src_lbl, lst, rmap in [
 ]:
     for q in lst:
         sid = rmap.get((tag, q["cid"]))
+        if tag == "N11" and q["cid"] == 3:
+            ql = q["q"].lower()
+            if any(k in ql for k in ("iot", "internet of things", "sensor", "actuator", "web of things", "wot", "smart cities", "cloud", "grid", "blockchain", "big data")):
+                sid = 14
         if sid:
             it = clean_item(tag, q["topic"], q.get("diff", "Easy"), q.get("prio", "MIMP"), src_lbl, False, q["q"], q["opts"], q["ans"], q["exp"])
             if it:

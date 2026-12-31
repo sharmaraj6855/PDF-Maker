@@ -48,7 +48,7 @@ from bpsc_cheat_engine import (
 from bpsc_tre4_engine import _pil_font
 from strategy_240_audit_data import RECORDS_240, compute_metrics
 
-OUT_PDF = os.path.join(BPSC_ROOT, "Strategy", "BPSC_TRE_4.0_Strategy.pdf")
+OUT_PDF = os.path.join(BPSC_ROOT, "Strategy", "BPSC_TRE_4.0_Part_III_Strategy.pdf")
 STET_JSON = Path(r"f:\PDF Maker\temp\stet_raw\stet_all_1300.json")
 
 SUBJECT_META = [
@@ -267,6 +267,64 @@ def make_subject_trend_chart(out_png: str, subj_stats: list[tuple]) -> str:
     return out_png
 
 
+def make_cutoff_chart(out_png: str) -> str:
+    """2x supersampled grouped bar chart: BPSC TRE 1.0–3.0 PGT CS Category Cut-Offs & TRE 4.0 Safe Target."""
+    os.makedirs(os.path.dirname(out_png), exist_ok=True)
+    S = 2
+    W, H = 640 * S, 240 * S
+    im = Image.new("RGB", (W, H), "#FFFFFF")
+    dr = ImageDraw.Draw(im)
+    f_ttl = _pil_font(12 * S, bold=True)
+    f_lbl = _pil_font(9.5 * S, bold=True)
+    f_val = _pil_font(8.5 * S, bold=True)
+    f_tck = _pil_font(8.5 * S, bold=False)
+
+    dr.text((W // 2, 16 * S), "BPSC TRE 1.0–3.0 CS (CLASS 11–12) CUT-OFF TRENDS & TRE 4.0 TARGET (OUT OF 120)", font=f_ttl, fill="#0F294A", anchor="mm")
+    cats = [
+        ("TRE 1.0 (2023)", "#0284C7"),
+        ("TRE 2.0 (Dec 2023)", "#059669"),
+        ("TRE 3.0 (Jul 2024)", "#7C3AED"),
+        ("TRE 4.0 Safe Target", "#EA580C"),
+    ]
+    lx = 55 * S
+    for name, col in cats:
+        dr.rectangle([lx, 32 * S, lx + 11 * S, 43 * S], fill=col)
+        dr.text((lx + 15 * S, 37.5 * S), name, font=f_tck, fill="#1E293B", anchor="lm")
+        lx += 142 * S
+
+    x0, y0, x1, y1 = 48 * S, 54 * S, W - 20 * S, H - 32 * S
+    dr.rectangle([x0, y0, x1, y1], fill="#F8FAFC", outline="#CBD5E1", width=S)
+    mx = 100
+    for g in range(0, mx + 1, 20):
+        gy = y1 - int((g / mx) * (y1 - y0))
+        dr.line([(x0, gy), (x1, gy)], fill="#E2E8F0", width=S)
+        dr.text((x0 - 6 * S, gy), str(g), font=f_tck, fill="#475569", anchor="rm")
+
+    # Portal-reported midpoint/official values (Out of 120)
+    groups = [
+        ("UR",   [63, 72, 53, 82]),
+        ("EWS",  [52, 69, 52, 74]),
+        ("BC",   [50, 64, 50, 72]),
+        ("EBC",  [41, 64, 39, 66]),
+        ("SC",   [39, 46, 39, 55]),
+        ("ST",   [39, 41, 57, 58]),
+    ]
+    gw = (x1 - x0) / len(groups)
+    bw = int(gw * 0.17)
+    cols = ["#0284C7", "#059669", "#7C3AED", "#EA580C"]
+    for gi, (grp, vals) in enumerate(groups):
+        gx_start = x0 + gi * gw + gw * 0.10
+        dr.text((x0 + (gi + 0.5) * gw, y1 + 14 * S), grp, font=f_lbl, fill="#0F294A", anchor="mm")
+        for bi, val in enumerate(vals):
+            bx = int(gx_start + bi * (bw + 3 * S))
+            bh = int((val / mx) * (y1 - y0))
+            dr.rectangle([bx, y1 - bh, bx + bw, y1], fill=cols[bi])
+            dr.text((bx + bw // 2, y1 - bh - 6 * S), str(val), font=f_val, fill=cols[bi], anchor="mm")
+
+    im.resize((W // 2, H // 2), Image.Resampling.LANCZOS).save(out_png)
+    return out_png
+
+
 def tag_src(src: str) -> str:
     if src == "NCERT_ONLY":
         return "<span class='tg tg-nc'>NCERT Only</span>"
@@ -406,7 +464,7 @@ CSS = """
 """
 
 
-def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, subj_stats: list[tuple]) -> tuple[str, list[tuple[int, str, str, str]]]:
+def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, c_cut: str, subj_stats: list[tuple]) -> tuple[str, list[tuple[int, str, str, str]]]:
     m_all = metrics["ALL"]
 
     chapters_meta = [
@@ -417,8 +475,9 @@ def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, subj_stats: 
         (5, "sec_5", "Complete Question-Level Textbook Match Verification Ledger", "All 151 matched Qs (Year, Q#, Class, Ch, Page) + 89 NVTM summary", "MIMP"),
         (6, "sec_6", "Frequently Repeated Concepts & High-Yield Traps (MIMP / IMP)", "Verified cross-exam repeat clusters with Exam & Question numbers", "MIMP"),
         (7, "sec_7", "Verified Evidence vs Predicted TRE 4.0 Weightage & Sample Traps", "Observed trends separated from predicted 80Q weights & 5-Option D/E drills", "IMP"),
-        (8, "sec_8", "STET CS Secondary Reference (Strictly Isolated from TRE Counts)", "1,300 STET Qs used solely for common conceptual overlap identification", "IMP"),
-        (9, "sec_9", "Practical BPSC TRE 4.0 Study Plan, Time Split & Drill Strategy", "Ordered study roadmap, 240-hr allocation, extra-practice list & hall tactics", "MIMP"),
+        (8, "sec_8", "STET & BPSC TRE Comparison (Strictly Isolated Counts)", "Exact vs conceptual STET overlap rates in TRE 1.0, 2.0 & 3.0 + 1,300-Q breakdown", "IMP"),
+        (9, "sec_9", "Cut-Off Analysis (TRE 1.0–3.0) & Class 6–10 SC/ST Welfare CS", "Category-wise cut-offs, sources, safe TRE 4.0 targets & TRE 3.0 Class 6–10 audit", "MIMP"),
+        (10, "sec_10", "90-Day Working Assistant Professor Study Plan & Exam Tactics", "Manageable weekday 2.5h + weekend 5h plan, weak-topic clinic & -1/3 Option E protocol", "MIMP"),
     ]
 
     # Page 1 TOC rows
@@ -648,6 +707,10 @@ def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, subj_stats: 
     <div class="kpi em"><div class="k-lbl"><span class="tag-act">Verified</span> Textbook Match</div><div class="k-val">151 / 240 (62.9%)</div><div class="k-sub">102 Exact + 49 Concept Matches</div></div>
     <div class="kpi am"><div class="k-lbl"><span class="tag-act">Verified</span> SCERT vs NCERT</div><div class="k-val">144 vs 86 Qs</div><div class="k-sub">79 Overlap • 65 SCERT-Only • 7 NCERT-Only</div></div>
     <div class="kpi vi"><div class="k-lbl"><span class="tag-act">TRE 3.0 Shift</span> Beyond Textbooks</div><div class="k-val">49 / 80 (61.2%)</div><div class="k-sub">Overall 89/240 (37.1%) UG/PG Depth</div></div>
+  </div>
+
+  <div class="box-em" style="margin-bottom:5px">
+    <b>Executive Summary:</b> Across <b>240 verified BPSC TRE 1.0–3.0 CS PYQs</b>, <b>62.9% (151 Qs)</b> match Class 11–12 textbooks (<b>42.5% Exact + 20.4% Concept</b>; SCERT leads 144 vs NCERT 86), while <b>37.1% (89 Qs)</b> test UG/PG depth (surging to <b>61.2% in TRE 3.0</b>). Exact verbatim repeats from STET are low (<b>1.3%–2.5%</b>), but shared conceptual themes reach <b>15.0%–44.3%</b>. Under the revised <b>5-Option (-1/3 negative marking, Option E = 0)</b> pattern and rising cut-offs (UR 53–72/120), target <b>80+/120</b> via the <b>90-Day Working Assistant Professor Schedule</b> in <b>CH 10</b>.
   </div>
 
   <div class="card">
@@ -934,14 +997,24 @@ def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, subj_stats: 
 
   <!-- CH 08: STRICTLY ISOLATED STET SECTION -->
   <div id="sec_8" class="sec-banner pb-break">
-    <h2>CH 08. STET Computer Science Reference (Strictly Isolated Section)</h2>
-    <span class="sec-sub">Secondary Conceptual Reference ONLY • Excluded From All TRE Counts &amp; Weights</span>
+    <h2>CH 08. STET &amp; BPSC TRE Comparison (Strictly Isolated Section)</h2>
+    <span class="sec-sub">Exact vs Conceptual Overlap in TRE 1.0, 2.0 &amp; 3.0 • Excluded From TRE Weights</span>
   </div>
   <div class="card" style="border-left-color:#7C3AED">
     <div class="box-vi" style="margin-bottom:5px">
-      <b>Strict Boundary Policy:</b> Bihar STET Paper-II is an eligibility screening test (100 CS + 50 Pedagogy/GK, 2023–2026) analyzed here <b>ONLY as a secondary reference</b> to spot overlapping Computer Science terminology and emerging topics. <b>Zero STET questions are included in the 240 BPSC TRE counts, textbook match statistics, or TRE 4.0 priority weights.</b>
+      <b>Strict Boundary Policy:</b> Bihar STET Paper-II (`1,300` PYQs across 2023–2026) is analyzed here <b>ONLY as a secondary reference</b>. <b>Zero STET questions are mixed into the 240 BPSC TRE textbook counts or TRE 4.0 priority weights.</b>
     </div>
-    <h3>8.1 Secondary Conceptual Overlap Observed Across {stet_total} STET Questions (2023–2026)</h3>
+    <h3>8.1 Exact vs Conceptual Questions Repeated from STET in BPSC TRE 1.0, 2.0 &amp; 3.0</h3>
+    <table>
+      <tr><th style="width:18%">BPSC Exam Cycle</th><th style="width:12%">Total CS Qs*</th><th style="width:18%">Verbatim / Equiv. STET Repeats</th><th style="width:20%">Conceptual Topic Overlap w/ STET</th><th style="width:16%">Combined Overlap</th><th style="width:16%">Verified Exact Examples</th></tr>
+      <tr><td><b>BPSC TRE 1.0 (Aug 2023)</b></td><td>79</td><td><b>1 Q (1.3%)</b></td><td>23 Qs (29.1%)</td><td><b>24 (30.4%)</b></td><td class='tl'>IPv6 128-bit length</td></tr>
+      <tr><td><b>BPSC TRE 2.0 (Dec 2023)</b></td><td>80</td><td><b>2 Qs (2.5%)</b></td><td>10 Qs (12.5%)</td><td><b>12 (15.0%)</b></td><td class='tl'>SQL <code>SELECT</code>, <code>DROP TABLE</code></td></tr>
+      <tr><td><b>BPSC TRE 3.0 (Jul 2024)</b></td><td>79</td><td><b>2 Qs (2.5%)</b></td><td>33 Qs (41.8%)</td><td><b>35 (44.3%)</b></td><td class='tl'>Primary Key, Spanning Tree (<code>n-1</code>)</td></tr>
+      <tr style='background:#EEF2FF;font-weight:700'><td>Internal TRE 1.0 → 2.0 → 3.0</td><td>238</td><td><b>0 (0.0%) verbatim</b></td><td>&gt;65% core concept continuity</td><td>High theme repeat</td><td class='tl'><code>struct/class</code>, Postfix, K-Map, SQL</td></tr>
+    </table>
+    <p style="font-size:7.1pt;color:#475569;margin:2px 0 4px">*238 non-deleted CS PYQs compared programmatically against 1,300 verified STET 2023–2026 PYQs.</p>
+
+    <h3>8.2 Secondary Conceptual Distribution Across {stet_total} STET Questions (2023–2026)</h3>
     <div class="two-col">
       <div>
         <table>
@@ -958,57 +1031,101 @@ def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, subj_stats: 
           <b>How to Use STET Without Distorting TRE 4.0 Priorities:</b>
           <ul class="pts">
             <li><b>Do NOT mirror STET's weightage:</b> Notice STET asks heavily in Web Tech (90), IoT (87), TOC (74), Multimedia (66), and AI (54), whereas BPSC TRE gave ~<b>89.6% (215/240)</b> to the Top-8 Core CS pillars.</li>
-            <li><b>DO use STET Qs for extra conceptual drill:</b> Once a BPSC Core topic (e.g., OS Paging, Digital Gates, DSA Trees, SE Testing, IoT MQTT, AI ML) is covered, solve matching STET PYQs (`BPSC TRE 4.0/STET/`) purely for extra MCQ speed on shared definitions.</li>
+            <li><b>DO use STET Qs for speed practice:</b> Verbatim repeats are rare (~1.3–2.5%), but <b>15%–44% of BPSC questions share STET concepts</b>; solve <code>STET/</code> PYQs after finishing core notes.</li>
           </ul>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- CH 09: PRACTICAL STRATEGY -->
+  <!-- CH 09: CUT-OFF ANALYSIS & CLASS 6-10 CS -->
   <div id="sec_9" class="sec-banner pb-break">
-    <h2>CH 09. Smart BPSC TRE 4.0 Study Strategy, Time Allocation &amp; Practice</h2>
-    <span class="sec-sub">Evidence-Backed Study Order • 240-Hour Allocation • High-Failure Drill Targets</span>
+    <h2>CH 09. Cut-Off Analysis (TRE 1.0–3.0) &amp; Class 6–10 SC/ST Welfare CS</h2>
+    <span class="sec-sub">Verified Category Cut-Offs, Sources, Qualifying Floors &amp; Class 6–10 Audit</span>
   </div>
   <div class="card">
-    <h3>9.1 Exact 3-Stage Study Sequence (Aligned with Verified Evidence &amp; TRE 4.0 Syllabus)</h3>
+    <h3>9.1 BPSC TRE 1.0, 2.0 &amp; 3.0 Computer Science (Class 11–12) Category Cut-Offs (Out of 120)</h3>
+    <div class="box-blue" style="margin-bottom:4px">
+      <b>Official BPSC Qualifying Thresholds (Mandatory Minimum Floor):</b> Part I Language = <b>30% (9/30)</b> qualifying only. Merit List is out of <b>120 Marks</b> (Part II 40 + Part III 80) with category floors: <b>UR: 40% (48/120)</b> · <b>BC: 36.5% (44/120)</b> · <b>EBC: 34% (41/120)</b> · <b>SC / ST / Women / PwD: 32% (39/120)</b>.
+    </div>
     <table>
-      <tr><th style="width:14%">Study Stage</th><th style="width:32%">Subjects &amp; Textbook Sources First</th><th style="width:16%">Time Budget</th><th style="width:38%">Why Study in This Exact Order?</th></tr>
-      <tr><td><b>Stage 1:<br>Shared Core<br>(First 22 Days)</b></td><td class='tl'><b>Both NCERT + SCERT Core (79 PYQ base):</b><br>Computer System &amp; Memory Units, Number Conversions, Stacks &amp; Queues (Infix/Postfix), Binary Search/Sorting, Relational DB Keys &amp; SQL Commands, Computer Networks, Cyber Ethics &amp; HTML</td><td><b>96 Hrs CS</b><br>(40% of CS time)</td><td class='tl'>Captures the <b>32.9% shared backbone</b> tested consistently in TRE 1.0, 2.0 &amp; 3.0 with highest accuracy-per-hour return.</td></tr>
-      <tr><td><b>Stage 2:<br>SCERT Advantage<br>+ Python Buffer<br>(Next 18 Days)</b></td><td class='tl'><b>SCERT-Exclusive (65 PYQs) + NCERT-Only (7 PYQs) + Defensive Python/Pandas:</b><br>C++ OOP (<code>struct</code>/<code>class</code>/<code>::</code>/Constructors/Inheritance/Pointers/<code>&lt;fstream&gt;</code>), 2's Comp, Boolean Laws, De Morgan, K-Maps, 1NF–3NF + NCERT Emerging Trends + Python/Pandas syntax</td><td><b>72 Hrs CS</b><br>(30% of CS time)</td><td class='tl'>Unlocks the <b>65 SCERT-only questions</b> missed by NCERT-only candidates, while guarding against a TRE 4.0 Python/Pandas swing.</td></tr>
-      <tr><td><b>Stage 3:<br>UG/PG Score-<br>Breakers &amp; Mocks<br>(Last 20 Days)</b></td><td class='tl'><b>Beyond-Textbook Bridge (89 PYQs — 61.2% of TRE 3.0!):</b><br>OS Paging/TLB/Thrashing/Disk FCFS, BST/AVL/Catalan/Big-O/Graphs, Flip-Flops/Adders/MUX/Booth/Hamming, COA Registers/Addressing, SE SDLC/Testing, TOC, Web/IoT/AI/E-Com/MM + Full Mocks</td><td><b>72 Hrs CS</b><br>(30% of CS time)</td><td class='tl'>Directly neutralizes the <b>TRE 3.0 analytical jump</b> where textbook-only preparation scored under 39%.</td></tr>
+      <tr><th style="width:16%">Category</th><th style="width:14%">Min Floor (/120)</th><th style="width:17%">TRE 1.0 (Aug 2023)</th><th style="width:18%">TRE 2.0 (Dec 2023)</th><th style="width:18%">TRE 3.0 (Jul 2024)*</th><th style="width:17%">TRE 4.0 Safe Target</th></tr>
+      <tr><td><b>UR (General)</b></td><td>48 (40%)</td><td><b>63</b> <span style='font-size:6.8pt;color:#475569'>(or 39 floor*)</span></td><td><b>72</b> <span style='font-size:6.8pt;color:#475569'>(up to 91 suppl.)</span></td><td><b>53 – 72</b></td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>80 – 85+</b></td></tr>
+      <tr><td><b>UR (Female)</b></td><td>39 (32%)</td><td><b>52</b></td><td><b>69</b></td><td><b>52 – 69</b></td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>72 – 76+</b></td></tr>
+      <tr><td><b>EWS</b></td><td>48 (40%)</td><td><b>52</b></td><td><b>64 – 69</b></td><td><b>46 – 52</b></td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>72 – 75+</b></td></tr>
+      <tr><td><b>BC</b></td><td>44 (36.5%)</td><td><b>50</b></td><td><b>46 – 64</b></td><td><b>41 – 50</b></td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>70 – 74+</b></td></tr>
+      <tr><td><b>EBC</b></td><td>41 (34%)</td><td><b>41</b></td><td><b>41 – 64</b></td><td><b>39 – 64</b></td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>64 – 68+</b></td></tr>
+      <tr><td><b>SC</b></td><td>39 (32%)</td><td><b>39</b> (Min Floor)</td><td><b>39 – 46</b></td><td><b>39</b> (Min Floor)</td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>52 – 58+</b></td></tr>
+      <tr><td><b>ST</b></td><td>39 (32%)</td><td><b>39</b> (Min Floor)</td><td><b>39 – 41</b></td><td><b>41 – 57</b></td><td style='background:#FFF7ED;font-weight:800;color:#C2410C'><b>55 – 60+</b></td></tr>
+    </table>
+    <p style="font-size:7.0pt;color:#475569;margin:2px 0 4px"><b>Verified Sources &amp; Variance Note:</b> Aggregated from <code>bpsc.bih.nic.in</code> official merit notices, <code>adda247.com</code>, <code>pw.live</code>, <code>testbook.com</code> &amp; <code>notegov.com</code>. *Variations across TRE 1.0/3.0 reflect Education Dept vs SC/ST Welfare Dept rounds, tie-breaker DOBs, and supplementary lists. Always target above the <b>TRE 4.0 Safe Score</b> even under revised <b>-1/3 negative marking</b>.</p>
+    <div class="chart-wrap"><img src="{_uri(c_cut)}" alt="Cut-Off Trends Chart"/></div>
+
+    <h3>9.2 BPSC TRE 3.0 Computer Science Analysis for Classes 6–10 (SC &amp; ST Welfare Dept)</h3>
+    <div class="two-col">
+      <div class="box-am">
+        <b>Exam Pattern &amp; Official Cut-Off Availability:</b>
+        <ul class="pts">
+          <li><b>Pattern (150 Marks / 2h 30m):</b> Part I Language (30Q, 30% qualifying), Part II General Studies (40Q), Part III Computer Subject (80Q); Merit = <b>120 marks</b> with <b>32% (39/120)</b> SC/ST qualifying floor.</li>
+          <li><b>Official Cut-Off Status:</b> Department-wise Class 6–10 SC/ST Welfare Computer cut-offs (Advt. 22/2024) are issued solely in official <code>bpsc.bih.nic.in</code> merit PDFs and are <b>not publicly compiled in third-party portals</b> (<code>Unavailable / Official PDF Only</code>).</li>
+        </ul>
+      </div>
+      <div class="box-em">
+        <b>Relevant Textbooks, Chapters &amp; Frequently Tested Topics (Class 6–10):</b>
+        <ul class="pts">
+          <li><b>Books &amp; Chapters:</b> Basic Computer Fundamentals (NCERT Class 6–10 ICT + Class XI <code>kecs101–102</code>, <code>kecs105</code>), Class XII <code>lecs103–104, lecs108–112</code>, and Bihar SCERT XI–XII Units 1–5.</li>
+          <li><b>High-Frequency Core Topics:</b> Hardware &amp; Memory Hierarchy, Windows/Linux OS basics, C/C++/Python fundamentals &amp; OOP, Basic DS (Array/Stack/Queue), DBMS Keys &amp; SQL, Networks/OSI/Topologies, Cyber Security &amp; AI/Cloud overview.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 10: 90-DAY WORKING ASSISTANT PROFESSOR PLAN -->
+  <div id="sec_10" class="sec-banner pb-break">
+    <h2>CH 10. 90-Day Working Assistant Professor Study Plan &amp; Exam Protocol</h2>
+    <span class="sec-sub">Manageable 2.5h Weekdays + 5h Weekends • Revision &amp; -1/3 Option E Strategy</span>
+  </div>
+  <div class="card">
+    <h3>10.1 Realistic 90-Day Schedule Tailored for a Working Assistant Professor (~250 Hours Total)</h3>
+    <table>
+      <tr><th style="width:15%">Phase (Days)</th><th style="width:29%">Weekdays (Mon–Fri · 2.5 hrs/day)</th><th style="width:32%">Weekends (Sat–Sun · 5.0 hrs/day)</th><th style="width:24%">Outcome &amp; Revision Target</th></tr>
+      <tr><td><b>Days 1–30:<br>Core Foundation<br>(Shared Core)</b></td><td class='tl'><b>5:30 AM (60m):</b> Shared NCERT+SCERT Notes (Units 1, 2, 4, 5, 6, 7)<br><b>8:15 PM (45m):</b> 30 Topic Practice MCQs<br><b>9:30 PM (45m):</b> Part II Math/Sci + Cheat recall</td><td class='tl'><b>Sat (5h):</b> Weak-topic clinic + C++/Pointer trace + Part II Science/Math blocks<br><b>Sun (5h):</b> 2 Topic-Wise Tests (<code>E_Test</code>) + Star PYQ (4–6×) review + Part I Passage</td><td class='tl'>Locks the <b>32.9% Shared Core (79 PYQs)</b> + Part II Quant/Science base cleanly without lecture fatigue.</td></tr>
+      <tr><td><b>Days 31–60:<br>SCERT + UG/PG<br>Score-Breakers</b></td><td class='tl'><b>5:30 AM (60m):</b> SCERT C++/OOP, K-Maps, 2NF &amp; UG/PG OS/DSA/COA Notes<br><b>8:15 PM (45m):</b> Output/Numerical drills (<code>M_Test</code>)<br><b>9:30 PM (45m):</b> Bihar INM/Geo + Cheat recall</td><td class='tl'><b>Sat (5h):</b> Deep OS Paging/FCFS, BST/AVL, Flip-Flops/MUX + SE/TOC/Web/IoT/AI<br><b>Sun (5h):</b> 2 Moderate Tests + Part II GS Model Paper + Error Log audit</td><td class='tl'>Unlocks <b>65 SCERT-only CS Qs</b> + bridges the <b>61.2% TRE 3.0 UG/PG surge</b> + 16 GS Hist/Geo marks.</td></tr>
+      <tr><td><b>Days 61–90:<br>Weak Clinic, Mocks<br>&amp; 3-Pass Revision</b></td><td class='tl'><b>5:30 AM (60m):</b> Pass 2/3 via <code>*_Cheat.pdf</code> (2 subjects/day)<br><b>8:15 PM (45m):</b> <code>H_Test</code> Tough Drills + 12m CA<br><b>9:30 PM (45m):</b> Only flagged mistakes &amp; Option E traps</td><td class='tl'><b>Sat (5h):</b> 1 Full 150-Q Timed Mock (strict <b>-1/3</b> &amp; Option E rule) + deep analysis<br><b>Sun (5h):</b> Weak-topic repair + Final Cheat-Book cycle + <code>BPSC_ALL_PYQs</code></td><td class='tl'>Polishes speed, eliminates <b>-1/3 guessing penalties</b>, and stabilizes <b>80+/120 Safe Score</b>.</td></tr>
     </table>
 
     <div class="two-col" style="margin-top:5px">
       <div>
-        <h3>9.2 Subject-Wise Time Allocation (60 Days · 240 Hrs CS + 75 Hrs GS/Lang)</h3>
+        <h3>10.2 Subject-Wise Priority &amp; Hour Budget (90 Days · 250 Hrs)</h3>
         <table>
-          <tr><th>Priority Tier &amp; Folders</th><th>Share</th><th>Hrs (CS)</th><th>Revision Target</th></tr>
-          <tr><td class='tl'><b>1. Programming &amp; OOP (C++, C, Python, OOP)</b></td><td>17%</td><td><b>40 h</b></td><td>Output dry-runs + <code>_Cheat.pdf</code></td></tr>
-          <tr><td class='tl'><b>2. Data Structures &amp; Algorithms (Stack/Tree/Big-O)</b></td><td>15%</td><td><b>36 h</b></td><td>Postfix + BST Pre→Post + Catalan</td></tr>
-          <tr><td class='tl'><b>3. Digital Logic &amp; COA (K-Map, Registers, Bus)</b></td><td>18%</td><td><b>44 h</b></td><td>Conversions + Flip-Flop/MUX + MAR/IR</td></tr>
-          <tr><td class='tl'><b>4. Operating Systems &amp; Computer Networks</b></td><td>18%</td><td><b>44 h</b></td><td>Paging/Offset/FCFS + OSI/Ports/Media</td></tr>
-          <tr><td class='tl'><b>5. DBMS &amp; SQL (Keys, 1NF–3NF, Clauses)</b></td><td>13%</td><td><b>32 h</b></td><td>2NF/3NF + HAVING/ROUND/Views</td></tr>
-          <tr><td class='tl'><b>6. Python/Pandas Defense + SE/TOC/Ethics/Web/IoT/AI</b></td><td>19%</td><td><b>44 h</b></td><td><code>loc/iloc</code> + SDLC/Halting/MQTT/A*</td></tr>
-          <tr style='background:#EFF6FF;font-weight:800'><td class='tl'>Part II GS (40M: Math/Reason/GK/Sci) + Part I Lang (30M)</td><td>—</td><td><b>60h + 15h</b></td><td>GS Model Papers + 9/30 Lang safety</td></tr>
+          <tr><th>Priority Tier &amp; Folders</th><th>Share</th><th>Hrs</th><th>Revision Focus</th></tr>
+          <tr><td class='tl'><b>1. Programming &amp; OOP (C++, C, Python)</b></td><td>16%</td><td><b>32 h</b></td><td>Output tracing + <code>_Cheat.pdf</code></td></tr>
+          <tr><td class='tl'><b>2. Data Structures &amp; Algorithms</b></td><td>14%</td><td><b>28 h</b></td><td>Postfix + BST Pre→Post + Catalan</td></tr>
+          <tr><td class='tl'><b>3. Digital Logic &amp; COA</b></td><td>16%</td><td><b>34 h</b></td><td>Conversions + K-Map/MUX + MAR/IR</td></tr>
+          <tr><td class='tl'><b>4. Operating Systems &amp; Networks</b></td><td>16%</td><td><b>34 h</b></td><td>Paging/FCFS + OSI/IPv4-6/Ports</td></tr>
+          <tr><td class='tl'><b>5. DBMS &amp; SQL (Keys, 1NF–3NF)</b></td><td>12%</td><td><b>24 h</b></td><td>2NF/3NF + HAVING/ROUND/Views</td></tr>
+          <tr><td class='tl'><b>6. Python/Pandas + SE/TOC/Web/IoT/AI</b></td><td>16%</td><td><b>38 h</b></td><td><code>loc/iloc</code> + SDLC/Halting/MQTT/A*</td></tr>
+          <tr style='background:#EFF6FF;font-weight:800'><td class='tl'>Part II GS (40M) + Part I Lang (30M) + Mocks</td><td>—</td><td><b>48h + 12h</b></td><td>GS Model Papers + 9/30 Lang safety</td></tr>
         </table>
       </div>
       <div>
-        <h3>9.3 Concepts Requiring Extra Practice (Zero-Error Drills)</h3>
+        <h3>10.3 Zero-Error Drills &amp; Revised 150-Min Exam Clock</h3>
         <div class="box-am" style="margin-bottom:5px">
           <b>5 High-Failure Areas Proven in TRE 1.0–3.0:</b>
           <ul class="pts">
-            <li><b>1. C / C++ Tracing &amp; Quirks:</b> Unevaluated <code>sizeof(expr)</code>, <code>::i</code> global scope, exact <code>cout</code> whitespace (`FIRST20SECOND`), <code>delete NULL</code>, <code>char[]</code> vs <code>string</code>, default access (<code>struct</code> vs <code>class</code>).</li>
-            <li><b>2. Binary Arithmetic &amp; Fractional Bases:</b> Octal/Hex puzzles, 2's comp boundaries (`-128..+127`, `1000`), fractional binary (<code>.1101 = .8125</code>), 4-input truth rows &amp; De Morgan K-Maps.</li>
-            <li><b>3. OS Virtual Memory &amp; Disk Numericals:</b> Page offset bits (<code>4 KB → 12b</code>), TLB vs Page table, Thrashing, and FCFS disk seek arithmetic.</li>
-            <li><b>4. Tree Reconstruction &amp; Stack/Queue Traps:</b> Deriving Postorder from BST Preorder, extra-operand invalid postfix detection, queue reversal ops, Catalan <code>C(n)</code>.</li>
-            <li><b>5. 5-Option D/E Decision Protocol:</b> Never stop at Option (A) — always check (B) and (C) before rejecting <b>Option (D) "More than one"</b>, and verify exact spacing/edge bounds before skipping <b>Option (E) "None"</b>!</li>
+            <li><b>1. C / C++ Quirks:</b> Unevaluated <code>sizeof(expr)</code>, <code>::i</code> scope, <code>cout</code> spacing, <code>delete NULL</code>, <code>struct</code> vs <code>class</code>.</li>
+            <li><b>2. Binary Arithmetic:</b> 8-bit 2's comp <code>[-128..+127]</code>, fractional binary <code>.1101 = .8125</code>, K-Maps.</li>
+            <li><b>3. OS Numericals:</b> Page offset bits (<code>4 KB → 12b</code>), TLB EMAT, Thrashing, FCFS disk seek.</li>
+            <li><b>4. Tree &amp; Stack Traps:</b> BST Pre→Post, invalid postfix operands, queue ops, Catalan <code>C(n)</code>.</li>
+            <li><b>5. Revised 5-Option Rule (+1 / -1/3 / Option E=0):</b> Darken <b>(E) Question Not Attempted</b> on true 50-50 blind guesses instead of risking <code>-1/3</code>!</li>
           </ul>
         </div>
         <div class="box-em">
-          <b>Recommended Daily 4-Hour Schedule &amp; 150-Min Exam Clock:</b><br>
-          • <b>Daily Loop:</b> 90m Concept Notes (<code>NCERT/SCERT/Subject_Notes.pdf</code>) + 75m Practice MCQs (<code>Practice/</code> + <code>NCERT/SCERT MCQ</code>) + 45m Part II GS + <b>30m Night Cheat-Sheet Drill</b>.<br>
-          • <b>Exam Hall (150m):</b> <b>15m</b> Part I Qualifying (secure 12+/30 safely) → <b>85m</b> Part III Core CS (35m Pass-1 direct facts + 50m Pass-2 numericals &amp; code trace) → <b>40m</b> Part II GS + <b>10m</b> OMR Check (no negative marking — fill all 150!).
+          <b>150-Minute Exam-Hall Clock (Revised -1/3 Marking):</b><br>
+          • <b>Min 0–15:</b> Part I Language (lock 15+/30 safely).<br>
+          • <b>Min 15–100:</b> Part III CS (35m direct facts + 50m trace/K-Map/paging/SQL).<br>
+          • <b>Min 100–140:</b> Part II GS (18m Sci/INM/Geo/CA + 22m Math/Physics).<br>
+          • <b>Min 140–150:</b> Darken Option <b>(E)</b> on unattempted Qs (never leave blank = <code>-1/3</code>!).
         </div>
       </div>
     </div>
@@ -1040,8 +1157,9 @@ def main() -> None:
     c_exam = make_exam_source_chart(os.path.join(TEMP_DIR, "strat_exam_split.png"), metrics)
     c_cls = make_class_comparison_chart(os.path.join(TEMP_DIR, "strat_class_cmp.png"), metrics)
     c_subj = make_subject_trend_chart(os.path.join(TEMP_DIR, "strat_subj_trend.png"), subj_stats)
+    c_cut = make_cutoff_chart(os.path.join(TEMP_DIR, "strat_cutoff_chart.png"))
 
-    full_html, chapters_meta = build_html(metrics, c_exam, c_cls, c_subj, subj_stats)
+    full_html, chapters_meta = build_html(metrics, c_exam, c_cls, c_subj, c_cut, subj_stats)
 
     uid = uuid.uuid4().hex[:10]
     hp = os.path.join(TEMP_DIR, f"_strat_{uid}.html")

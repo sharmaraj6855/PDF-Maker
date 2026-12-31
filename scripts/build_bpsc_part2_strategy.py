@@ -409,7 +409,11 @@ def build_html(metrics: dict, c_src: str, c_top: str) -> tuple[str, list[tuple[i
     <div class="kpi"><div class="k-lbl"><span class="tag-act">Verified</span> GS Dataset</div><div class="k-val">118 BPSC PYQs</div><div class="k-sub">TRE 1.0 (40) + 2.0 (40) + 3.0 (38*)</div></div>
     <div class="kpi em"><div class="k-lbl"><span class="tag-act">Fixed Pattern</span> 5x8 Formula</div><div class="k-val">8 Qs Per Block</div><div class="k-sub">Math · Sci · INM · Geo · CA/GA = 40</div></div>
     <div class="kpi am"><div class="k-lbl"><span class="tag-act">Merit Impact</span> 33.3% Share</div><div class="k-val">40 / 120 Merit</div><div class="k-sub">71.2% NCERT + 11.9% Bihar + 16.9% CA</div></div>
-    <div class="kpi vi"><div class="k-lbl"><span class="tag-pred">TRE 4.0 Target</span> Safe GS Score</div><div class="k-val">26+ / 40 Marks</div><div class="k-sub">Pairs with 52+ CS → 78+ Safe UR</div></div>
+    <div class="kpi vi"><div class="k-lbl"><span class="tag-pred">TRE 4.0 Target</span> Safe GS Score</div><div class="k-val">26+ / 40 Marks</div><div class="k-sub">With 52+ CS &rarr; 78+ Safe UR (−1/3 Risk)</div></div>
+  </div>
+
+  <div class="box-em" style="margin-bottom:6px">
+    <b>Executive Summary (Part II GS-40):</b> Across <b>118 verified BPSC TRE 1.0–3.0 GS PYQs</b>, every paper uses a fixed <b>5×8 block split</b> (Math 8 + Science 8 + INM 8 + Geo/Env 8 + Polity/CA 8). Exact textbook audit shows <b>71.2% NCERT (Class 6–10)</b>, <b>11.9% Bihar Special</b>, and <b>16.9% Current Affairs/GA</b>. Because TRE 4.0 introduces <b>5 Options (A–E) with −1/3 negative marking</b> (Option E = Skip = 0 penalty), target <b>26–28 net marks</b> via high-accuracy NCERT Science/Math + Bihar INM/Geo and skip wild guesses using Option (E).
   </div>
 
   <div class="card">
@@ -608,34 +612,35 @@ def build_html(metrics: dict, c_src: str, c_top: str) -> tuple[str, list[tuple[i
 
   <!-- CH 07 -->
   <div id="sec_7" class="sec-banner pb-break">
-    <h2>CH 07. Practical 60-Hour GS Study Plan, Order &amp; Exam Execution</h2>
-    <span class="sec-sub">Study Order • Time Allocation • Extra Drills • 40-Min Exam Hall Plan</span>
+    <h2>CH 07. 90-Day Assistant Professor GS Plan, Priorities &amp; −1/3 Exam Protocol</h2>
+    <span class="sec-sub">90-Day Working-Faculty GS Split (45m Weekday / 90m Weekend) • −1/3 Penalty &amp; Option (E) Rule</span>
   </div>
   <div class="card">
-    <h3>7.1 Exact Study Sequence &amp; 60-Hour Allocation (1 Hour/Day Alongside Part III CS)</h3>
+    <h3>7.1 90-Day Phased GS Study Plan for a Working Assistant Professor (~68 Hrs Total GS alongside CS)</h3>
     <table>
-      <tr><th style="width:14%">Study Order</th><th style="width:30%">Subjects &amp; Folder Resources Used</th><th style="width:14%">Time Budget</th><th style="width:42%">Why Study in This Exact Sequence?</th></tr>
-      <tr><td><b>Phase 1 (Days 1–24):<br>High-ROI Core</b></td><td class='tl'><b>Elementary Math + Class 9–10 NCERT Science</b><br>(<code>1.Elementary_Mathematics/Math_Notes.pdf</code> + <code>2.General_Science/Science_Notes.pdf</code>)</td><td><b>24 Hrs</b><br>(40% of GS time)</td><td class='tl'>Covers <b>16 / 40 guaranteed marks</b> with near-100% predictability — formulas (`P=I^2R`, Mensuration, Work-Time) convert directly into exact answers.</td></tr>
-      <tr><td><b>Phase 2 (Days 25–46):<br>Bihar &amp; NCERT Hist/Geo</b></td><td class='tl'><b>Indian National Movement + Geography + Bihar Special</b><br>(<code>3.Indian_National_Movement/History_INM_Notes.pdf</code> + <code>4.Geography_and_Environment/Geography_Notes.pdf</code>)</td><td><b>22 Hrs</b><br>(37% of GS time)</td><td class='tl'>Covers the second <b>16 / 40 marks</b>. Studying Bihar Freedom Orgs (BPCC/BSP/AIKS) + Bihar Districts/Census alongside NCERT INM/Geo locks high-frequency easy facts.</td></tr>
-      <tr><td><b>Phase 3 (Days 47–60):<br>CA, Polity &amp; Drills</b></td><td class='tl'><b>12-Month Current Affairs + Polity + Reasoning Defense + Mocks</b><br>(<code>5.Polity_GA_Notes.pdf</code> + <code>6.Reasoning_Cheat.pdf</code> + <code>Model_Paper_01–05.pdf</code>)</td><td><b>14 Hrs</b><br>(23% of GS time)</td><td class='tl'>Current Affairs is most recent right before the exam (`~8 Qs`). Solve 5 timed 40-Q GS Model Papers + revise all 6 <code>_Cheat.pdf</code> booklets twice!</td></tr>
+      <tr><th style="width:16%">90-Day Phase</th><th style="width:30%">Subjects &amp; Folder Resources Used</th><th style="width:14%">Daily Slot</th><th style="width:40%">Weekly Execution &amp; Milestone</th></tr>
+      <tr><td><b>Phase 1 (Days 1–30):<br>High-ROI Core</b></td><td class='tl'><b>Elementary Math + Class 9–10 NCERT Science</b><br>(<code>1.Elementary_Mathematics/Math_Notes.pdf</code> + <code>2.General_Science/Science_Notes.pdf</code>)</td><td><b>45m/day (Wd)<br>75m/day (We)</b></td><td class='tl'>Locks <b>16 / 40 deterministic marks</b> (Mensuration, Profit/Loss, Optics, <code>I²R</code>, Biology Diseases). Weekend: solve 20 PYQs from <code>General_Studies_PYQ.pdf</code>.</td></tr>
+      <tr><td><b>Phase 2 (Days 31–60):<br>Bihar &amp; NCERT Hist/Geo</b></td><td class='tl'><b>Indian National Movement + Geography + Bihar Special</b><br>(<code>3.Indian_National_Movement/History_INM_Notes.pdf</code> + <code>4.Geography_and_Environment/Geography_Notes.pdf</code>)</td><td><b>45m/day (Wd)<br>90m/day (We)</b></td><td class='tl'>Locks the next <b>16 / 40 marks</b>. Pair NCERT Modern History &amp; India Geography with Bihar Orgs (1908–1936), Rivers &amp; 2011 Census. Weekend: weak-topic clinic.</td></tr>
+      <tr><td><b>Phase 3 (Days 61–75):<br>CA, Polity &amp; Drills</b></td><td class='tl'><b>12-Month Current Affairs + Polity + Reasoning Defense</b><br>(<code>5.Polity_GA_Notes.pdf</code> + <code>6.Reasoning_Cheat.pdf</code>)</td><td><b>45m/day (Wd)<br>90m/day (We)</b></td><td class='tl'>Covers ISRO, Awards, Constitutional Amendments &amp; Bihar Schemes (`~8 Qs`). Revise all 6 <code>_Cheat.pdf</code> booklets once.</td></tr>
+      <tr><td><b>Phase 4 (Days 76–90):<br>Mocks &amp; Rapid Recall</b></td><td class='tl'><b>5 Timed GS Model Papers + <code>_Cheat.pdf</code> Final Cycles</b><br>(<code>Model_Paper_01–05.pdf</code> + all 6 <code>_Cheat.pdf</code>)</td><td><b>45m/day (Wd)<br>120m/day (We)</b></td><td class='tl'>Solve 5 timed 40-min GS mocks under strict <b>+1 / −1/3 / Option E=0</b> scoring. Log &amp; fix every negative-marked guess!</td></tr>
     </table>
 
     <div class="two-col" style="margin-top:5px">
       <div>
-        <h3>7.2 Per-Subject Hours &amp; Weekly Practice Split</h3>
+        <h3>7.2 Per-Subject Hours &amp; Target Accuracy</h3>
         <table>
-          <tr><th>Part II Folder</th><th>Hours</th><th>Target Score</th><th>Primary Drill Material</th></tr>
-          <tr><td class='tl'><b>1. Elementary Mathematics</b></td><td><b>13 h</b></td><td><b>6–7 / 8</b></td><td><code>Math_Cheat.pdf</code> + Mensuration/Profit</td></tr>
-          <tr><td class='tl'><b>2. General Science</b></td><td><b>11 h</b></td><td><b>6–7 / 8</b></td><td>NCERT X Back-Ex + <code>Science_Cheat.pdf</code></td></tr>
-          <tr><td class='tl'><b>3. Indian National Movement</b></td><td><b>11 h</b></td><td><b>5–6 / 8</b></td><td>Chronology + Bihar Orgs table</td></tr>
-          <tr><td class='tl'><b>4. Geography &amp; Environment</b></td><td><b>11 h</b></td><td><b>5–6 / 8</b></td><td>India Map/Peaks + Bihar Census/Rivers</td></tr>
+          <tr><th>Part II Folder</th><th>Hours</th><th>Target</th><th>Primary Drill Material</th></tr>
+          <tr><td class='tl'><b>1. Elementary Mathematics</b></td><td><b>15 h</b></td><td><b>6–7 / 8</b></td><td><code>Math_Cheat.pdf</code> + Mensuration/Profit</td></tr>
+          <tr><td class='tl'><b>2. General Science</b></td><td><b>13 h</b></td><td><b>6–7 / 8</b></td><td>NCERT X Back-Ex + <code>Science_Cheat.pdf</code></td></tr>
+          <tr><td class='tl'><b>3. Indian National Movement</b></td><td><b>12 h</b></td><td><b>5–6 / 8</b></td><td>Chronology + Bihar Orgs table</td></tr>
+          <tr><td class='tl'><b>4. Geography &amp; Environment</b></td><td><b>12 h</b></td><td><b>5–6 / 8</b></td><td>India Map/Peaks + Bihar Census/Rivers</td></tr>
           <tr><td class='tl'><b>5. Polity, Economy &amp; CA</b></td><td><b>10 h</b></td><td><b>4–5 / 8</b></td><td>ISRO, Schemes, Constitutional Amends</td></tr>
-          <tr><td class='tl'><b>6. Reasoning Defense + 5 Mocks</b></td><td><b>4 h</b></td><td>Safety</td><td><code>Reasoning_Cheat.pdf</code> + <code>Model_Paper_01–05</code></td></tr>
-          <tr style='background:#EFF6FF;font-weight:800'><td class='tl'>TOTAL PART II GS PLAN</td><td><b>60 h</b></td><td><b>26–30 / 40</b></td><td>1 hour daily alongside 3 hrs Core CS</td></tr>
+          <tr><td class='tl'><b>6. Reasoning Defense + 5 Mocks</b></td><td><b>6 h</b></td><td>Accuracy</td><td><code>Reasoning_Cheat.pdf</code> + <code>Model_Paper_01–05</code></td></tr>
+          <tr style='background:#EFF6FF;font-weight:800'><td class='tl'>TOTAL 90-DAY GS PLAN</td><td><b>68 h</b></td><td><b>26–28 / 40</b></td><td>45m weekday + weekend drills alongside CS</td></tr>
         </table>
       </div>
       <div>
-        <h3>7.3 Extra-Practice List &amp; 40-Minute Exam-Hall Plan</h3>
+        <h3>7.3 High-Risk Practice Targets &amp; 40-Min Exam Clock</h3>
         <div class="box-am" style="margin-bottom:5px">
           <b>4 Concepts Needing Extra Practice Before Exam Day:</b>
           <ul class="pts">
@@ -646,10 +651,10 @@ def build_html(metrics: dict, c_src: str, c_top: str) -> tuple[str, list[tuple[i
           </ul>
         </div>
         <div class="box-em">
-          <b>40-Minute GS Exam-Hall Execution Clock:</b><br>
-          • <b>Minutes 0–18 (Pass 1 — Fact Sweep, 24 Qs):</b> Solve Science, INM, Geography &amp; CA theory questions rapidly (~45 sec/Q). Mark doubtful multi-true choices for Pass 2.<br>
-          • <b>Minutes 19–36 (Pass 2 — Math &amp; Calculations, 8–10 Qs):</b> Solve Math &amp; Physics numericals cleanly without rushing arithmetic signs.<br>
-          • <b>Minutes 37–40 (OMR &amp; D/E Sanity):</b> Check units/signs on `(E)` candidates and bubble all 40 Qs (zero negative marking!).
+          <b>40-Minute GS Exam-Hall Execution (−1/3 Negative Marking &amp; Option E):</b><br>
+          • <b>Minutes 0–18 (Pass 1 — Fact Sweep, ~24 Qs):</b> Solve high-certainty Science, INM, Geography &amp; CA theory (~45 sec/Q). Never guess blindly when unsure.<br>
+          • <b>Minutes 19–36 (Pass 2 — Math &amp; Physics, 8–10 Qs):</b> Solve Math &amp; Physics numericals cleanly without rushing arithmetic signs.<br>
+          • <b>Minutes 37–40 (Option E Safety &amp; OMR Audit):</b> Under the revised <b>5-option (+1 / −1/3 / Option E = 0)</b> rule, mark <b>Option (E)</b> on completely unknown Current Affairs/obscure facts instead of risking −0.33!
         </div>
       </div>
     </div>

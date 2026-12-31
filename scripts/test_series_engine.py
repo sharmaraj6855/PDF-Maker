@@ -66,12 +66,34 @@ SUBJECT_THEMES = {
 
 def build_test_css(c1: str = "#0F294A", c2: str = "#0369A1", c3: str = "#0D7377") -> str:
     return f"""
-  @page {{ size: A4; margin: 11.2mm 9.8mm 11.5mm 9.8mm; }}
+  @page {{ size: A4; margin: 9.8mm 9.2mm 10.2mm 9.2mm; }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: 'Cambria', Georgia, serif;
     font-size: 9.0pt; line-height: 1.29; color: #1E293B; margin: 0; padding: 0;
   }}
+  body.qp-doc {{
+    font-size: 8.75pt; line-height: 1.22;
+  }}
+  body.qp-doc .exam-masthead {{ padding: 1px 4px 3px; margin-bottom: 3.8px; }}
+  body.qp-doc .exam-org {{ font-size: 15.4pt; line-height: 1.12; }}
+  body.qp-doc .exam-series {{ font-size: 9.8pt; margin-top: 1px; }}
+  body.qp-doc .exam-paper {{ font-size: 9.3pt; }}
+  body.qp-doc .exam-title {{ font-size: 10.0pt; margin: 1.5px 0 3px; }}
+  body.qp-doc .exam-meta-bar {{ font-size: 8.2pt; padding-top: 2px; }}
+  body.qp-doc .inst-wrap {{ padding: 3.4px 9px; margin-bottom: 4.2px; }}
+  body.qp-doc .inst-hdr {{ font-size: 8.5pt; margin-bottom: 1.5px; }}
+  body.qp-doc .inst-ol {{ font-size: 7.75pt; line-height: 1.20; }}
+  body.qp-doc .inst-ol li {{ margin: 0.4px 0; }}
+  body.qp-doc .qp-item {{ padding: 3.4px 8.0px; margin-bottom: 3.0px; }}
+  body.qp-doc .qp-row-top {{ margin-bottom: 1.1px; }}
+  body.qp-doc .qp-stem {{ font-size: 8.7pt; line-height: 1.22; }}
+  body.qp-doc .opts-grid {{ font-size: 8.15pt; gap: 1.0px 10px; margin-top: 1.0px; }}
+  body.qp-doc .opts-1row {{ font-size: 7.95pt; margin-top: 1.0px; }}
+  body.qp-doc .opt-item {{ padding: 0.4px 3.0px; }}
+  body.qp-doc .opt-e {{ font-size: 7.7pt; margin-top: 0.5px; padding-top: 0.5px; }}
+  body.qp-doc .q-pyq-ref {{ font-size: 7.3pt; padding: 0.2px 5px; }}
+  body.qp-doc pre.code-blk {{ font-size: 7.45pt; line-height: 1.12; padding: 2.2px 6px; margin: 1.8px 0 1.4px; }}
 
   /* --- head.pdf-Inspired Formal Examination Masthead (Question Paper) --- */
   .exam-masthead {{
@@ -156,19 +178,11 @@ def build_test_css(c1: str = "#0F294A", c2: str = "#0369A1", c3: str = "#0D7377"
   .pb-pyq  {{ background: #7C3AED; color: #FFFFFF; box-shadow: 0 0 4px rgba(139,92,246,0.55); }}
   .pb-stet {{ background: #0D9488; color: #FFFFFF; box-shadow: 0 0 4px rgba(13,148,136,0.55); }}
   .pb-freq {{ background: #4F46E5; color: #FFFFFF; box-shadow: 0 0 5px rgba(79,70,229,0.60); }}
-  .q-pyq-bpsc {{
-    display: inline-block; background: #EFF6FF; color: #1D4ED8; border: 1px solid #93C5FD;
-    padding: 0.4px 5.5px; border-radius: 4px; font-size: 7.45pt; font-weight: 700;
-    margin-left: 4px; white-space: nowrap;
-  }}
-  .q-pyq-stet {{
-    display: inline-block; background: #F0FDFA; color: #0F766E; border: 1px solid #5EEAD4;
-    padding: 0.4px 5.5px; border-radius: 4px; font-size: 7.45pt; font-weight: 700;
-    margin-left: 4px; white-space: nowrap;
-  }}
-  .q-pyq-rep {{
-    display: inline-block; background: #EEF2FF; color: #3730A3; border: 1px solid #818CF8;
-    padding: 0.4px 5.8px; border-radius: 4px; font-size: 7.45pt; font-weight: 800;
+  .q-pyq-ref {{
+    display: inline-block;
+    background: linear-gradient(135deg, #EFF6FF 0%, #ECFEFF 100%);
+    color: #0F3A68; border: 1px solid #7DD3FC;
+    padding: 0.4px 5.8px; border-radius: 4px; font-size: 7.45pt; font-weight: 700;
     margin-left: 4px; white-space: nowrap;
   }}
   .pb3-wrap {{ display: inline-flex; gap: 3px; justify-content: center; align-items: center; }}
@@ -321,7 +335,7 @@ def _format_opts_grid(opts: list[str], correct_idx: int | None = None, compact_a
 
     if not has_nl and max_len <= 14 and tot_len <= 38:
         cls = "opts-1row"
-    elif max_len > 48:
+    elif max_len > 54:
         cls = "opts-grid opts-1col"
     else:
         cls = "opts-grid"
@@ -368,39 +382,28 @@ def _pyq_badge(q: dict) -> str:
 
 
 def _stem_pyq_tag(q: dict) -> str:
-    """Attractive cool-colored exam name & year highlight appended ONLY for BPSC TRE / STET PYQs."""
+    """Unified cool-colored exam name & year bracketed highlight appended ONLY for TRE / STET PYQs."""
     if not q.get("pyq"):
         return ""
     lbl = str(q.get("pyq_exams") or "").strip()
-    rep_cnt = int(q.get("pyq_rep_cnt", 1) or 1)
     if not lbl:
         s = str(q.get("src", "")).split("•")[0].strip()
         su = s.upper()
-        if "BPSC" not in su and "STET" not in su:
+        if "BPSC" not in su and "STET" not in su and "TRE " not in su:
             return ""
         if s == "BPSC TRE 1.0 & 2.0":
-            lbl = "BPSC TRE 1.0 (2023) • BPSC TRE 2.0 (2023)"
-            rep_cnt = max(rep_cnt, 2)
-        elif s == "BPSC TRE 1.0" or s == "BPSC TRE 2.0":
-            lbl = f"{s} (2023)"
-        elif s == "BPSC TRE 3.0":
-            lbl = "BPSC TRE 3.0 (2024)"
+            lbl = "TRE 1.0 (2023) | TRE 2.0 (2023)"
+        elif s in ("BPSC TRE 1.0", "BPSC TRE 2.0", "TRE 1.0", "TRE 2.0"):
+            ex_short = re.sub(r"^BPSC\s+", "", s, flags=re.I)
+            lbl = f"{ex_short} (2023)"
+        elif s in ("BPSC TRE 3.0", "TRE 3.0"):
+            lbl = "TRE 3.0 (2024)"
         else:
             lbl = s
     lu = lbl.upper()
-    if "BPSC" not in lu and "STET" not in lu:
+    if "BPSC" not in lu and "STET" not in lu and "TRE " not in lu:
         return ""
-    origin = str(q.get("pyq_origin", "")).upper()
-    if rep_cnt >= 2:
-        cls = "q-pyq-rep"
-        txt = f"[{lbl} • Repeated ×{rep_cnt}]"
-    elif origin == "STET" or ("STET" in lu and "BPSC" not in lu):
-        cls = "q-pyq-stet"
-        txt = f"[{lbl}]"
-    else:
-        cls = "q-pyq-bpsc"
-        txt = f"[{lbl}]"
-    return f" <span class='{cls}'>{html.escape(txt)}</span>"
+    return f" <span class='q-pyq-ref'>[{html.escape(lbl)}]</span>"
 
 
 def _stamp_top_right_qp(pg: pymupdf.Page, f_bld: pymupdf.Font, label: str) -> None:
@@ -639,7 +642,7 @@ def render_test_pair(ts: dict, q_dir: str, a_dir: str, subj_cfg: dict | None = N
         (4, "q_31", "Questions Q31–Q40", "", "Q31–Q40"),
     ]
 
-    q_html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
+    q_html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body class="qp-doc">
   <div class="exam-masthead">
     <div class="exam-org">BPSC TRE 4.0 (CS-80)</div>
     <div class="exam-series">TOPIC-WISE PRACTICE TEST • {html.escape(short_tag)}</div>
@@ -660,6 +663,7 @@ def render_test_pair(ts: dict, q_dir: str, a_dir: str, subj_cfg: dict | None = N
       <li>This question paper contains <b>40 Multiple Choice Questions</b> (<b>Q1</b> to <b>Q40</b>) carrying <b>1 mark</b> each (<b>Maximum Marks: 40</b>; <b>Time Allowed: 40 Minutes</b>).</li>
       <li>Each question has <b>five options (A), (B), (C), (D), and (E)</b>. Select the single most appropriate answer from <b>(A)–(D)</b>; Option <b>(E)</b> denotes <i>Question Not Attempted</i>.</li>
       <li><b>Marking &amp; Negative Marking Rule:</b> Correct answer = <b>+1 mark</b>; incorrect answer (A–D) = <b>-1/3 mark</b>; darkened Option <b>(E)</b> = <b>0 marks</b> (no penalty); leaving all options blank = <b>-1/3 mark</b> deduction. Attempt all questions carefully within the allotted time.</li>
+      <li><b>OMR Response &amp; Exam Discipline:</b> Darken <b>only one bubble</b> cleanly per question (multiple responses count as incorrect). Perform rough work on designated space and pay extra attention to bracketed previous-year exam references (e.g., <code>[TRE 1.0 (2023)]</code>, <code>[STET (2024, 25)]</code>) for focused revision.</li>
     </ol>
   </div>
 

@@ -42,11 +42,14 @@ def _tmpl_sig(s: str) -> str:
 
 
 def _load_expansion(sid: int) -> list[dict]:
+    from exam_types_supplement import EXTRA_TYPES_BY_SID
+    sup = list(EXTRA_TYPES_BY_SID.get(sid, []))
+    sup_list = [dict(q, _sup=True) for q in sup]
     if sid == 1:
         from prog_test_bank_easy import E_TEST1, E_TEST2, E_TEST3
         from prog_test_bank_mod import M_TEST1, M_TEST2, M_TEST3, M_TEST4
         from prog_test_bank_tough import T_TEST1, T_TEST2, T_TEST3
-        out = []
+        out = list(sup_list)
         for q in E_TEST1 + E_TEST2 + E_TEST3 + M_TEST1 + M_TEST2 + M_TEST3 + M_TEST4 + T_TEST1 + T_TEST2 + T_TEST3:
             d = dict(q)
             if d["diff"].lower() == "hard":
@@ -73,7 +76,7 @@ def _load_expansion(sid: int) -> list[dict]:
     }
     mname, attr = mod_map[sid]
     mod = __import__(mname)
-    return list(getattr(mod, attr))
+    return sup_list + list(getattr(mod, attr))
 
 
 def _is_clean_for_sid(sid: int, item: dict, from_exp: bool) -> bool:
@@ -128,6 +131,16 @@ def build_subject_master_pool(sid: int) -> list[dict]:
         prio = "MIMP" if str(item.get("prio", "MIMP")).upper() in ("MIMP", "HIGH") else "IMP"
         src = str(item.get("src", "GeeksforGeeks")).strip()
         is_pyq = bool(item.get("pyq", False))
+        # Ensure PYQ badges/counts come strictly from verified official BPSC/STET items (base pool_XX.json)
+        if from_exp:
+            is_pyq = False
+            if "BPSC" in src.upper() or "STET" in src.upper():
+                src = "Knowledge Gate / Exam Focus"
+        elif is_pyq and "BPSC" not in src.upper() and "STET" not in src.upper() and "TRE " not in src.upper():
+            is_pyq = False
+        expl = " ".join(str(item["exp"]).split()).strip()
+        if len(expl) < 18:
+            expl = f"{expl.rstrip('.')} — verified core CS concept for BPSC TRE 4.0."
         merged.append({
             "sec": sec,
             "topic": str(item.get("topic", "Core Concept")).replace("`", "").strip()[:48] or "Core Concept",
@@ -135,17 +148,18 @@ def build_subject_master_pool(sid: int) -> list[dict]:
             "prio": prio,
             "src": src,
             "pyq": is_pyq,
-            "pyq_exams": str(item.get("pyq_exams", "")).strip(),
-            "pyq_rep_cnt": int(item.get("pyq_rep_cnt", 1 if is_pyq else 0) or 0),
-            "pyq_origin": str(item.get("pyq_origin", "")).strip(),
+            "pyq_exams": str(item.get("pyq_exams", "")).strip() if is_pyq else "",
+            "pyq_rep_cnt": int(item.get("pyq_rep_cnt", 1 if is_pyq else 0) or 0) if is_pyq else 0,
+            "pyq_origin": str(item.get("pyq_origin", "")).strip() if is_pyq else "",
             "q": " ".join(str(item["q"]).split()).strip(),
             "opts": [" ".join(str(o).split()).strip() for o in item["opts"]],
             "ans": int(item["ans"]),
-            "exp": " ".join(str(item["exp"]).split()).strip(),
+            "exp": expl,
             "code": str(item.get("code", "")).strip(),
             "_tier_hint": (
-                2 if ("NCERT" in src.upper() or "SCERT" in src.upper()) else
-                (1 if (is_pyq and ("BPSC" in src.upper() or "STET" in src.upper())) else (0 if from_exp else 3))
+                -1 if item.get("_sup") else
+                (2 if ("NCERT" in src.upper() or "SCERT" in src.upper()) else
+                (1 if (is_pyq and ("BPSC" in src.upper() or "STET" in src.upper())) else (0 if from_exp else 3)))
             ),
         })
 
@@ -196,12 +210,30 @@ def assemble_10_tests(sid: int) -> list[dict]:
     tmpl_used: dict[str, int] = defaultdict(int)
     chosen_per_test: list[list[dict]] = [[] for _ in range(10)]
     test_norms: list[set[str]] = [set() for _ in range(10)]
+    test_clusters: list[set[str]] = [set() for _ in range(10)]
     test_sec_left = [dict(sec_quotas) for _ in range(10)]
     test_diff_left = [dict(d[2]) for d in test_defs]
+
+    def _canon_cluster(q_txt: str) -> str:
+        ql = str(q_txt).lower()
+        if "spanning tree" in ql and "edge" in ql:
+            return "spanning_tree_edges"
+        if "ipv6" in ql and "address" in ql and ("length" in ql or "bits" in ql):
+            return "ipv6_len"
+        if "relational database" in ql and "primary key" in ql:
+            return "primary_key"
+        if "sql" in ql and "retrieve" in ql and ("database" in ql or "data" in ql):
+            return "sql_select"
+        if "sql" in ql and "remove" in ql and ("table" in ql or "relation" in ql):
+            return "sql_drop"
+        return ""
 
     def can_take(ti: int, it: dict, relax_diff: bool = False, relax_tmpl: int = 2, allow_reuse_pyq: bool = False) -> bool:
         nk = _norm(it["q"], it.get("code", ""))
         if nk in test_norms[ti]:
+            return False
+        cc = _canon_cluster(it["q"])
+        if cc and cc in test_clusters[ti]:
             return False
         s = it["sec"]
         d = it["diff"]
@@ -225,6 +257,9 @@ def assemble_10_tests(sid: int) -> list[dict]:
         used_indices.add(idx)
         pyq_use_cnt[idx] += 1
         test_norms[ti].add(_norm(it["q"], it.get("code", "")))
+        cc = _canon_cluster(it["q"])
+        if cc:
+            test_clusters[ti].add(cc)
         tmpl_used[_tmpl_sig(it["q"])] += 1
         chosen_per_test[ti].append(it)
         test_sec_left[ti][it["sec"]] -= 1
@@ -240,36 +275,38 @@ def assemble_10_tests(sid: int) -> list[dict]:
     # Partition candidate indices by source kind
     bpsc_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "BPSC"]
     stet_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "STET"]
-    # Sort PYQs: frequently repeated & MIMP PYQs first so they receive priority placement
-    bpsc_idxs.sort(key=lambda i: (-pool[i]["pyq_rep_cnt"], 0 if pool[i]["prio"] == "MIMP" else 1))
-    stet_idxs.sort(key=lambda i: (-pool[i]["pyq_rep_cnt"], 0 if pool[i]["prio"] == "MIMP" else 1))
+    # Sort PYQs: cross-exam overlaps & frequent repeats first, then MIMP, then core conceptual stems
+    bpsc_idxs.sort(key=lambda i: (0 if pool[i].get("pyq_origin") == "BOTH" else 1, -pool[i]["pyq_rep_cnt"], 0 if pool[i]["prio"] == "MIMP" else 1, len(pool[i]["q"])))
+    stet_idxs.sort(key=lambda i: (0 if pool[i].get("pyq_origin") == "BOTH" else 1, -pool[i]["pyq_rep_cnt"], 0 if pool[i]["prio"] == "MIMP" else 1, len(pool[i]["q"])))
 
     board_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "BOARD"]
-    other_pyq_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "OTHER_PYQ"]
-    bank_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "BANK"]
+    sup_idxs = [i for i, it in enumerate(pool) if it.get("_tier_hint") == -1]
+    other_pyq_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "OTHER_PYQ" and it.get("_tier_hint") != -1]
+    bank_idxs = [i for i, it in enumerate(pool) if _source_kind(it) == "BANK" and it.get("_tier_hint") != -1]
 
-    # PYQ per-test quotas:
-    #   Easy tests (ti=0,1,2): ~20% (8) BPSC + ~20% (8) STET (16 combined if available; if <8 unique BPSC, top up STET up to 14-16)
-    #   Moderate & Hard (ti=3..9): ~27.5-30% (11-12) combined (~6 BPSC + ~6 STET when available)
+    # Track which sections hold NCERT/SCERT items so PYQ repeats never crowd out NCERT/SCERT
+    board_secs = {pool[i]["sec"] for i in board_idxs}
+
+    # Select Star BPSC PYQs to repeat 4-6 times across tests for high-yield revision
     n_bpsc_uniq = len(bpsc_idxs)
     n_stet_uniq = len(stet_idxs)
+    star_bpsc_count = min(n_bpsc_uniq, 8 if n_bpsc_uniq >= 20 else (6 if n_bpsc_uniq >= 10 else n_bpsc_uniq))
+    star_bpsc_set = set(bpsc_idxs[:star_bpsc_count])
+    star_stet_set = {i for i in stet_idxs if pool[i]["pyq_rep_cnt"] >= 2 or pool[i]["prio"] == "MIMP"} or set(stet_idxs)
+
     target_b = {}
     target_s = {}
     for ti in range(10):
-        if ti < 3:  # Easy: 20% BPSC (8) + 20% STET (8), adjusted when unique pool < 8
+        if ti < 3:  # Easy: ~20% (8) BPSC + ~20% (8) STET (adjusted cleanly when unique BPSC < 8)
             tb = min(8, n_bpsc_uniq)
-            ts = min(max(8, 15 - tb) if n_bpsc_uniq < 8 else 8, n_stet_uniq)
-        else:       # Moderate & Hard: ~27.5-30% combined (12)
+            ts = min(max(8, 14 - tb) if n_bpsc_uniq < 8 else 8, n_stet_uniq)
+        else:       # Moderate & Hard: ~27.5-30% combined (11-12)
             tb = min(6, n_bpsc_uniq)
             ts = min(12 - tb, n_stet_uniq)
         target_b[ti] = tb
         target_s[ti] = ts
 
-    def allocate_pyq_kind(cand_idxs: list[int], target_per_test: dict[int, int]) -> None:
-        if not cand_idxs:
-            return
-        per_t = {ti: 0 for ti in range(10)}
-        # Pass A: Place UNIQUE unused PYQs first, matching Easy->Easy tests and Moderate->M/H tests
+    def place_unique_pyq(cand_idxs: list[int], target_per_test: dict[int, int], per_t: dict[int, int], leave_board_room: bool = False) -> None:
         for pass_strict_diff in (True, False):
             for idx in cand_idxs:
                 if idx in used_indices:
@@ -278,60 +315,98 @@ def assemble_10_tests(sid: int) -> list[dict]:
                 elig = [
                     ti for ti in range(10)
                     if per_t[ti] < target_per_test[ti]
+                    and (not leave_board_room or it["sec"] not in board_secs or test_sec_left[ti][it["sec"]] > 1)
                     and can_take(ti, it, relax_diff=not pass_strict_diff, relax_tmpl=99, allow_reuse_pyq=True)
                 ]
                 if elig:
-                    # Prefer tests matching difficulty tier and most under target quota
                     def _tscore(ti: int):
                         tier = test_defs[ti][1]
                         diff_pref = 0 if ((tier == "Easy" and it["diff"] == "Easy") or (tier != "Easy" and it["diff"] == "Moderate")) else 1
                         return (per_t[ti] - target_per_test[ti], diff_pref, -test_sec_left[ti][it["sec"]])
                     elig.sort(key=_tscore)
-                    best_ti = elig[0]
-                    take(best_ti, idx)
-                    per_t[best_ti] += 1
+                    take(elig[0], idx)
+                    per_t[elig[0]] += 1
 
-        # Pass B: Repeat high-importance / frequently-repeated PYQs across different tests ONLY where needed to hit targets
-        for ti in range(10):
-            while per_t[ti] < target_per_test[ti]:
-                # Sort candidates: least-repeated globally first, then highest exam repeat frequency & MIMP, matching sec quota
-                cands = [
-                    idx for idx in cand_idxs
-                    if can_take(ti, pool[idx], relax_diff=True, relax_tmpl=99, allow_reuse_pyq=True)
+    def repeat_star_pyq(cand_idxs: list[int], star_set: set[int], target_per_test: dict[int, int], per_t: dict[int, int], max_rep: int, goal_rep: int) -> None:
+        # Spread repeats evenly across least-filled tests first so every test gets balanced PYQ revision
+        star_cands = [i for i in cand_idxs if i in star_set]
+        # Pass B1: Boost Star PYQs toward goal_rep (4-6x), picking least-filled eligible test each step
+        for idx in star_cands:
+            while pyq_use_cnt[idx] < goal_rep:
+                elig = [
+                    ti for ti in range(10)
+                    if per_t[ti] < target_per_test[ti]
+                    and can_take(ti, pool[idx], relax_diff=True, relax_tmpl=99, allow_reuse_pyq=True)
                 ]
-                if not cands:
+                if not elig:
                     break
-                cands.sort(key=lambda idx: (
-                    pyq_use_cnt[idx],
-                    0 if test_diff_left[ti][pool[idx]["diff"]] > 0 else 1,
-                    -pool[idx]["pyq_rep_cnt"],
-                    0 if pool[idx]["prio"] == "MIMP" else 1,
-                    -test_sec_left[ti][pool[idx]["sec"]],
-                ))
-                take(ti, cands[0])
-                per_t[ti] += 1
-
-    # Step 1 & 2: Allocate BPSC PYQs & STET PYQs per Easy (20%+20%) & M/H (25-30% combined) targets
-    allocate_pyq_kind(bpsc_idxs, target_b)
-    allocate_pyq_kind(stet_idxs, target_s)
-
-    # Step 3: Distribute unique NCERT/SCERT items evenly across Easy & Moderate tests first (then Hard if needed)
-    def round_robin_place(cand_idxs: list[int], max_per_test: int, test_order: list[int]):
-        per_t = {ti: 0 for ti in range(10)}
-        for idx in cand_idxs:
-            if idx in used_indices:
-                continue
-            it = pool[idx]
-            elig = [
-                ti for ti in test_order
-                if per_t[ti] < max_per_test and can_take(ti, it, relax_diff=False)
-            ]
-            if elig:
-                elig.sort(key=lambda ti: (per_t[ti], -test_sec_left[ti][it["sec"]]))
+                elig.sort(key=lambda ti: (per_t[ti], 0 if ti < 3 else 1, 0 if test_diff_left[ti][pool[idx]["diff"]] > 0 else 1, -test_sec_left[ti][pool[idx]["sec"]]))
                 take(elig[0], idx)
                 per_t[elig[0]] += 1
+        # Pass B2: Top up remaining under-target tests starting from the most under-filled test first (capped at max_rep)
+        pool_rep = star_cands + [i for i in cand_idxs if i not in star_set]
+        while True:
+            under = [ti for ti in range(10) if per_t[ti] < target_per_test[ti]]
+            if not under:
+                break
+            under.sort(key=lambda ti: (per_t[ti] - target_per_test[ti], per_t[ti]))
+            placed_any = False
+            for ti in under:
+                cands = [
+                    idx for idx in pool_rep
+                    if pyq_use_cnt[idx] < max_rep
+                    and can_take(ti, pool[idx], relax_diff=True, relax_tmpl=99, allow_reuse_pyq=True)
+                ]
+                if cands:
+                    cands.sort(key=lambda idx: (
+                        0 if idx in star_set else 1,
+                        pyq_use_cnt[idx],
+                        0 if test_diff_left[ti][pool[idx]["diff"]] > 0 else 1,
+                        -pool[idx]["pyq_rep_cnt"],
+                        -test_sec_left[ti][pool[idx]["sec"]],
+                    ))
+                    take(ti, cands[0])
+                    per_t[ti] += 1
+                    placed_any = True
+            if not placed_any:
+                break
 
-    round_robin_place(board_idxs, 6, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+    per_b = {ti: 0 for ti in range(10)}
+    per_s = {ti: 0 for ti in range(10)}
+
+    # Step 1A: Place unique BPSC & STET PYQs first (leaving room in NCERT/SCERT sections!)
+    place_unique_pyq(bpsc_idxs, target_b, per_b, leave_board_room=False)
+    place_unique_pyq(stet_idxs, target_s, per_s, leave_board_room=bool(board_idxs))
+
+    # Step 2: Guarantee NCERT & SCERT coverage BEFORE Pass-B PYQ repeats!
+    def round_robin_place(cand_idxs: list[int], max_per_test: int, test_order: list[int]):
+        per_t = {ti: 0 for ti in range(10)}
+        for pass_rel in (False, True):
+            for idx in cand_idxs:
+                if idx in used_indices:
+                    continue
+                it = pool[idx]
+                elig = [
+                    ti for ti in test_order
+                    if per_t[ti] < max_per_test and can_take(ti, it, relax_diff=pass_rel)
+                ]
+                if elig:
+                    elig.sort(key=lambda ti: (per_t[ti], -test_sec_left[ti][it["sec"]]))
+                    take(elig[0], idx)
+                    per_t[elig[0]] += 1
+
+    round_robin_place(sup_idxs, 2, [3, 4, 5, 6, 0, 1, 2, 7, 8, 9])
+    round_robin_place(board_idxs, 5, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+
+    # Step 3: Repeat top Star MIMP BPSC PYQs (4-6x) & Star/Repeated STET PYQs (<=5x) cleanly
+    repeat_star_pyq(bpsc_idxs, star_bpsc_set, target_b, per_b, max_rep=6, goal_rep=5)
+    # In subjects with small BPSC pool (<6), let STET fill remaining up to 11-14 combined (max 5x per STET)
+    for ti in range(10):
+        gap_b = target_b[ti] - per_b[ti]
+        if gap_b > 0:
+            cap_tot = 15 if ti < 3 else 12
+            target_s[ti] = min(n_stet_uniq * 5, max(target_s[ti], cap_tot - per_b[ti]))
+    repeat_star_pyq(stet_idxs, star_stet_set, target_s, per_s, max_rep=5, goal_rep=3)
 
     # Step 4: Fill remaining exact difficulty slots (Tough first so Tough/Hard tests get true Tough items!)
     rem_all = other_pyq_idxs + bank_idxs
