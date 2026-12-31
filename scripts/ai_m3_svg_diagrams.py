@@ -26,7 +26,7 @@ def get_ai_m3_svgs() -> list[tuple[str, int, int, str]]:
   <circle cx="178" cy="194" r="30" fill="#0f294a"/><text x="178" y="199" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Agent</text>
   <circle cx="108" cy="278" r="28" fill="#0d7377"/><text x="108" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Logic</text>
   <circle cx="248" cy="278" r="28" fill="#0369a1"/><text x="248" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Frame</text>
-  <circle cx="178" cy="360" r="30" fill="#15803d"/><text x="178" y="365" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Infer □</text>
+  <circle cx="178" cy="360" r="30" fill="#15803d"/><text x="178" y="365" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Infer (∅)</text>
 
   <line x1="316" y1="120" x2="316" y2="404" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,4"/>
 
@@ -197,7 +197,7 @@ def get_ai_m3_svgs() -> list[tuple[str, int, int, str]]:
 
   <rect x="734" y="300" width="316" height="94" rx="12" fill="#0f294a"/>
   <text x="892" y="332" text-anchor="middle" font-size="17" font-weight="bold" fill="#5eead4">9. Rename Vars per Clause</text>
-  <text x="892" y="364" text-anchor="middle" font-size="15" fill="#ffffff">Ready for Resolution Refutation □</text>
+  <text x="892" y="364" text-anchor="middle" font-size="15" fill="#ffffff">Ready for Resolution (NIL)</text>
 """))
 
     # 6. Marcus Resolution Refutation Tree (1080 x 420)
@@ -230,8 +230,8 @@ def get_ai_m3_svgs() -> list[tuple[str, int, int, str]]:
   <line x1="470" y1="288" x2="540" y2="334" stroke="#15803d" stroke-width="3" marker-end="url(#arrG)"/>
   <line x1="904" y1="288" x2="620" y2="334" stroke="#15803d" stroke-width="3" marker-end="url(#arrG)"/>
 
-  <rect x="330" y="338" width="440" height="62" rx="12" fill="#15803d"/>
-  <text x="550" y="376" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">□  EMPTY CLAUSE (Contradiction → PROVED!)</text>
+  <rect x="260" y="338" width="580" height="62" rx="12" fill="#15803d"/>
+  <text x="550" y="376" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#ffffff">NIL / {} — EMPTY CLAUSE (Contradiction → PROVED!)</text>
 """))
 
     # 7. Semantic Network Graph (1080 x 400) — Floating 3D Graph + Scope Boundary

@@ -341,7 +341,7 @@ def _make_mcqs() -> tuple[list[tuple], list[tuple], list[tuple]]:
          "Compare `Array.prototype.slice(1, 3)` vs `splice()` on an array:",
          ("`slice` returns a shallow non-mutating subarray copy; `splice` mutates the original array in place",
           "Both delete original items permanently", "`slice` only works on integers", "`splice` returns string length"), 0,
-         "Remember: s**P**lice = **P**ermanently mutates; s**L**ice = **L**eaves original intact."),
+         "Remember: sPlice = Permanently mutates; sLice = Leaves original intact."),
 
         # --- M06: Document Object Model (DOM) (8 Qs) ---
         ("M06 DOM", "M06", "Easy", "MIMP", "Practice",
