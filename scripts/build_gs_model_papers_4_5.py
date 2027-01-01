@@ -12,7 +12,7 @@ import sys
 import pymupdf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gs_model_paper_engine import PART2_ROOT, ROOT, render_model_paper_pdf
+from gs_model_paper_engine import MODEL_PAPER_ROOT, PART2_ROOT, ROOT, render_model_paper_pdf
 
 D_OPT = "More than one of the above"
 E_OPT = "None of the above"
@@ -339,7 +339,7 @@ def audit_all_5_model_papers():
 
     for pno in range(1, 6):
         fname = f"Model_Paper_{pno:02d}.pdf"
-        path = os.path.join(PART2_ROOT, fname)
+        path = os.path.join(MODEL_PAPER_ROOT, "Part II", fname)
         if not os.path.exists(path):
             issues.append(f"MISSING {fname}")
             continue

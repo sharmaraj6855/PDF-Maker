@@ -27,7 +27,7 @@ from cs_models_data_1_2 import (
 )
 from cs_models_data_3_4 import build_paper_03, build_paper_04
 
-OUT_DIR = os.path.join(ROOT, "BPSC TRE 4.0", "Part III (Computer Science-80)", "Model_Paper")
+OUT_DIR = os.path.join(ROOT, "BPSC TRE 4.0", "Part III (Computer Science-80)", "Model_Paper", "Part III")
 VERIFY_DIR = os.path.join(ROOT, "temp", "verify_cs_models")
 
 

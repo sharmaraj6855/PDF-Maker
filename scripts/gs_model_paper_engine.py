@@ -22,6 +22,7 @@ import pymupdf
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PART1_ROOT = os.path.join(ROOT, "BPSC TRE 4.0", "Part I (Language Qualifying -30)")
 PART2_ROOT = os.path.join(ROOT, "BPSC TRE 4.0", "Part II (General Studies-40)")
+MODEL_PAPER_ROOT = os.path.join(ROOT, "BPSC TRE 4.0", "Part III (Computer Science-80)", "Model_Paper")
 TEMP_DIR = os.path.join(ROOT, "temp", "gs_model_papers")
 CAMBRIA_REG = r"C:\Windows\Fonts\cambria.ttc"
 CAMBRIA_BLD = r"C:\Windows\Fonts\cambriab.ttf"
@@ -142,6 +143,14 @@ MP_CSS = """
     padding: 5.0px 7.5px; margin-bottom: 5.0px; break-inside: avoid; background: #FFFFFF;
     font-size: 8.35pt; line-height: 1.28;
   }
+  .q-card.q-pyq {
+    background: #F5F3FF; border: 1px solid #C4B5FD; border-left: 4.2px solid #7C3AED;
+  }
+  .pyq-ref {
+    display: inline-block; background: #E0E7FF; color: #3730A3; border: 1px solid #A5B4FC;
+    border-radius: 4px; padding: 0.4px 5px; font-size: 7.2pt; font-weight: 800; margin-left: 4px;
+    white-space: nowrap; vertical-align: baseline;
+  }
   .q-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2.5px; }
   .q-stem { font-weight: 700; color: #0F172A; margin-bottom: 3px; }
   .q-opts { color: #1E293B; font-size: 8.05pt; line-height: 1.32; }
@@ -196,12 +205,49 @@ def render_model_paper_pdf(paper_spec: dict) -> dict:
     }
     """
     os.makedirs(TEMP_DIR, exist_ok=True)
-    out_dir = paper_spec.get("out_dir") or PART2_ROOT
+    out_dir = paper_spec.get("out_dir") or os.path.join(MODEL_PAPER_ROOT, "Part II")
     os.makedirs(out_dir, exist_ok=True)
     pno = paper_spec["paper_no"]
     out_pdf = os.path.join(out_dir, paper_spec["out_name"])
     num_qs = paper_spec.get("num_qs", 40)
     part_tag = paper_spec.get("part_tag", "Part II")
+
+    # Inject verified BPSC TRE 1.0-3.0 PYQs cleanly into matching sections
+    try:
+        from model_paper_pyq_data import PYQ_INJECT
+    except Exception:
+        PYQ_INJECT = {}
+
+    inj_key = ("Part III CS" if part_tag.startswith("Part III") else part_tag, pno)
+    inj_list = PYQ_INJECT.get(inj_key, [])
+    cs_dom_to_sec = {"PROG": "A", "DSA": "B", "OS": "C", "CN": "D", "DBMS": "E", "SQL": "E", "DL": "F", "COA": "F", "MISC": "H"}
+    sec_by_code = {s["code"]: list(s["questions"]) for s in paper_spec["sections"]}
+    used_slots = {code: set() for code in sec_by_code}
+
+    for dom, pitem in inj_list:
+        target_code = cs_dom_to_sec.get(dom, dom)
+        if target_code not in sec_by_code:
+            continue
+        qlist = sec_by_code[target_code]
+        # Pick the first unused non-PYQ slot in target_code (preferring last or non-passage slot)
+        chosen = None
+        for idx in range(len(qlist)):
+            if idx not in used_slots[target_code]:
+                chosen = idx
+                break
+        if chosen is not None:
+            used_slots[target_code].add(chosen)
+            old_qn, old_prio, old_topic, _st, _op, _ai, _ex = qlist[chosen][:7]
+            qlist[chosen] = (
+                old_qn,
+                "IMP" if old_prio != "MIMP" else "MIMP",
+                old_topic,
+                pitem["stem"],
+                pitem["opts"],
+                pitem["ans_idx"],
+                pitem["expl"],
+                pitem["label"],
+            )
     footer_subject = paper_spec.get("footer_subject", f"Part II Model Paper {pno:02d}")
     banner_top_left = paper_spec.get(
         "banner_top_left",
@@ -217,7 +263,7 @@ def render_model_paper_pdf(paper_spec: dict) -> dict:
     part2_blocks = []
 
     for s in paper_spec["sections"]:
-        qs = s["questions"]
+        qs = sec_by_code.get(s["code"], s["questions"])
         q_start, q_end = qs[0][0], qs[-1][0]
         cnt = len(qs)
         all_qs.extend([(s["code"], s["name"], q) for q in qs])
@@ -238,16 +284,21 @@ def render_model_paper_pdf(paper_spec: dict) -> dict:
 
         # Question cards WITHOUT answers alongside them!
         q_cards = []
-        for qn, qprio, qtopic, stem, opts, _ai, _expl in qs:
+        for qtuple in qs:
+            qn, qprio, qtopic, stem, opts, _ai, _expl = qtuple[:7]
+            pyq_ref = qtuple[7] if len(qtuple) > 7 else ""
             opt_html = "".join(
                 f"<div class='opt-row'><b>({LETTERS[k]})</b> {html.escape(str(opts[k]))}</div>"
                 for k in range(len(opts))
             )
+            card_cls = "q-card q-pyq" if pyq_ref else "q-card"
+            badges_html = f"{pb('PYQ')} {pb('IMP')}" if pyq_ref else (f"{pb('MIMP')} {pb('IMP')}" if qprio == "MIMP" else pb("IMP"))
+            ref_html = f" <span class='pyq-ref'>[{html.escape(pyq_ref)}]</span>" if pyq_ref else ""
             q_cards.append(
-                f"<div class='q-card'>"
-                f"<div class='q-top'><span><b>Q{qn}.</b> {pb(qprio)} <span class='tbadge'>{html.escape(qtopic)}</span></span>"
+                f"<div class='{card_cls}'>"
+                f"<div class='q-top'><span><b>Q{qn}.</b> {badges_html} <span class='tbadge'>{html.escape(qtopic)}</span></span>"
                 f"<span class='tag-exp'>1 Mark</span></div>"
-                f"<div class='q-stem'>{_fmt(stem)}</div>"
+                f"<div class='q-stem'>{_fmt(stem)}{ref_html}</div>"
                 f"<div class='q-opts'>{opt_html}</div>"
                 f"</div>"
             )
@@ -263,11 +314,15 @@ def render_model_paper_pdf(paper_spec: dict) -> dict:
 
         # Explanation cards for Answer Key section
         e_cards = []
-        for qn, qprio, qtopic, _stem, opts, ai, expl in qs:
+        for qtuple in qs:
+            qn, qprio, qtopic, _stem, opts, ai, expl = qtuple[:7]
+            pyq_ref = qtuple[7] if len(qtuple) > 7 else ""
+            badges_html = f"{pb('PYQ')} {pb('IMP')}" if pyq_ref else (f"{pb('MIMP')} {pb('IMP')}" if qprio == "MIMP" else pb("IMP"))
+            ref_html = f" <span class='pyq-ref'>[{html.escape(pyq_ref)}]</span>" if pyq_ref else ""
             e_cards.append(
                 f"<div class='exp-card'>"
                 f"<div class='exp-head'>Q{qn}. &nbsp;<span class='key-pill'>({LETTERS[ai]}) {html.escape(str(opts[ai]))}</span> "
-                f"&nbsp;{pb(qprio)} <span class='tbadge'>{html.escape(qtopic)}</span></div>"
+                f"&nbsp;{badges_html} <span class='tbadge'>{html.escape(qtopic)}</span>{ref_html}</div>"
                 f"<div class='exp-body'>{_fmt(expl)}</div>"
                 f"</div>"
             )
@@ -291,7 +346,7 @@ def render_model_paper_pdf(paper_spec: dict) -> dict:
             idx = c_i * rows_per_col + r_i
             if idx < num_qs:
                 _sc, _sn, qtuple = all_qs[idx]
-                qn, _, _, _, _, ai, _ = qtuple
+                qn, _, _, _, _, ai, _ = qtuple[:7]
                 cells.append(f"<td><b>Q{qn}</b></td><td><span class='key-pill'>({LETTERS[ai]})</span></td>")
             else:
                 cells.append("<td></td><td></td>")

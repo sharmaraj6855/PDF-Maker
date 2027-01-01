@@ -9,9 +9,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gs_model_paper_engine import PART1_ROOT, render_model_paper_pdf
+from gs_model_paper_engine import MODEL_PAPER_ROOT, PART1_ROOT, render_model_paper_pdf
 
-OUT_ENG = os.path.join(PART1_ROOT, "English")
+OUT_ENG = os.path.join(MODEL_PAPER_ROOT, "Part I")
 D_OPT = "More than one of the above"
 E_OPT = "None of the above"
 

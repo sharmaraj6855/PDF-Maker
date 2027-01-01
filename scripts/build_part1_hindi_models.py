@@ -11,9 +11,9 @@ import sys
 import pymupdf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gs_model_paper_engine import PART1_ROOT, ROOT, render_model_paper_pdf
+from gs_model_paper_engine import MODEL_PAPER_ROOT, PART1_ROOT, ROOT, render_model_paper_pdf
 
-OUT_HIN = os.path.join(PART1_ROOT, "Hindi")
+OUT_HIN = os.path.join(MODEL_PAPER_ROOT, "Part I")
 D_HI = "उपर्युक्त में से एक से अधिक"
 E_HI = "उपर्युक्त में से कोई नहीं"
 
@@ -649,7 +649,7 @@ def audit_part1_all_10():
     for sub, prefix, is_hi in [("English", "English_Model_Paper", False), ("Hindi", "Hindi_Model_Paper", True)]:
         for pno in range(1, 6):
             fname = f"{prefix}_{pno:02d}.pdf"
-            path = os.path.join(PART1_ROOT, sub, fname)
+            path = os.path.join(MODEL_PAPER_ROOT, "Part I", fname)
             if not os.path.exists(path):
                 issues.append(f"MISSING {sub}/{fname}")
                 continue
