@@ -54,21 +54,21 @@ STET_JSON = Path(r"f:\PDF Maker\temp\stet_raw\stet_all_1300.json")
 SUBJECT_META = [
     (1, "Programming & OOP (C, C++, Java, Python)", 13, "MIMP", "C++/C/OOP pillars, scope ::, pointers, Python defensive buffer"),
     (2, "Data Structures & Algorithms", 11, "MIMP", "Stacks, Queues, Infix/Postfix, Binary Search + BST/AVL/Big-O/Graphs"),
-    (3, "Operating Systems", 8, "MIMP", "Paging, TLB, Thrashing, Disk FCFS, Segmentation, Threads, Utilities"),
-    (4, "Computer Networks", 7, "MIMP", "Topologies, LAN/WAN, Switch/Router, IPv4/IPv6/MAC, OSI & TCP/IP"),
-    (5, "Database Management System (DBMS)", 6, "MIMP", "Relational terms, Primary/Foreign keys, 1NF-2NF-3NF, BCNF, Distributed"),
-    (6, "Structured Query Language (SQL)", 5, "MIMP", "DDL/DML, WHERE vs HAVING, GROUP BY, LIKE, ORDER BY, Joins, ROUND(-k)"),
     (7, "Digital Logic & Number Systems", 5, "MIMP", "Base conversions, 2's Comp, Boolean laws, De Morgan, K-Maps, Gates, MUX"),
     (8, "Computer Organization & Architecture (COA)", 5, "MIMP", "CPU/ALU/CU/Memory units, Microprocessor Table 1.2, PC/IR/MAR, Addressing"),
+    (4, "Computer Networks", 7, "MIMP", "Topologies, LAN/WAN, Switch/Router, IPv4/IPv6/MAC, OSI & TCP/IP"),
+    (3, "Operating Systems", 8, "MIMP", "Paging, TLB, Thrashing, Disk FCFS, Segmentation, Threads, Utilities"),
+    (5, "Database Management System (DBMS)", 6, "MIMP", "Relational terms, Primary/Foreign keys, 1NF-2NF-3NF, BCNF, Distributed"),
+    (6, "Structured Query Language (SQL)", 5, "MIMP", "DDL/DML, WHERE vs HAVING, GROUP BY, LIKE, ORDER BY, Joins, ROUND(-k)"),
     (9, "Software Engineering", 4, "IMP", "SDLC (Waterfall/Agile/Spiral), Requirements, Verification vs Validation"),
-    (10, "Data Handling Using Pandas", 3, "IMP", "0 PYQs in TRE 1.0-3.0; defensive syllabus coverage (loc/iloc/NaN)"),
-    (11, "Theory of Computation (TOC)", 3, "IMP", "Turing Machines, Halting Problem, Chomsky Hierarchy, DFA vs NFA"),
-    (12, "Society, Law & Cyber Ethics", 2, "IMP", "Hacking, Virus/Malware, Software Piracy, Data Integrity, IT Act 2000"),
     (13, "Web Technologies (HTML, CSS, JS)", 2, "IMP", "HTML, WWW, Browsers, Server-side scripting basics, HTTP/DOM"),
+    (11, "Theory of Computation (TOC)", 3, "IMP", "Turing Machines, Halting Problem, Chomsky Hierarchy, DFA vs NFA"),
     (14, "IoT & Emerging Trends", 2, "IMP", "Short-range IoT (Bluetooth/BLE), MQTT protocol, Cloud/Blockchain"),
     (15, "Artificial Intelligence", 2, "IMP", "AI subfields (ML, NLP, Robotics), Supervised vs Unsupervised (Trees), A*"),
+    (12, "Society, Law & Cyber Ethics", 2, "IMP", "Hacking, Virus/Malware, Software Piracy, Data Integrity, IT Act 2000"),
     (16, "E-Commerce", 1, "IMP", "B2B, B2C, C2C, C2B models, electronic payment basics"),
     (17, "Multimedia Systems", 1, "IMP", "Authoring tools (Flash), audio/image formats (JPEG/PNG/MIDI)"),
+    (10, "Data Handling Using Pandas", 3, "IMP", "0 PYQs in TRE 1.0-3.0; defensive syllabus coverage (loc/iloc/NaN)"),
 ]
 
 
@@ -519,13 +519,13 @@ def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, c_cut: str, 
 
     # CH 03: Subject-wise distribution table
     sub_rows = []
-    for sid, nm, q1, q2, q3, avg, q4_pred, prio, note, n_hit, s_hit, nv_hit, true_cnt in subj_stats:
+    for disp_rank, (sid, nm, q1, q2, q3, avg, q4_pred, prio, note, n_hit, s_hit, nv_hit, true_cnt) in enumerate(subj_stats, 1):
         tot_s = q1 + q2 + q3
         pbadge = pb(prio)
         tbadge = "<span class='pb pb-mimp'>MIMP</span>" if prio == "MIMP" else "<span class='pb pb-imp'>IMP</span>"
         diff_txt = f"{tot_s} (True: {true_cnt})" if true_cnt != tot_s else f"{tot_s}"
         sub_rows.append(
-            f"<tr><td>{sid}</td>"
+            f"<tr><td>{disp_rank}</td>"
             f"<td class='tl'><b>{html.escape(nm)}</b><br><span style='font-size:6.8pt;color:#475569'>{html.escape(note)}</span></td>"
             f"<td style='background:#EFF6FF'>{q1}</td>"
             f"<td style='background:#EFF6FF'>{q2}</td>"
@@ -1101,10 +1101,10 @@ def build_html(metrics: dict, c_exam: str, c_cls: str, c_subj: str, c_cut: str, 
           <tr><th>Priority Tier &amp; Folders</th><th>Share</th><th>Hrs</th><th>Revision Focus</th></tr>
           <tr><td class='tl'><b>1. Programming &amp; OOP (C++, C, Python)</b></td><td>16%</td><td><b>32 h</b></td><td>Output tracing + <code>_Cheat.pdf</code></td></tr>
           <tr><td class='tl'><b>2. Data Structures &amp; Algorithms</b></td><td>14%</td><td><b>28 h</b></td><td>Postfix + BST Pre→Post + Catalan</td></tr>
-          <tr><td class='tl'><b>3. Digital Logic &amp; COA</b></td><td>16%</td><td><b>34 h</b></td><td>Conversions + K-Map/MUX + MAR/IR</td></tr>
-          <tr><td class='tl'><b>4. Operating Systems &amp; Networks</b></td><td>16%</td><td><b>34 h</b></td><td>Paging/FCFS + OSI/IPv4-6/Ports</td></tr>
-          <tr><td class='tl'><b>5. DBMS &amp; SQL (Keys, 1NF–3NF)</b></td><td>12%</td><td><b>24 h</b></td><td>2NF/3NF + HAVING/ROUND/Views</td></tr>
-          <tr><td class='tl'><b>6. Python/Pandas + SE/TOC/Web/IoT/AI</b></td><td>16%</td><td><b>38 h</b></td><td><code>loc/iloc</code> + SDLC/Halting/MQTT/A*</td></tr>
+          <tr><td class='tl'><b>3–4. Digital Logic &amp; COA</b></td><td>16%</td><td><b>34 h</b></td><td>Conversions + K-Map/MUX + MAR/IR</td></tr>
+          <tr><td class='tl'><b>5–6. Computer Networks &amp; OS</b></td><td>16%</td><td><b>34 h</b></td><td>OSI/IPv4-6/Ports + Paging/FCFS</td></tr>
+          <tr><td class='tl'><b>7–8. DBMS &amp; SQL (Keys, 1NF–3NF)</b></td><td>12%</td><td><b>24 h</b></td><td>2NF/3NF + HAVING/ROUND/Views</td></tr>
+          <tr><td class='tl'><b>9–17. SE/Web/TOC/IoT/AI/Ethics/ECom/MM/Pandas</b></td><td>16%</td><td><b>38 h</b></td><td>SDLC/HTML/Halting/MQTT/A*/<code>loc</code></td></tr>
           <tr style='background:#EFF6FF;font-weight:800'><td class='tl'>Part II GS (40M) + Part I Lang (30M) + Mocks</td><td>—</td><td><b>48h + 12h</b></td><td>GS Model Papers + 9/30 Lang safety</td></tr>
         </table>
       </div>

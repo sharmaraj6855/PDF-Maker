@@ -219,9 +219,9 @@ def build_html(c_over: str) -> tuple[str, list[tuple[int, str, str, str]]]:
         ("4", "Computer Org & Architecture (COA)", "30 (12.5%)", "12/17/1", "5 (6%)", "22 h", "MIMP", "CPU/Memory units, Table 1.2, PC/IR/MAR, Addressing"),
         ("5", "Computer Networks", "21 (8.8%)", "9/8/4", "7 (9%)", "24 h", "MIMP", "Star/Bus/Mesh, Fiber, Switch/Router, IPv4/6, MAC, OSI"),
         ("6", "Operating Systems", "20 (8.3%)", "3/5/12", "8 (10%)", "24 h", "MIMP", "Paging, Page Offset, TLB, Thrashing, Disk FCFS, Threads"),
-        ("7", "Structured Query Language (SQL)", "18 (7.5%)", "11/5/2", "5 (6%)", "16 h", "MIMP", "SELECT/ALTER/UPDATE/DROP, HAVING, ROUND(-1), Joins"),
-        ("8", "DBMS (Keys & Normalization)", "13 (5.4%)", "3/5/5", "6 (8%)", "16 h", "MIMP", "Degree/Cardinality/Domain, PK/FK, 1NF–3NF, BCNF"),
-        ("9–17", "SE (6), Ethics (5), Web (4), IoT (3), TOC (2), AI (2), ECom (2), MM (1), Pandas (0*)", "25 (10.4%)", "3/5/17", "20 (25%)", "40 h", "IMP", "SDLC/Testing, Turing/Halting, HTML, MQTT/A*, Pandas def"),
+        ("7", "DBMS (Keys & Normalization)", "13 (5.4%)", "3/5/5", "6 (8%)", "16 h", "MIMP", "Degree/Cardinality/Domain, PK/FK, 1NF–3NF, BCNF"),
+        ("8", "Structured Query Language (SQL)", "18 (7.5%)", "11/5/2", "5 (6%)", "16 h", "MIMP", "SELECT/ALTER/UPDATE/DROP, HAVING, ROUND(-1), Joins"),
+        ("9–17", "SE (6), Web (4), TOC (2), IoT (3), AI (2), Ethics (5), ECom (2), MM (1), Pandas (0*)", "25 (10.4%)", "3/5/17", "20 (25%)", "40 h", "IMP", "SDLC/Testing, HTML, Turing/Halting, MQTT/A*, IT Act, Pandas def"),
     ]
     p3_html = []
     for rk, nm, tot, tr, pr, hrs, prio, foc in part3_rows:
